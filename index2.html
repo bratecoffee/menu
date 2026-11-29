@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brate Coffee — Dijital Menü Panosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140f0c;
+      --bg-card: #1d1612;
+      --border-soft: rgba(212, 163, 115, 0.22);
+      --accent-copper: #d4a373;
+      --accent-gold: #e9c46a;
+      --text-main: #f7f1e8;
+      --text-muted: #b5a698;
+      --danger: #e63946;
+      --success: #2a9d8f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Üst Kontrol Barı */
+    .control-bar {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 900;
+      display: flex;
+      gap: 8px;
+      background: rgba(20, 15, 12, 0.92);
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .control-bar.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+
+    .control-btn {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .control-btn:hover, .control-btn.active {
+      background: var(--accent-copper);
+      color: #140f0c;
+      border-color: var(--accent-copper);
+    }
+
+    /* Ana Ekran Çerçevesi */
+    .screen-wrapper {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 1.3vh 1.8vw;
+      background: radial-gradient(circle at top center, #291e17 0%, #140f0c 62%);
+      user-select: none;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 0.75vh;
+      margin-bottom: 1vh;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .tagline {
+      font-size: clamp(10.5px, 0.85vw, 14px);
+      color: var(--text-muted);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    /* Üst Ortadaki Logo Alanı */
+    .brand-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 5px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 115, 0.28);
+      background: rgba(29, 22, 18, 0.85);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      cursor: default;
+    }
+
+    .brand-logo-img {
+      height: clamp(28px, 2.5vw, 42px);
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .brand-mark {
+      width: clamp(24px, 2vw, 32px);
+      height: clamp(24px, 2vw, 32px);
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-copper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 1.1vw, 19px);
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(212, 163, 115, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-center h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 2.15vw, 38px);
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent-copper);
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .header-note {
+      font-size: clamp(10px, 0.8vw, 13.5px);
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-align: right;
+    }
+
+    /* Grid Yapısı */
+    .menu-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1vh 1.1vw;
+      min-height: 0;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9vh;
+      min-height: 0;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85vh 0.95vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .category-card.compact {
+      flex: 0 0 auto;
+    }
+
+    .category-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(15px, 1.25vw, 23px);
+      font-weight: 700;
+      color: var(--accent-copper);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(212, 163, 115, 0.16);
+      padding-bottom: 0.35vh;
+      margin-bottom: 0.45vh;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 0.18vh;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: clamp(11px, 0.86vw, 16px);
+      line-height: 1.22;
+    }
+
+    .item-name {
+      color: var(--text-main);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-dots {
+      flex: 1;
+      border-bottom: 1px dotted rgba(212, 163, 115, 0.25);
+      margin: 0 6px;
+      min-width: 10px;
+    }
+
+    .item-price {
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* DİKEY MOD (9:16) */
+    body.portrait-mode .screen-wrapper { padding: 1.2vh 2.4vw; }
+    body.portrait-mode .header { grid-template-columns: auto 1fr auto; }
+    body.portrait-mode .tagline { display: none; }
+    body.portrait-mode .brand-center h1 { font-size: clamp(24px, 3.4vw, 42px); }
+    body.portrait-mode .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8vh 2vw; }
+    body.portrait-mode .category-card { padding: 0.7vh 1.6vw; }
+    body.portrait-mode .category-title { font-size: clamp(16px, 2vw, 24px); }
+    body.portrait-mode .menu-item { font-size: clamp(11.5px, 1.45vw, 17px); line-height: 1.18; }
+
+    @media (orientation: portrait) {
+      body:not(.force-landscape) .screen-wrapper { padding: 1.2vh 2.4vw; }
+      body:not(.force-landscape) .header { grid-template-columns: auto 1fr auto; }
+      body:not(.force-landscape) .tagline { display: none; }
+      body:not(.force-landscape) .brand-center h1 { font-size: clamp(24px, 3.4vw, 42px); }
+      body:not(.force-landscape) .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8vh 2vw; }
+      body:not(.force-landscape) .category-card { padding: 0.7vh 1.6vw; }
+      body:not(.force-landscape) .category-title { font-size: clamp(16px, 2vw, 24px); }
+      body:not(.force-landscape) .menu-item { font-size: clamp(11.5px, 1.45vw, 17px); line-height: 1.18; }
+    }
+
+    /* YÖNETİM PANELİ (ADMIN MODAL) */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 8, 6, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .admin-overlay.open {
+      display: flex;
+    }
+
+    .admin-panel {
+      background: #1c1511;
+      border: 1px solid var(--accent-copper);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 960px;
+      height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+
+    .admin-header {
+      padding: 16px 24px;
+      background: #241b16;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: var(--accent-copper);
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: var(--accent-copper); color: #140f0c; }
+    .btn-gold { background: var(--accent-gold); color: #140f0c; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: var(--text-main); border: 1px solid var(--border-soft); }
+
+    .admin-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .add-category-box {
+      display: flex;
+      gap: 10px;
+      background: #241b16;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent-copper);
+    }
+
+    .input-field {
+      background: #140f0c;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-copper);
+    }
+
+    .admin-cat-card {
+      background: #231a15;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .admin-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      gap: 10px;
+    }
+
+    .admin-cat-title-input {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--accent-copper);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex: 1;
+    }
+
+    .admin-cat-title-input:focus {
+      background: #140f0c;
+      border-color: var(--accent-copper);
+      outline: none;
+    }
+
+    .admin-item-row {
+      display: grid;
+      grid-template-columns: 1fr 120px auto auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .admin-item-row.is-hidden {
+      opacity: 0.45;
+    }
+
+    .admin-add-item {
+      display: grid;
+      grid-template-columns: 1fr 120px auto;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 2000;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kontrol Paneli (4 sn hareketsizlikte gizlenir) -->
+  <div class="control-bar" id="controlBar">
+    <button class="control-btn active" id="btnAuto" onclick="setMode('auto')">Otomatik</button>
+    <button class="control-btn" id="btnLandscape" onclick="setMode('landscape')">Yatay (16:9)</button>
+    <button class="control-btn" id="btnPortrait" onclick="setMode('portrait')">Dikey (9:16)</button>
+    <button class="control-btn" onclick="toggleFullscreen()">Tam Ekran</button>
+  </div>
+
+  <!-- TV Menü Görünümü -->
+  <div class="screen-wrapper">
+    <header class="header">
+      <div class="header-left">
+        <span class="tagline">Artisan Roastery &amp; Lounge</span>
+      </div>
+      <div class="brand-center" id="brandLogo">
+        <img
+          src="https://bratecoffee.github.io/logo.png"
+          alt="Brate Coffee Logo"
+          class="brand-logo-img"
+          id="logoImg"
+          onerror="this.style.display='none'; document.getElementById('fallbackMark').style.display='flex';"
+        />
+        <div class="brand-mark" id="fallbackMark" style="display:none;">B</div>
+        <h1>Brate Coffee</h1>
+      </div>
+      <div class="header-note">Fiyatlarımıza KDV dahildir • Afiyet olsun</div>
+    </header>
+    <main class="menu-grid" id="menuGrid"></main>
+  </div>
+
+  <!-- Yönetim Paneli Modalı -->
+  <div class="admin-overlay" id="adminOverlay">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h2>Brate Coffee — Menü &amp; Stok Yönetimi</h2>
+        <div class="admin-actions">
+          <button class="btn btn-ghost" onclick="exportMenuJSON()">📋 Kodu Kopyala</button>
+          <button class="btn btn-danger" onclick="resetToDefault()">↺ İlk Hale Dön</button>
+          <button class="btn btn-primary" onclick="closeAdmin()">✓ Kaydet &amp; Kapat</button>
+        </div>
+      </div>
+
+      <div class="admin-body">
+        <div class="add-category-box">
+          <input type="text" id="newCatName" class="input-field" style="flex:1" placeholder="Yeni Kategori Adı (Örn: Soğuk Kahveler, Kampanyalar...)" />
+          <button class="btn btn-gold" onclick="addCategory()">+ Kategori Ekle</button>
+        </div>
+
+        <div id="adminCategoriesContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">İşlem kaydedildi!</div>
+
+  <script>
+    // =========================================================================
+    // VARSAYILAN MENÜ VERİLERİ
+    // =========================================================================
+    const VARSAYILAN_MENU = [
+      {
+        id: "espresso",
+        baslik: "Espresso Bazlı Kahveler",
+        urunler: [
+          { ad: "Espresso", fiyat: "120 ₺", aktif: true },
+          { ad: "Double Espresso", fiyat: "120 ₺", aktif: true },
+          { ad: "Americano", fiyat: "170 ₺", aktif: true },
+          { ad: "Latte", fiyat: "185 ₺", aktif: true },
+          { ad: "Flat White", fiyat: "200 ₺", aktif: true },
+          { ad: "Cappuccino", fiyat: "200 ₺", aktif: true },
+          { ad: "Caffe Mocha", fiyat: "200 ₺", aktif: true },
+          { ad: "White Chocolate Mocha", fiyat: "200 ₺", aktif: true },
+          { ad: "Salted Caramel Latte", fiyat: "200 ₺", aktif: true },
+          { ad: "Caramel Latte", fiyat: "200 ₺", aktif: true },
+          { ad: "Vanilyalı Latte", fiyat: "200 ₺", aktif: true },
+          { ad: "Lotus Latte", fiyat: "200 ₺", aktif: true },
+          { ad: "Creme Brulee Latte", fiyat: "200 ₺", aktif: true },
+          { ad: "Caramel Macchiato", fiyat: "200 ₺", aktif: true },
+          { ad: "Cookie Latte", fiyat: "200 ₺", aktif: true },
+          { ad: "Hazelnut Latte", fiyat: "200 ₺", aktif: true },
+          { ad: "Raspberry Latte", fiyat: "200 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "filtre",
+        baslik: "Brew Bar / Filtre Kahveler",
+        urunler: [
+          { ad: "Filtre Kahve", fiyat: "170 ₺", aktif: true },
+          { ad: "Sütlü Filtre Kahve", fiyat: "180 ₺", aktif: true },
+          { ad: "Ice Filtre", fiyat: "170 ₺", aktif: true },
+          { ad: "Ice Sütlü Filtre", fiyat: "200 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "sicak",
+        baslik: "Sıcak İçecekler",
+        urunler: [
+          { ad: "Sıcak Çikolata", fiyat: "170 ₺", aktif: true },
+          { ad: "Sahlep", fiyat: "170 ₺", aktif: true },
+          { ad: "Chai Tea Latte", fiyat: "180 ₺", aktif: true },
+          { ad: "Toffee Nut Latte", fiyat: "180 ₺", aktif: true },
+          { ad: "Çay", fiyat: "90 ₺", aktif: true },
+          { ad: "Türk Kahvesi", fiyat: "140 ₺", aktif: true },
+          { ad: "Türk Kahvesi Duble", fiyat: "170 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "bitki",
+        baslik: "Bitki Çayları",
+        urunler: [
+          { ad: "Kış Çayı", fiyat: "150 ₺", aktif: true },
+          { ad: "Ihlamur", fiyat: "150 ₺", aktif: true },
+          { ad: "Melisa", fiyat: "150 ₺", aktif: true },
+          { ad: "Papatya", fiyat: "150 ₺", aktif: true },
+          { ad: "Hibiscus", fiyat: "150 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "matcha",
+        baslik: "Matcha",
+        urunler: [
+          { ad: "Matcha", fiyat: "200 ₺", aktif: true },
+          { ad: "Aromalı Matcha", fiyat: "230 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "mocktail",
+        baslik: "Mocktail",
+        urunler: [
+          { ad: "Orange Sunset Mocktail", fiyat: "200 ₺", aktif: true },
+          { ad: "Berry Hibiscus Mocktail", fiyat: "200 ₺", aktif: true },
+          { ad: "Green Apple Kiwi Mocktail", fiyat: "200 ₺", aktif: true },
+          { ad: "Berry Hibiscus Special", fiyat: "200 ₺", aktif: true },
+          { ad: "Cool Lime Special", fiyat: "200 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "limonata",
+        baslik: "Limonata Çeşitleri",
+        urunler: [
+          { ad: "Sade Limonata", fiyat: "180 ₺", aktif: true },
+          { ad: "Yeşil Elmalı Limonata", fiyat: "200 ₺", aktif: true },
+          { ad: "Çilekli Limonata", fiyat: "200 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "smoothie",
+        baslik: "Smoothie",
+        urunler: [
+          { ad: "Çilekli Smoothie", fiyat: "250 ₺", aktif: true },
+          { ad: "Muzlu Smoothie", fiyat: "250 ₺", aktif: true },
+          { ad: "Mangolu Smoothie", fiyat: "250 ₺", aktif: true },
+          { ad: "Elmalı Smoothie", fiyat: "250 ₺", aktif: true },
+          { ad: "Kiwili Smoothie", fiyat: "250 ₺", aktif: true },
+          { ad: "Karadutlu Smoothie", fiyat: "250 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "milkshake",
+        baslik: "Milkshake",
+        urunler: [
+          { ad: "Çikolatalı Milkshake", fiyat: "250 ₺", aktif: true },
+          { ad: "Vanilyalı Milkshake", fiyat: "250 ₺", aktif: true },
+          { ad: "Karamelli Milkshake", fiyat: "250 ₺", aktif: true },
+          { ad: "Oreo Milkshake", fiyat: "250 ₺", aktif: true },
+          { ad: "Çilekli Milkshake", fiyat: "250 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "sise",
+        baslik: "Şişe İçecekler",
+        urunler: [
+          { ad: "Su", fiyat: "50 ₺", aktif: true },
+          { ad: "Soda", fiyat: "70 ₺", aktif: true },
+          { ad: "Churcill", fiyat: "180 ₺", aktif: true }
+        ]
+      },
+      {
+        id: "tatli",
+        baslik: "Tatlılar",
+        urunler: [
+          { ad: "San Sebastian", fiyat: "250 ₺", aktif: true },
+          { ad: "Antep Rüyası", fiyat: "250 ₺", aktif: true },
+          { ad: "Limonlu Cheesecake", fiyat: "250 ₺", aktif: true },
+          { ad: "Devil's Pasta", fiyat: "250 ₺", aktif: true },
+          { ad: "Mozaik Pasta", fiyat: "250 ₺", aktif: true },
+          { ad: "Tiramisu", fiyat: "250 ₺", aktif: true },
+          { ad: "Soğuk Baklava (4 Adet)", fiyat: "250 ₺", aktif: true },
+          { ad: "Çikolatalı Profiterollü Pasta Mono", fiyat: "250 ₺", aktif: true },
+          { ad: "Fıstıklı Cupbalo", fiyat: "250 ₺", aktif: true }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "brate_coffee_menu_v1";
+    const DEFAULT_HASH_KEY = "brate_coffee_default_hash_v1";
+    const currentDefaultHash = JSON.stringify(VARSAYILAN_MENU);
+
+    if (localStorage.getItem(DEFAULT_HASH_KEY) !== currentDefaultHash) {
+      localStorage.setItem(STORAGE_KEY, currentDefaultHash);
+      localStorage.setItem(DEFAULT_HASH_KEY, currentDefaultHash);
+    }
+
+    let menuData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(currentDefaultHash);
+
+    const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("brate_menu_sync") : null;
+
+    if (syncChannel) {
+      syncChannel.onmessage = (event) => {
+        if (event.data && event.data.type === "MENU_UPDATED") {
+          menuData = event.data.payload;
+          renderMenu();
+          if (document.getElementById("adminOverlay").classList.contains("open")) {
+            renderAdmin();
+          }
+        }
+      };
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        menuData = JSON.parse(e.newValue);
+        renderMenu();
+        if (document.getElementById("adminOverlay").classList.contains("open")) {
+          renderAdmin();
+        }
+      }
+    });
+
+    let initialPageSignature = null;
+    async function checkRemoteUpdate() {
+      if (window.location.protocol === "file:") return;
+      try {
+        const res = await fetch(window.location.href.split("?")[0] + "?_t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const text = await res.text();
+        if (initialPageSignature === null) {
+          initialPageSignature = text.length;
+        } else if (text.length !== initialPageSignature) {
+          window.location.reload();
+        }
+      } catch (err) {
+        // Ağ kesintisinde sessizce devam et
+      }
+    }
+    setInterval(checkRemoteUpdate, 30000);
+    checkRemoteUpdate();
+
+    function saveMenu() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
+      renderMenu();
+      if (syncChannel) {
+        syncChannel.postMessage({ type: "MENU_UPDATED", payload: menuData });
+      }
+    }
+
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    document.getElementById("brandLogo").addEventListener("click", () => {
+      logoClickCount++;
+      clearTimeout(logoClickTimer);
+
+      if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        openAdmin();
+      } else {
+        logoClickTimer = setTimeout(() => {
+          logoClickCount = 0;
+        }, 3000);
+      }
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    function createCategoryCard(cat) {
+      const aktifUrunler = cat.urunler.filter(u => u.aktif !== false);
+      if (aktifUrunler.length === 0) return null;
+
+      const card = document.createElement("section");
+      card.className = "category-card" + (aktifUrunler.length <= 4 ? " compact" : "");
+
+      const title = document.createElement("h2");
+      title.className = "category-title";
+      title.textContent = cat.baslik;
+      card.appendChild(title);
+
+      const list = document.createElement("div");
+      list.className = "items-list";
+
+      aktifUrunler.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "menu-item";
+        row.innerHTML = `
+          <span class="item-name">${item.ad}</span>
+          <span class="item-dots"></span>
+          <span class="item-price">${item.fiyat}</span>
+        `;
+        list.appendChild(row);
+      });
+
+      card.appendChild(list);
+      return card;
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+
+      const isPortrait =
+        document.body.classList.contains("portrait-mode") ||
+        (!document.body.classList.contains("force-landscape") && window.innerHeight > window.innerWidth);
+
+      const numCols = isPortrait ? 2 : 4;
+      const columns = [];
+      const colWeights = new Array(numCols).fill(0);
+
+      for (let i = 0; i < numCols; i++) {
+        const col = document.createElement("div");
+        col.className = "column";
+        columns.push(col);
+        grid.appendChild(col);
+      }
+
+      menuData.forEach(cat => {
+        const card = createCategoryCard(cat);
+        if (!card) return;
+
+        const aktifSayisi = cat.urunler.filter(u => u.aktif !== false).length;
+        const weight = aktifSayisi + 2.5;
+
+        let minColIndex = 0;
+        for (let i = 1; i < numCols; i++) {
+          if (colWeights[i] < colWeights[minColIndex]) {
+            minColIndex = i;
+          }
+        }
+
+        columns[minColIndex].appendChild(card);
+        colWeights[minColIndex] += weight;
+      });
+    }
+
+    function openAdmin() {
+      renderAdmin();
+      document.getElementById("adminOverlay").classList.add("open");
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminOverlay").classList.remove("open");
+      saveMenu();
+      showToast("Tüm açık ekranlar güncellendi!");
+    }
+
+    function renderAdmin() {
+      const container = document.getElementById("adminCategoriesContainer");
+      container.innerHTML = "";
+
+      menuData.forEach((cat, catIdx) => {
+        const catCard = document.createElement("div");
+        catCard.className = "admin-cat-card";
+
+        const header = document.createElement("div");
+        header.className = "admin-cat-header";
+        header.innerHTML = `
+          <input type="text" class="admin-cat-title-input" value="${cat.baslik}" onchange="renameCategory(${catIdx}, this.value)" />
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-ghost" onclick="moveCategory(${catIdx}, -1)" title="Yukarı Taşı">↑</button>
+            <button class="btn btn-ghost" onclick="moveCategory(${catIdx}, 1)" title="Aşağı Taşı">↓</button>
+            <button class="btn btn-danger" onclick="deleteCategory(${catIdx})">Kategoriyi Sil</button>
+          </div>
+        `;
+        catCard.appendChild(header);
+
+        cat.urunler.forEach((item, itemIdx) => {
+          const row = document.createElement("div");
+          row.className = "admin-item-row" + (item.aktif === false ? " is-hidden" : "");
+          row.innerHTML = `
+            <input type="text" class="input-field" value="${item.ad}" onchange="updateItem(${catIdx}, ${itemIdx}, 'ad', this.value)" />
+            <input type="text" class="input-field" value="${item.fiyat}" onchange="updateItem(${catIdx}, ${itemIdx}, 'fiyat', this.value)" />
+            <button class="btn ${item.aktif !== false ? 'btn-success' : 'btn-ghost'}" onclick="toggleItemVisibility(${catIdx}, ${itemIdx})" title="Tükendi / Göster">
+              ${item.aktif !== false ? '👁️ Görünür' : '🚫 Gizli'}
+            </button>
+            <button class="btn btn-danger" onclick="deleteItem(${catIdx}, ${itemIdx})" title="Ürünü Sil">Sil</button>
+          `;
+          catCard.appendChild(row);
+        });
+
+        const addRow = document.createElement("div");
+        addRow.className = "admin-add-item";
+        addRow.innerHTML = `
+          <input type="text" id="newItemName_${catIdx}" class="input-field" placeholder="Yeni ürün adı..." />
+          <input type="text" id="newItemPrice_${catIdx}" class="input-field" placeholder="Fiyat (Örn: 210 ₺)" />
+          <button class="btn btn-primary" onclick="addItem(${catIdx})">+ Ürün Ekle</button>
+        `;
+        catCard.appendChild(addRow);
+
+        container.appendChild(catCard);
+      });
+    }
+
+    function addCategory() {
+      const input = document.getElementById("newCatName");
+      const name = input.value.trim();
+      if (!name) return;
+      menuData.push({
+        id: "cat_" + Date.now(),
+        baslik: name,
+        urunler: []
+      });
+      input.value = "";
+      saveMenu();
+      renderAdmin();
+      showToast("Yeni kategori eklendi!");
+    }
+
+    function renameCategory(catIdx, newName) {
+      if (!newName.trim()) return;
+      menuData[catIdx].baslik = newName.trim();
+      saveMenu();
+    }
+
+    function deleteCategory(catIdx) {
+      if (!confirm(`"${menuData[catIdx].baslik}" kategorisini ve içindeki tüm ürünleri silmek istediğinize emin misiniz?`)) return;
+      menuData.splice(catIdx, 1);
+      saveMenu();
+      renderAdmin();
+      showToast("Kategori silindi.");
+    }
+
+    function moveCategory(catIdx, dir) {
+      const target = catIdx + dir;
+      if (target < 0 || target >= menuData.length) return;
+      const temp = menuData[catIdx];
+      menuData[catIdx] = menuData[target];
+      menuData[target] = temp;
+      saveMenu();
+      renderAdmin();
+    }
+
+    function addItem(catIdx) {
+      const nameEl = document.getElementById(`newItemName_${catIdx}`);
+      const priceEl = document.getElementById(`newItemPrice_${catIdx}`);
+      const ad = nameEl.value.trim();
+      let fiyat = priceEl.value.trim();
+      if (!ad || !fiyat) return;
+      if (!fiyat.includes("₺")) fiyat += " ₺";
+
+      menuData[catIdx].urunler.push({ ad, fiyat, aktif: true });
+      saveMenu();
+      renderAdmin();
+      showToast("Ürün eklendi!");
+    }
+
+    function updateItem(catIdx, itemIdx, field, val) {
+      menuData[catIdx].urunler[itemIdx][field] = val.trim();
+      saveMenu();
+    }
+
+    function toggleItemVisibility(catIdx, itemIdx) {
+      const current = menuData[catIdx].urunler[itemIdx].aktif !== false;
+      menuData[catIdx].urunler[itemIdx].aktif = !current;
+      saveMenu();
+      renderAdmin();
+      showToast(!current ? "Ürün tekrar görünür yapıldı." : "Ürün ekrandan gizlendi (Tükendi).");
+    }
+
+    function deleteItem(catIdx, itemIdx) {
+      menuData[catIdx].urunler.splice(itemIdx, 1);
+      saveMenu();
+      renderAdmin();
+      showToast("Ürün silindi.");
+    }
+
+    function resetToDefault() {
+      if (!confirm("Tüm değişiklikler silinip ilk menüye dönülsün mü?")) return;
+      menuData = JSON.parse(JSON.stringify(VARSAYILAN_MENU));
+      saveMenu();
+      renderAdmin();
+      showToast("Varsayılan menü geri yüklendi.");
+    }
+
+    function exportMenuJSON() {
+      const code = "const VARSAYILAN_MENU = " + JSON.stringify(menuData, null, 2) + ";";
+      navigator.clipboard.writeText(code).then(() => {
+        showToast("Güncel menü kodu panoya kopyalandı!");
+      });
+    }
+
+    function setMode(mode) {
+      document.body.classList.remove("portrait-mode", "force-landscape");
+      document.querySelectorAll(".control-btn").forEach(b => b.classList.remove("active"));
+
+      if (mode === "portrait") {
+        document.body.classList.add("portrait-mode");
+        document.getElementById("btnPortrait").classList.add("active");
+      } else if (mode === "landscape") {
+        document.body.classList.add("force-landscape");
+        document.getElementById("btnLandscape").classList.add("active");
+      } else {
+        document.getElementById("btnAuto").classList.add("active");
+      }
+      renderMenu();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    let hideTimer;
+    function resetHideTimer() {
+      const bar = document.getElementById("controlBar");
+      bar.classList.remove("hidden");
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => bar.classList.add("hidden"), 4000);
+    }
+
+    window.addEventListener("mousemove", resetHideTimer);
+    window.addEventListener("touchstart", resetHideTimer);
+    window.addEventListener("resize", renderMenu);
+
+    renderMenu();
+    resetHideTimer();
+  </script>
+</body>
+</html>
