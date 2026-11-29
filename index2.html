@@ -503,9 +503,8 @@
   <div class="toast" id="toast">İşlem kaydedildi!</div>
 
   <script>
-    // =========================================================================
-    // VARSAYILAN MENÜ VERİLERİ
-    // =========================================================================
+    const MENU_API_URL = "https://brate-menu-api.bratecoffee35.workers.dev/menu";
+
     const VARSAYILAN_MENU = [
       {
         id: "espresso",
@@ -641,67 +640,79 @@
       }
     ];
 
-    const STORAGE_KEY = "brate_coffee_menu_v1";
-    const DEFAULT_HASH_KEY = "brate_coffee_default_hash_v1";
-    const currentDefaultHash = JSON.stringify(VARSAYILAN_MENU);
+    const STORAGE_KEY = "brate_coffee_menu_index2_v1";
+    let menuData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(VARSAYILAN_MENU));
+    let lastMenuSerialized = JSON.stringify(menuData);
 
-    if (localStorage.getItem(DEFAULT_HASH_KEY) !== currentDefaultHash) {
-      localStorage.setItem(STORAGE_KEY, currentDefaultHash);
-      localStorage.setItem(DEFAULT_HASH_KEY, currentDefaultHash);
+    const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("brate_menu_index2_sync") : null;
+
+    function applyMenuData(newData, broadcast = false) {
+      if (!Array.isArray(newData)) return;
+      const serialized = JSON.stringify(newData);
+      menuData = newData;
+      localStorage.setItem(STORAGE_KEY, serialized);
+
+      if (serialized !== lastMenuSerialized) {
+        lastMenuSerialized = serialized;
+        renderMenu();
+        if (document.getElementById("adminOverlay").classList.contains("open")) {
+          renderAdmin();
+        }
+      }
+
+      if (broadcast && syncChannel) {
+        syncChannel.postMessage({ type: "MENU_UPDATED", payload: newData });
+      }
     }
 
-    let menuData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(currentDefaultHash);
+    async function pushMenuToCloud() {
+      try {
+        await fetch(MENU_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(menuData)
+        });
+      } catch (err) {
+        // Ağ hatasında yerel kayıt korunur
+      }
+    }
 
-    const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("brate_menu_sync") : null;
+    async function pullMenuFromCloud() {
+      try {
+        const res = await fetch(MENU_API_URL + "?_t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const remoteData = await res.json();
+        if (Array.isArray(remoteData)) {
+          applyMenuData(remoteData, false);
+        } else if (remoteData === null) {
+          await pushMenuToCloud();
+        }
+      } catch (err) {
+        // Ağ kesintisinde mevcut görünümü koru
+      }
+    }
 
     if (syncChannel) {
       syncChannel.onmessage = (event) => {
         if (event.data && event.data.type === "MENU_UPDATED") {
-          menuData = event.data.payload;
-          renderMenu();
-          if (document.getElementById("adminOverlay").classList.contains("open")) {
-            renderAdmin();
-          }
+          applyMenuData(event.data.payload, false);
         }
       };
     }
 
     window.addEventListener("storage", (e) => {
       if (e.key === STORAGE_KEY && e.newValue) {
-        menuData = JSON.parse(e.newValue);
-        renderMenu();
-        if (document.getElementById("adminOverlay").classList.contains("open")) {
-          renderAdmin();
-        }
+        applyMenuData(JSON.parse(e.newValue), false);
       }
     });
 
-    let initialPageSignature = null;
-    async function checkRemoteUpdate() {
-      if (window.location.protocol === "file:") return;
-      try {
-        const res = await fetch(window.location.href.split("?")[0] + "?_t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) return;
-        const text = await res.text();
-        if (initialPageSignature === null) {
-          initialPageSignature = text.length;
-        } else if (text.length !== initialPageSignature) {
-          window.location.reload();
-        }
-      } catch (err) {
-        // Ağ kesintisinde sessizce devam et
-      }
-    }
-    setInterval(checkRemoteUpdate, 30000);
-    checkRemoteUpdate();
-
     function saveMenu() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
-      renderMenu();
-      if (syncChannel) {
-        syncChannel.postMessage({ type: "MENU_UPDATED", payload: menuData });
-      }
+      applyMenuData(menuData, true);
+      pushMenuToCloud();
     }
+
+    setInterval(pullMenuFromCloud, 10000);
+    pullMenuFromCloud();
 
     let logoClickCount = 0;
     let logoClickTimer = null;
