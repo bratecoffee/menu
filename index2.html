@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brate Coffee — Dijital Menü Panosu</title>
+  <title>Brate Coffee — Yeni Yıl Dijital Menü Panosu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #140f0c;
-      --bg-card: #1d1612;
-      --border-soft: rgba(212, 163, 115, 0.22);
+      --bg-card: rgba(29, 22, 18, 0.88);
+      --border-soft: rgba(212, 163, 115, 0.28);
       --accent-copper: #d4a373;
-      --accent-gold: #e9c46a;
+      --accent-gold: #f4d06f;
+      --accent-red: #d62828;
+      --accent-pine: #2a9d8f;
       --text-main: #f7f1e8;
-      --text-muted: #b5a698;
+      --text-muted: #c4b5a5;
       --danger: #e63946;
       --success: #2a9d8f;
     }
@@ -35,6 +37,160 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
+    /* Kar Taneleri Katmanı */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -24px, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(18px, 50vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(-12px, 105vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Noel Baba & Geyik Kızağı (Kahve Dağıtımı) */
+    .sleigh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .santa-sleigh {
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: clamp(24px, 2.6vw, 42px);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+      opacity: 0;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .sleigh-train {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sleigh-piece {
+      display: inline-block;
+      transition: transform 0.12s linear;
+    }
+
+    /* Sola giderken arkadan öne sıralama: Kahve -> Noel Baba -> Kızak -> Geyik -> Geyik */
+    .santa-sleigh.flip-x .sleigh-train {
+      flex-direction: row-reverse;
+    }
+
+    /* Varsayılan sağa gidişte: geyik ve kızak sola dönük çizildiği için öne bakacak şekilde çevrilir */
+    .santa-sleigh:not(.flip-x) .deer-piece,
+    .santa-sleigh:not(.flip-x) .sleigh-piece {
+      transform: scaleX(-1);
+    }
+
+    /* Sola gidişte: geyik ve kızak doğal haliyle sola bakar, Noel Baba sola dönükse çevrilir */
+    .santa-sleigh.flip-x .santa-piece {
+      transform: scaleX(-1);
+    }
+
+    .sleigh-coffee-bag {
+      font-size: clamp(18px, 1.8vw, 28px);
+      animation: coffeeBounce 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes coffeeBounce {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-4px) scale(1.08); }
+    }
+
+    .dropped-coffee {
+      position: fixed;
+      font-size: clamp(18px, 1.8vw, 28px);
+      pointer-events: none;
+      z-index: 75;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+      animation: coffeeDrop 2.2s ease-out forwards;
+    }
+
+    @keyframes coffeeDrop {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.7) rotate(-10deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+        transform: translate3d(0, 14px, 0) scale(1.1) rotate(8deg);
+      }
+      100% {
+        transform: translate3d(0, 105px, 0) scale(0.85) rotate(-8deg);
+        opacity: 0;
+      }
+    }
+
+    /* Yılbaşı Süslemeleri (Noel Baba & Ağaçlar) */
+    .holiday-decor {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    .santa-badge {
+      bottom: 14px;
+      left: 18px;
+      font-size: clamp(28px, 3.2vw, 48px);
+      animation: santaBob 3.2s ease-in-out infinite;
+    }
+
+    .tree-left {
+      bottom: 12px;
+      left: clamp(72px, 8vw, 118px);
+      font-size: clamp(26px, 2.8vw, 42px);
+      animation: treeSway 4s ease-in-out infinite;
+    }
+
+    .tree-right {
+      bottom: 12px;
+      right: 18px;
+      font-size: clamp(26px, 2.8vw, 42px);
+      animation: treeSway 4s ease-in-out infinite reverse;
+    }
+
+    @keyframes santaBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
     /* Üst Kontrol Barı */
     .control-bar {
       position: fixed;
@@ -43,7 +199,7 @@
       z-index: 900;
       display: flex;
       gap: 8px;
-      background: rgba(20, 15, 12, 0.92);
+      background: rgba(20, 15, 12, 0.94);
       border: 1px solid var(--border-soft);
       padding: 6px 10px;
       border-radius: 999px;
@@ -77,12 +233,16 @@
 
     /* Ana Ekran Çerçevesi */
     .screen-wrapper {
+      position: relative;
+      z-index: 10;
       width: 100vw;
       height: 100vh;
       display: flex;
       flex-direction: column;
       padding: 1.3vh 1.8vw;
-      background: radial-gradient(circle at top center, #291e17 0%, #140f0c 62%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(214, 40, 40, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at top center, #2b1e16 0%, #140f0c 66%);
       user-select: none;
       overflow: hidden;
     }
@@ -106,23 +266,34 @@
 
     .tagline {
       font-size: clamp(10.5px, 0.85vw, 14px);
-      color: var(--text-muted);
-      letter-spacing: 2.5px;
+      color: var(--accent-gold);
+      letter-spacing: 2px;
       text-transform: uppercase;
+      font-weight: 600;
     }
 
     /* Üst Ortadaki Logo Alanı */
     .brand-center {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 5px 20px;
+      padding: 5px 22px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 163, 115, 0.28);
-      background: rgba(29, 22, 18, 0.85);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(244, 208, 111, 0.45);
+      background: linear-gradient(135deg, rgba(42, 24, 18, 0.95), rgba(24, 18, 15, 0.95));
+      box-shadow: 0 4px 24px rgba(214, 40, 40, 0.22), 0 4px 20px rgba(0, 0, 0, 0.45);
       cursor: default;
+    }
+
+    .santa-hat-corner {
+      position: absolute;
+      top: -12px;
+      left: -6px;
+      font-size: clamp(18px, 1.8vw, 28px);
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
     }
 
     .brand-logo-img {
@@ -199,6 +370,7 @@
       min-height: 0;
       min-width: 0;
       overflow: hidden;
+      backdrop-filter: blur(4px);
     }
 
     .category-card.compact {
@@ -212,7 +384,7 @@
       color: var(--accent-copper);
       text-transform: uppercase;
       letter-spacing: 1px;
-      border-bottom: 1px solid rgba(212, 163, 115, 0.16);
+      border-bottom: 1px solid rgba(212, 163, 115, 0.22);
       padding-bottom: 0.35vh;
       margin-bottom: 0.45vh;
       white-space: nowrap;
@@ -251,7 +423,7 @@
 
     .item-dots {
       flex: 1 1 8px;
-      border-bottom: 1px dotted rgba(212, 163, 115, 0.25);
+      border-bottom: 1px dotted rgba(244, 208, 111, 0.28);
       margin: 0 4px;
       min-width: 8px;
     }
@@ -462,11 +634,33 @@
 </head>
 <body>
 
+  <!-- Kar Taneleri -->
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <!-- Noel Baba & Geyik Kızağı (Kahve Dağıtımı) -->
+  <div class="sleigh-layer" id="sleighLayer" aria-hidden="true">
+    <div class="santa-sleigh" id="santaSleigh">
+      <div class="sleigh-train" id="sleighTrain">
+        <span class="sleigh-coffee-bag">☕</span>
+        <span class="sleigh-piece santa-piece">🎅</span>
+        <span class="sleigh-piece sleigh-wagon-piece">🛷</span>
+        <span class="sleigh-piece deer-piece">🦌</span>
+        <span class="sleigh-piece deer-piece">🦌</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Noel Baba & Yılbaşı Ağaçları -->
+  <div class="holiday-decor santa-badge" aria-hidden="true">🎅</div>
+  <div class="holiday-decor tree-left" aria-hidden="true">🎄</div>
+  <div class="holiday-decor tree-right" aria-hidden="true">🎄</div>
+
   <!-- Kontrol Paneli (4 sn hareketsizlikte gizlenir) -->
   <div class="control-bar" id="controlBar">
     <button class="control-btn active" id="btnAuto" onclick="setMode('auto')">Otomatik</button>
     <button class="control-btn" id="btnLandscape" onclick="setMode('landscape')">Yatay (16:9)</button>
     <button class="control-btn" id="btnPortrait" onclick="setMode('portrait')">Dikey (9:16)</button>
+    <button class="control-btn active" id="btnMusic" onclick="toggleJingleMusic()">🎵 Jingle Bells: Açık</button>
     <button class="control-btn" onclick="toggleFullscreen()">Tam Ekran</button>
   </div>
 
@@ -474,9 +668,10 @@
   <div class="screen-wrapper">
     <header class="header">
       <div class="header-left">
-        <span class="tagline">Artisan Roastery &amp; Lounge</span>
+        <span class="tagline">🎄 Mutlu Yıllar • Artisan Roastery &amp; Lounge</span>
       </div>
       <div class="brand-center" id="brandLogo">
+        <span class="santa-hat-corner" aria-hidden="true">🎅</span>
         <img
           src="https://bratecoffee.github.io/logo.png"
           alt="Brate Coffee Logo"
@@ -487,7 +682,7 @@
         <div class="brand-mark" id="fallbackMark" style="display:none;">B</div>
         <h1>Brate Coffee</h1>
       </div>
-      <div class="header-note">Fiyatlarımıza KDV dahildir • Afiyet olsun</div>
+      <div class="header-note">Fiyatlarımıza KDV dahildir • Mutlu yıllar dileriz ✨</div>
     </header>
     <main class="menu-grid" id="menuGrid"></main>
   </div>
@@ -518,6 +713,244 @@
   <div class="toast" id="toast">İşlem kaydedildi!</div>
 
   <script>
+    // =========================================================================
+    // KAR TANELERİ EFEKTİ (1.5x YOĞUNLUK)
+    // =========================================================================
+    function createSnowflakes() {
+      const layer = document.getElementById("snowLayer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      const count = 63;
+      const chars = ["❄", "❅", "✦"];
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = chars[i % chars.length];
+        flake.style.left = (Math.random() * 100) + "%";
+        flake.style.fontSize = (9 + Math.random() * 14) + "px";
+        flake.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+        const duration = 6.5 + Math.random() * 8.5;
+        flake.style.animationDuration = duration + "s";
+        flake.style.animationDelay = (-Math.random() * duration) + "s";
+        layer.appendChild(flake);
+      }
+    }
+
+    // =========================================================================
+    // NOEL BABA GEYİK KIZAĞI — TAM RASTGELE ROTA & 10 SN SÜRE
+    // =========================================================================
+    let sleighAnimFrame = null;
+    let sleighDropIntervals = [];
+
+    function clearSleighEffects() {
+      if (sleighAnimFrame) {
+        cancelAnimationFrame(sleighAnimFrame);
+        sleighAnimFrame = null;
+      }
+      sleighDropIntervals.forEach((id) => clearTimeout(id));
+      sleighDropIntervals = [];
+    }
+
+    function pickRandomSleighRoute() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const pad = 220;
+      const rand = (min, max) => min + Math.random() * (max - min);
+
+      const routes = [
+        () => ({ sx: -pad, sy: rand(h * 0.12, h * 0.82), ex: w + pad, ey: rand(h * 0.12, h * 0.82) }),
+        () => ({ sx: w + pad, sy: rand(h * 0.12, h * 0.82), ex: -pad, ey: rand(h * 0.12, h * 0.82) }),
+        () => ({ sx: rand(w * 0.12, w * 0.88), sy: -pad, ex: rand(w * 0.12, w * 0.88), ey: h + pad }),
+        () => ({ sx: rand(w * 0.12, w * 0.88), sy: h + pad, ex: rand(w * 0.12, w * 0.88), ey: -pad }),
+        () => ({ sx: -pad, sy: rand(-60, h * 0.45), ex: w + pad, ey: rand(h * 0.55, h + 60) }),
+        () => ({ sx: -pad, sy: rand(h * 0.55, h + 60), ex: w + pad, ey: rand(-60, h * 0.45) }),
+        () => ({ sx: w + pad, sy: rand(-60, h * 0.45), ex: -pad, ey: rand(h * 0.55, h + 60) }),
+        () => ({ sx: w + pad, sy: rand(h * 0.55, h + 60), ex: -pad, ey: rand(-60, h * 0.45) })
+      ];
+
+      const chosen = routes[Math.floor(Math.random() * routes.length)]();
+      chosen.waveAmp = rand(18, 52);
+      chosen.waveFreq = rand(2, 4.5);
+      chosen.wavePhase = rand(0, Math.PI * 2);
+      return chosen;
+    }
+
+    function launchSantaSleigh() {
+      const sleigh = document.getElementById("santaSleigh");
+      const layer = document.getElementById("sleighLayer");
+      if (!sleigh || !layer) return;
+
+      clearSleighEffects();
+
+      const route = pickRandomSleighRoute();
+      const dx = route.ex - route.sx;
+      const dy = route.ey - route.sy;
+      const durationMs = 10000;
+      const startTime = performance.now();
+
+      const movesLeft = dx < -15;
+      sleigh.classList.toggle("flip-x", movesLeft);
+
+      let angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      if (movesLeft) {
+        angleDeg = angleDeg > 0 ? angleDeg - 180 : angleDeg + 180;
+      }
+      angleDeg = Math.max(-32, Math.min(32, angleDeg));
+
+      const len = Math.hypot(dx, dy) || 1;
+      const perpX = -dy / len;
+      const perpY = dx / len;
+
+      const dropFractions = [0.16, 0.34, 0.52, 0.70, 0.86];
+      dropFractions.forEach((frac) => {
+        const timerId = setTimeout(() => {
+          const rect = sleigh.getBoundingClientRect();
+          const coffee = document.createElement("span");
+          coffee.className = "dropped-coffee";
+          coffee.textContent = Math.random() > 0.25 ? "☕" : "✨";
+          coffee.style.left = (rect.left + rect.width * 0.5) + "px";
+          coffee.style.top = (rect.top + rect.height * 0.5) + "px";
+          layer.appendChild(coffee);
+          setTimeout(() => coffee.remove(), 2300);
+        }, durationMs * frac);
+        sleighDropIntervals.push(timerId);
+      });
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+
+        const wave = Math.sin(t * Math.PI * route.waveFreq + route.wavePhase) * route.waveAmp;
+        const x = route.sx + dx * t + perpX * wave;
+        const y = route.sy + dy * t + perpY * wave;
+
+        let opacity = 1;
+        if (t < 0.06) opacity = t / 0.06;
+        else if (t > 0.94) opacity = (1 - t) / 0.06;
+
+        sleigh.style.opacity = opacity.toFixed(2);
+        sleigh.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angleDeg.toFixed(1)}deg)`;
+
+        if (t < 1) {
+          sleighAnimFrame = requestAnimationFrame(step);
+        } else {
+          sleigh.style.opacity = "0";
+          sleighAnimFrame = null;
+        }
+      }
+
+      sleighAnimFrame = requestAnimationFrame(step);
+    }
+
+    setTimeout(launchSantaSleigh, 1200);
+    setInterval(launchSantaSleigh, 10000);
+
+    // =========================================================================
+    // JINGLE BELLS MELODİSİ (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+    let jingleTimer = null;
+    let musicEnabled = true;
+
+    const JINGLE_BELLS_NOTES = [
+      { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.48 },
+      { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.48 },
+      { f: 659.25, d: 0.24 }, { f: 783.99, d: 0.24 }, { f: 523.25, d: 0.30 },
+      { f: 587.33, d: 0.18 }, { f: 659.25, d: 0.72 },
+      { f: 698.46, d: 0.24 }, { f: 698.46, d: 0.24 }, { f: 698.46, d: 0.36 },
+      { f: 698.46, d: 0.14 }, { f: 698.46, d: 0.24 }, { f: 659.25, d: 0.24 },
+      { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.12 }, { f: 659.25, d: 0.12 },
+      { f: 783.99, d: 0.24 }, { f: 783.99, d: 0.24 }, { f: 698.46, d: 0.24 },
+      { f: 587.33, d: 0.24 }, { f: 523.25, d: 0.75 }
+    ];
+
+    function playBellTone(freq, duration) {
+      if (!audioCtx || !musicEnabled) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = "sine";
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.setValueAtTime(0.015, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      osc.connect(gain);
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + duration + 0.02);
+      overtone.stop(now + duration + 0.02);
+    }
+
+    function scheduleJingleSequence() {
+      clearTimeout(jingleTimer);
+      if (!musicEnabled) return;
+
+      let offset = 0;
+      JINGLE_BELLS_NOTES.forEach((n) => {
+        setTimeout(() => {
+          if (musicEnabled) playBellTone(n.f, n.d);
+        }, offset * 1000);
+        offset += n.d + 0.03;
+      });
+
+      jingleTimer = setTimeout(() => {
+        if (musicEnabled) scheduleJingleSequence();
+      }, (offset + 1.8) * 1000);
+    }
+
+    function startJingleMusic() {
+      if (!musicEnabled) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      scheduleJingleSequence();
+    }
+
+    function stopJingleMusic() {
+      clearTimeout(jingleTimer);
+    }
+
+    function toggleJingleMusic() {
+      musicEnabled = !musicEnabled;
+      const btn = document.getElementById("btnMusic");
+      if (musicEnabled) {
+        btn.textContent = "🎵 Jingle Bells: Açık";
+        btn.classList.add("active");
+        startJingleMusic();
+      } else {
+        btn.textContent = "🔇 Jingle Bells: Kapalı";
+        btn.classList.remove("active");
+        stopJingleMusic();
+      }
+    }
+
+    window.addEventListener("click", () => {
+      if (musicEnabled) startJingleMusic();
+    }, { once: true });
+
+    // =========================================================================
+    // MENÜ VERİLERİ & CLOUDFLARE KV SENKRONİZASYONU
+    // =========================================================================
     const MENU_API_URL = "https://brate-menu-api.bratecoffee35.workers.dev/menu";
 
     const VARSAYILAN_MENU = [
@@ -965,7 +1398,9 @@
 
     function setMode(mode) {
       document.body.classList.remove("portrait-mode", "force-landscape");
-      document.querySelectorAll(".control-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".control-btn").forEach(b => {
+        if (b.id !== "btnMusic") b.classList.remove("active");
+      });
 
       if (mode === "portrait") {
         document.body.classList.add("portrait-mode");
@@ -999,7 +1434,9 @@
     window.addEventListener("touchstart", resetHideTimer);
     window.addEventListener("resize", renderMenu);
 
+    createSnowflakes();
     renderMenu();
+    startJingleMusic();
     resetHideTimer();
   </script>
 </body>
