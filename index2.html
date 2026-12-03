@@ -82,9 +82,10 @@
       left: 0;
       display: flex;
       align-items: center;
-      gap: 4px;
-      font-size: clamp(24px, 2.6vw, 42px);
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+      gap: 12px;
+      /* 27 inç Dikey ekran için devasa boyutlandırma (5x+ efektif büyüklük) */
+      font-size: clamp(80px, 12vw, 160px);
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
       opacity: 0;
       transform-origin: center center;
       will-change: transform, opacity;
@@ -93,7 +94,7 @@
     .sleigh-train {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 12px;
     }
 
     .sleigh-piece {
@@ -118,21 +119,21 @@
     }
 
     .sleigh-coffee-bag {
-      font-size: clamp(18px, 1.8vw, 28px);
+      font-size: clamp(60px, 9vw, 130px);
       animation: coffeeBounce 0.55s ease-in-out infinite alternate;
     }
 
     @keyframes coffeeBounce {
       from { transform: translateY(0) scale(1); }
-      to { transform: translateY(-4px) scale(1.08); }
+      to { transform: translateY(-12px) scale(1.08); }
     }
 
     .dropped-coffee {
       position: fixed;
-      font-size: clamp(18px, 1.8vw, 28px);
+      font-size: clamp(60px, 9vw, 130px);
       pointer-events: none;
       z-index: 75;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
       animation: coffeeDrop 2.2s ease-out forwards;
     }
 
@@ -143,10 +144,10 @@
       }
       15% {
         opacity: 1;
-        transform: translate3d(0, 14px, 0) scale(1.1) rotate(8deg);
+        transform: translate3d(0, 24px, 0) scale(1.1) rotate(8deg);
       }
       100% {
-        transform: translate3d(0, 105px, 0) scale(0.85) rotate(-8deg);
+        transform: translate3d(0, 180px, 0) scale(0.85) rotate(-8deg);
         opacity: 0;
       }
     }
@@ -161,29 +162,29 @@
     }
 
     .santa-badge {
-      bottom: 14px;
-      left: 18px;
-      font-size: clamp(28px, 3.2vw, 48px);
+      bottom: 20px;
+      left: 24px;
+      font-size: clamp(40px, 4.5vw, 65px);
       animation: santaBob 3.2s ease-in-out infinite;
     }
 
     .tree-left {
-      bottom: 12px;
-      left: clamp(72px, 8vw, 118px);
-      font-size: clamp(26px, 2.8vw, 42px);
+      bottom: 18px;
+      left: clamp(100px, 11vw, 160px);
+      font-size: clamp(38px, 4.2vw, 60px);
       animation: treeSway 4s ease-in-out infinite;
     }
 
     .tree-right {
-      bottom: 12px;
-      right: 18px;
-      font-size: clamp(26px, 2.8vw, 42px);
+      bottom: 18px;
+      right: 24px;
+      font-size: clamp(38px, 4.2vw, 60px);
       animation: treeSway 4s ease-in-out infinite reverse;
     }
 
     @keyframes santaBob {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
     }
 
     @keyframes treeSway {
@@ -755,7 +756,7 @@
     function pickRandomSleighRoute() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const pad = 220;
+      const pad = 240; // Büyük boyut için padding artırıldı
       const rand = (min, max) => min + Math.random() * (max - min);
 
       const routes = [
@@ -770,8 +771,8 @@
       ];
 
       const chosen = routes[Math.floor(Math.random() * routes.length)]();
-      chosen.waveAmp = rand(18, 52);
-      chosen.waveFreq = rand(2, 4.5);
+      chosen.waveAmp = rand(20, 60);
+      chosen.waveFreq = rand(2, 4);
       chosen.wavePhase = rand(0, Math.PI * 2);
       return chosen;
     }
@@ -796,7 +797,7 @@
       if (movesLeft) {
         angleDeg = angleDeg > 0 ? angleDeg - 180 : angleDeg + 180;
       }
-      angleDeg = Math.max(-32, Math.min(32, angleDeg));
+      angleDeg = Math.max(-28, Math.min(28, angleDeg));
 
       const len = Math.hypot(dx, dy) || 1;
       const perpX = -dy / len;
