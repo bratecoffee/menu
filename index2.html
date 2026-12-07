@@ -67,7 +67,7 @@
       }
     }
 
-    /* Noel Baba & Geyik Kızağı (Kahve Dağıtımı) */
+    /* Noel Baba, 4 Geyik ve Brate Coffee Kızağı (Şeffaf SVG Katmanı) */
     .sleigh-layer {
       position: fixed;
       inset: 0;
@@ -76,79 +76,79 @@
       overflow: hidden;
     }
 
-    .santa-sleigh {
+    .santa-sleigh-roam {
       position: fixed;
       top: 0;
       left: 0;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      /* 27 inç Dikey ekran için devasa boyutlandırma (5x+ efektif büyüklük) */
-      font-size: clamp(80px, 12vw, 160px);
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+      width: clamp(320px, 40vw, 600px);
+      height: auto;
       opacity: 0;
+      pointer-events: none;
       transform-origin: center center;
       will-change: transform, opacity;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.7));
     }
 
-    .sleigh-train {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
+    /* Yatay (16:9) Modda Kızağı Ekrana Göre Küçült */
+    body.force-landscape .santa-sleigh-roam {
+      width: clamp(220px, 24vw, 380px);
     }
 
-    .sleigh-piece {
-      display: inline-block;
-      transition: transform 0.12s linear;
+    @media (orientation: landscape) {
+      body:not(.portrait-mode) .santa-sleigh-roam {
+        width: clamp(220px, 24vw, 380px);
+      }
     }
 
-    /* Sola giderken arkadan öne sıralama: Kahve -> Noel Baba -> Kızak -> Geyik -> Geyik */
-    .santa-sleigh.flip-x .sleigh-train {
-      flex-direction: row-reverse;
+    .reindeer-leg-front {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: legGallopA 0.4s ease-in-out infinite alternate;
     }
 
-    /* Varsayılan sağa gidişte: geyik ve kızak sola dönük çizildiği için öne bakacak şekilde çevrilir */
-    .santa-sleigh:not(.flip-x) .deer-piece,
-    .santa-sleigh:not(.flip-x) .sleigh-piece {
-      transform: scaleX(-1);
+    .reindeer-leg-back {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: legGallopB 0.4s ease-in-out infinite alternate;
     }
 
-    /* Sola gidişte: geyik ve kızak doğal haliyle sola bakar, Noel Baba sola dönükse çevrilir */
-    .santa-sleigh.flip-x .santa-piece {
-      transform: scaleX(-1);
+    @keyframes legGallopA {
+      0% { transform: rotate(-20deg); }
+      100% { transform: rotate(22deg); }
     }
 
-    .sleigh-coffee-bag {
-      font-size: clamp(60px, 9vw, 130px);
-      animation: coffeeBounce 0.55s ease-in-out infinite alternate;
+    @keyframes legGallopB {
+      0% { transform: rotate(20deg); }
+      100% { transform: rotate(-22deg); }
     }
 
-    @keyframes coffeeBounce {
-      from { transform: translateY(0) scale(1); }
-      to { transform: translateY(-12px) scale(1.08); }
-    }
-
-    .dropped-coffee {
+    /* Düşen Kahve Fincanı Hediyeleri */
+    .coffee-gift {
       position: fixed;
-      font-size: clamp(60px, 9vw, 130px);
+      z-index: 85;
+      font-size: clamp(26px, 2.8vw, 42px);
       pointer-events: none;
-      z-index: 75;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
-      animation: coffeeDrop 2.2s ease-out forwards;
+      user-select: none;
+      filter: drop-shadow(0 0 12px rgba(244, 208, 111, 0.9)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+      animation: giftDrop 3.2s cubic-bezier(0.25, 0.8, 0.4, 1) forwards;
     }
 
-    @keyframes coffeeDrop {
+    @keyframes giftDrop {
       0% {
-        transform: translate3d(0, 0, 0) scale(0.7) rotate(-10deg);
         opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(-15deg);
       }
       15% {
         opacity: 1;
-        transform: translate3d(0, 24px, 0) scale(1.1) rotate(8deg);
+        transform: translate(-50%, -20px) scale(1.15) rotate(8deg);
+      }
+      80% {
+        opacity: 0.9;
+        transform: translate(-50%, 110px) scale(1) rotate(-10deg);
       }
       100% {
-        transform: translate3d(0, 180px, 0) scale(0.85) rotate(-8deg);
         opacity: 0;
+        transform: translate(-50%, 160px) scale(0.75) rotate(12deg);
       }
     }
 
@@ -638,17 +638,106 @@
   <!-- Kar Taneleri -->
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-  <!-- Noel Baba & Geyik Kızağı (Kahve Dağıtımı) -->
+  <!-- Noel Baba, 4 Geyik ve Brate Coffee Kızağı -->
   <div class="sleigh-layer" id="sleighLayer" aria-hidden="true">
-    <div class="santa-sleigh" id="santaSleigh">
-      <div class="sleigh-train" id="sleighTrain">
-        <span class="sleigh-coffee-bag">☕</span>
-        <span class="sleigh-piece santa-piece">🎅</span>
-        <span class="sleigh-piece sleigh-wagon-piece">🛷</span>
-        <span class="sleigh-piece deer-piece">🦌</span>
-        <span class="sleigh-piece deer-piece">🦌</span>
-      </div>
-    </div>
+    <svg id="santaSleigh" class="santa-sleigh-roam" viewBox="0 0 600 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Dizgin İpleri -->
+      <line x1="168" y1="98" x2="235" y2="88" stroke="#f4d06f" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85" />
+      <line x1="235" y1="88" x2="365" y2="82" stroke="#f4d06f" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85" />
+
+      <!-- Kızak -->
+      <g id="sleighGroup">
+        <path d="M32 132 H160 C174 132 184 122 184 108" stroke="#f4d06f" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="58" y1="112" x2="58" y2="132" stroke="#d4a373" stroke-width="4" />
+        <line x1="138" y1="112" x2="138" y2="132" stroke="#d4a373" stroke-width="4" />
+        <path d="M40 78 H162 L148 113 H52 L40 78 Z" fill="#b71c1c" stroke="#f4d06f" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M36 78 H166" stroke="#f4d06f" stroke-width="4" stroke-linecap="round" />
+        <!-- Kızak Üzerinde Brate Coffee Yazısı -->
+        <text id="sleighText" x="100" y="101" text-anchor="middle" fill="#f4d06f" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" font-weight="700" letter-spacing="0.8">Brate Coffee</text>
+        <!-- Hediyeler -->
+        <rect x="48" y="58" width="22" height="20" rx="2" fill="#2a9d8f" stroke="#185c54" stroke-width="1.5" />
+        <line x1="59" y1="58" x2="59" y2="78" stroke="#f4d06f" stroke-width="2" />
+        <rect x="74" y="52" width="24" height="26" rx="2" fill="#f4d06f" stroke="#b58d22" stroke-width="1.5" />
+        <line x1="86" y1="52" x2="86" y2="78" stroke="#d62828" stroke-width="2" />
+      </g>
+
+      <!-- Noel Baba -->
+      <g id="santaGroup" transform="translate(110, 32)">
+        <ellipse cx="14" cy="36" rx="15" ry="14" fill="#d62828" />
+        <rect x="0" y="36" width="28" height="5" fill="#1e1612" />
+        <rect x="11" y="35" width="6" height="7" rx="1" fill="#f4d06f" />
+        <circle cx="15" cy="14" r="9.5" fill="#ffd6ba" />
+        <path d="M6 15 C5 28 25 28 24 15 C21 20 9 20 6 15 Z" fill="#ffffff" />
+        <circle cx="13" cy="13" r="1.3" fill="#1e1612" />
+        <circle cx="18" cy="13" r="1.3" fill="#1e1612" />
+        <circle cx="16" cy="15.5" r="1.6" fill="#e63946" />
+        <path d="M6 10 L15 -4 L25 9 Z" fill="#d62828" />
+        <rect x="5" y="7" width="21" height="4.5" rx="2" fill="#ffffff" />
+        <circle cx="15" cy="-5" r="3.5" fill="#ffffff" />
+      </g>
+
+      <!-- Arka Geyik Çifti -->
+      <g id="deerRearTop" transform="translate(215, 58)">
+        <line x1="12" y1="28" x2="8" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <line x1="34" y1="28" x2="38" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <ellipse cx="24" cy="22" rx="17" ry="10" fill="#8d5524" />
+        <circle cx="8" cy="20" r="4" fill="#ffffff" />
+        <line x1="15" y1="28" x2="18" y2="45" stroke="#8d5524" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <line x1="31" y1="28" x2="27" y2="45" stroke="#8d5524" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <path d="M36 18 L44 6 L54 10 L46 22 Z" fill="#8d5524" />
+        <circle cx="51" cy="9" r="6.5" fill="#8d5524" />
+        <circle cx="57" cy="9.5" r="2.3" fill="#d62828" />
+        <circle cx="50" cy="7.5" r="1.2" fill="#1e1612" />
+        <path d="M45 5 L42 -6 M42 -2 L37 -5 M42 -4 L45 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      <g id="deerRearBottom" transform="translate(230, 82)">
+        <line x1="12" y1="28" x2="7" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <line x1="34" y1="28" x2="39" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <ellipse cx="24" cy="22" rx="17" ry="10" fill="#7a481e" />
+        <circle cx="8" cy="20" r="4" fill="#ffffff" />
+        <line x1="15" y1="28" x2="19" y2="45" stroke="#7a481e" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <line x1="31" y1="28" x2="26" y2="45" stroke="#7a481e" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <path d="M36 18 L44 6 L54 10 L46 22 Z" fill="#7a481e" />
+        <circle cx="51" cy="9" r="6.5" fill="#7a481e" />
+        <circle cx="57" cy="9.5" r="2.3" fill="#d62828" />
+        <circle cx="50" cy="7.5" r="1.2" fill="#1e1612" />
+        <path d="M45 5 L42 -6 M42 -2 L37 -5 M42 -4 L45 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      <!-- Ön Geyik Çifti -->
+      <g id="deerFrontTop" transform="translate(335, 50)">
+        <line x1="12" y1="28" x2="8" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <line x1="34" y1="28" x2="38" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <ellipse cx="24" cy="22" rx="17" ry="10" fill="#8d5524" />
+        <circle cx="8" cy="20" r="4" fill="#ffffff" />
+        <line x1="15" y1="28" x2="18" y2="45" stroke="#8d5524" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <line x1="31" y1="28" x2="27" y2="45" stroke="#8d5524" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <path d="M36 18 L44 6 L54 10 L46 22 Z" fill="#8d5524" />
+        <circle cx="51" cy="9" r="6.5" fill="#8d5524" />
+        <circle cx="57" cy="9.5" r="2.5" fill="#ff3b3b" />
+        <circle cx="50" cy="7.5" r="1.2" fill="#1e1612" />
+        <path d="M45 5 L42 -6 M42 -2 L37 -5 M42 -4 L45 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      <g id="deerFrontBottom" transform="translate(350, 74)">
+        <line x1="12" y1="28" x2="7" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <line x1="34" y1="28" x2="39" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
+        <ellipse cx="24" cy="22" rx="17" ry="10" fill="#7a481e" />
+        <circle cx="8" cy="20" r="4" fill="#ffffff" />
+        <line x1="15" y1="28" x2="19" y2="45" stroke="#7a481e" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <line x1="31" y1="28" x2="26" y2="45" stroke="#7a481e" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-front" />
+        <path d="M36 18 L44 6 L54 10 L46 22 Z" fill="#7a481e" />
+        <circle cx="51" cy="9" r="6.5" fill="#7a481e" />
+        <circle cx="57" cy="9.5" r="2.5" fill="#ff3b3b" />
+        <circle cx="50" cy="7.5" r="1.2" fill="#1e1612" />
+        <path d="M45 5 L42 -6 M42 -2 L37 -5 M42 -4 L45 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+    </svg>
   </div>
 
   <!-- Noel Baba & Yılbaşı Ağaçları -->
@@ -739,50 +828,47 @@
     }
 
     // =========================================================================
-    // NOEL BABA GEYİK KIZAĞI — TAM RASTGELE ROTA & 10 SN SÜRE
+    // NOEL BABA, 4 GEYİK & BRATE COFFEE KIZAĞI — ROTA + 3 KAHVE HEDİYESİ
     // =========================================================================
+    const MAX_ROAM_OPACITY = 0.72;
     let sleighAnimFrame = null;
-    let sleighDropIntervals = [];
 
-    function clearSleighEffects() {
-      if (sleighAnimFrame) {
-        cancelAnimationFrame(sleighAnimFrame);
-        sleighAnimFrame = null;
-      }
-      sleighDropIntervals.forEach((id) => clearTimeout(id));
-      sleighDropIntervals = [];
+    function dropCoffeeGift(x, y) {
+      const layer = document.getElementById("sleighLayer");
+      if (!layer) return;
+      const safeX = Math.max(40, Math.min(window.innerWidth - 40, x));
+      const safeY = Math.max(40, Math.min(window.innerHeight - 180, y));
+      const gift = document.createElement("div");
+      gift.className = "coffee-gift";
+      gift.textContent = "☕";
+      gift.style.left = safeX.toFixed(1) + "px";
+      gift.style.top = safeY.toFixed(1) + "px";
+      layer.appendChild(gift);
+      setTimeout(() => gift.remove(), 3300);
     }
 
     function pickRandomSleighRoute() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const pad = 240; // Büyük boyut için padding artırıldı
+      const pad = 300;
       const rand = (min, max) => min + Math.random() * (max - min);
-
       const routes = [
-        () => ({ sx: -pad, sy: rand(h * 0.12, h * 0.82), ex: w + pad, ey: rand(h * 0.12, h * 0.82) }),
-        () => ({ sx: w + pad, sy: rand(h * 0.12, h * 0.82), ex: -pad, ey: rand(h * 0.12, h * 0.82) }),
-        () => ({ sx: rand(w * 0.12, w * 0.88), sy: -pad, ex: rand(w * 0.12, w * 0.88), ey: h + pad }),
-        () => ({ sx: rand(w * 0.12, w * 0.88), sy: h + pad, ex: rand(w * 0.12, w * 0.88), ey: -pad }),
-        () => ({ sx: -pad, sy: rand(-60, h * 0.45), ex: w + pad, ey: rand(h * 0.55, h + 60) }),
-        () => ({ sx: -pad, sy: rand(h * 0.55, h + 60), ex: w + pad, ey: rand(-60, h * 0.45) }),
-        () => ({ sx: w + pad, sy: rand(-60, h * 0.45), ex: -pad, ey: rand(h * 0.55, h + 60) }),
-        () => ({ sx: w + pad, sy: rand(h * 0.55, h + 60), ex: -pad, ey: rand(-60, h * 0.45) })
+        () => ({ sx: -pad, sy: rand(h * 0.15, h * 0.8), ex: w + pad, ey: rand(h * 0.15, h * 0.8) }),
+        () => ({ sx: w + pad, sy: rand(h * 0.15, h * 0.8), ex: -pad, ey: rand(h * 0.15, h * 0.8) }),
+        () => ({ sx: -pad, sy: rand(-40, h * 0.45), ex: w + pad, ey: rand(h * 0.5, h + 40) }),
+        () => ({ sx: w + pad, sy: rand(-40, h * 0.45), ex: -pad, ey: rand(h * 0.5, h + 40) })
       ];
-
       const chosen = routes[Math.floor(Math.random() * routes.length)]();
-      chosen.waveAmp = rand(20, 60);
-      chosen.waveFreq = rand(2, 4);
+      chosen.waveAmp = rand(25, 65);
+      chosen.waveFreq = rand(2, 3.5);
       chosen.wavePhase = rand(0, Math.PI * 2);
       return chosen;
     }
 
     function launchSantaSleigh() {
       const sleigh = document.getElementById("santaSleigh");
-      const layer = document.getElementById("sleighLayer");
-      if (!sleigh || !layer) return;
-
-      clearSleighEffects();
+      if (!sleigh) return;
+      if (sleighAnimFrame) cancelAnimationFrame(sleighAnimFrame);
 
       const route = pickRandomSleighRoute();
       const dx = route.ex - route.sx;
@@ -791,47 +877,50 @@
       const startTime = performance.now();
 
       const movesLeft = dx < -15;
-      sleigh.classList.toggle("flip-x", movesLeft);
+      const scaleX = movesLeft ? -1 : 1;
+
+      const sleighText = document.getElementById("sleighText");
+      if (sleighText) {
+        sleighText.setAttribute("transform", movesLeft ? "translate(200, 0) scale(-1, 1)" : "");
+      }
 
       let angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-      if (movesLeft) {
-        angleDeg = angleDeg > 0 ? angleDeg - 180 : angleDeg + 180;
-      }
-      angleDeg = Math.max(-28, Math.min(28, angleDeg));
+      if (movesLeft) angleDeg = angleDeg > 0 ? angleDeg - 180 : angleDeg + 180;
+      angleDeg = Math.max(-25, Math.min(25, angleDeg));
 
       const len = Math.hypot(dx, dy) || 1;
       const perpX = -dy / len;
       const perpY = dx / len;
 
-      const dropFractions = [0.16, 0.34, 0.52, 0.70, 0.86];
-      dropFractions.forEach((frac) => {
-        const timerId = setTimeout(() => {
-          const rect = sleigh.getBoundingClientRect();
-          const coffee = document.createElement("span");
-          coffee.className = "dropped-coffee";
-          coffee.textContent = Math.random() > 0.25 ? "☕" : "✨";
-          coffee.style.left = (rect.left + rect.width * 0.5) + "px";
-          coffee.style.top = (rect.top + rect.height * 0.5) + "px";
-          layer.appendChild(coffee);
-          setTimeout(() => coffee.remove(), 2300);
-        }, durationMs * frac);
-        sleighDropIntervals.push(timerId);
-      });
+      let dropped25 = false;
+      let dropped50 = false;
+      let dropped75 = false;
 
       function step(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(1, elapsed / durationMs);
-
+        const t = Math.min(1, (now - startTime) / durationMs);
         const wave = Math.sin(t * Math.PI * route.waveFreq + route.wavePhase) * route.waveAmp;
         const x = route.sx + dx * t + perpX * wave;
         const y = route.sy + dy * t + perpY * wave;
 
-        let opacity = 1;
-        if (t < 0.06) opacity = t / 0.06;
-        else if (t > 0.94) opacity = (1 - t) / 0.06;
+        if (!dropped25 && t >= 0.25) {
+          dropped25 = true;
+          dropCoffeeGift(x, y);
+        }
+        if (!dropped50 && t >= 0.50) {
+          dropped50 = true;
+          dropCoffeeGift(x, y);
+        }
+        if (!dropped75 && t >= 0.75) {
+          dropped75 = true;
+          dropCoffeeGift(x, y);
+        }
 
-        sleigh.style.opacity = opacity.toFixed(2);
-        sleigh.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angleDeg.toFixed(1)}deg)`;
+        let factor = 1;
+        if (t < 0.06) factor = t / 0.06;
+        else if (t > 0.94) factor = (1 - t) / 0.06;
+
+        sleigh.style.opacity = (MAX_ROAM_OPACITY * factor).toFixed(2);
+        sleigh.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angleDeg.toFixed(1)}deg) scaleX(${scaleX})`;
 
         if (t < 1) {
           sleighAnimFrame = requestAnimationFrame(step);
