@@ -122,14 +122,14 @@
       100% { transform: rotate(-22deg); }
     }
 
-    /* Düşen Kahve Fincanı Hediyeleri */
+    /* Düşen Kahve Fincanı Hediyeleri (3x Boyut) */
     .coffee-gift {
       position: fixed;
       z-index: 85;
-      font-size: clamp(26px, 2.8vw, 42px);
+      font-size: clamp(78px, 8.4vw, 126px);
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 0 12px rgba(244, 208, 111, 0.9)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 0 18px rgba(244, 208, 111, 0.95)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.75));
       animation: giftDrop 3.2s cubic-bezier(0.25, 0.8, 0.4, 1) forwards;
     }
 
@@ -338,6 +338,17 @@
       color: var(--text-muted);
       letter-spacing: 0.5px;
       text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .header-validity {
+      font-size: clamp(9.5px, 0.72vw, 12px);
+      color: var(--accent-copper);
+      font-weight: 500;
+      letter-spacing: 0.4px;
     }
 
     /* Grid Yapısı */
@@ -772,7 +783,10 @@
         <div class="brand-mark" id="fallbackMark" style="display:none;">B</div>
         <h1>Brate Coffee</h1>
       </div>
-      <div class="header-note">Fiyatlarımıza KDV dahildir • Mutlu yıllar dileriz ✨</div>
+      <div class="header-note">
+        <span>Fiyatlarımıza KDV dahildir • Mutlu yıllar dileriz ✨</span>
+        <span class="header-validity">09.09.2026 / 31.12.2026 arası geçerlidir</span>
+      </div>
     </header>
     <main class="menu-grid" id="menuGrid"></main>
   </div>
@@ -828,7 +842,7 @@
     }
 
     // =========================================================================
-    // NOEL BABA, 4 GEYİK & BRATE COFFEE KIZAĞI — ROTA + 3 KAHVE HEDİYESİ
+    // NOEL BABA, 4 GEYİK & BRATE COFFEE KIZAĞI — ROTA + NOEL BABA'DAN 3 HEDİYE
     // =========================================================================
     const MAX_ROAM_OPACITY = 0.72;
     let sleighAnimFrame = null;
@@ -836,8 +850,8 @@
     function dropCoffeeGift(x, y) {
       const layer = document.getElementById("sleighLayer");
       if (!layer) return;
-      const safeX = Math.max(40, Math.min(window.innerWidth - 40, x));
-      const safeY = Math.max(40, Math.min(window.innerHeight - 180, y));
+      const safeX = Math.max(60, Math.min(window.innerWidth - 60, x));
+      const safeY = Math.max(60, Math.min(window.innerHeight - 200, y));
       const gift = document.createElement("div");
       gift.className = "coffee-gift";
       gift.textContent = "☕";
@@ -887,6 +901,7 @@
       let angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
       if (movesLeft) angleDeg = angleDeg > 0 ? angleDeg - 180 : angleDeg + 180;
       angleDeg = Math.max(-25, Math.min(25, angleDeg));
+      const angleRad = (angleDeg * Math.PI) / 180;
 
       const len = Math.hypot(dx, dy) || 1;
       const perpX = -dy / len;
@@ -896,23 +911,41 @@
       let dropped50 = false;
       let dropped75 = false;
 
+      // SVG viewBox (600x175) içinde Noel Baba'nın konumu: merkez (300, 87.5), Noel Baba (~124, 72)
+      function getSantaScreenPos(centerX, centerY, currentScale) {
+        const localX = (124 - 300) * scaleX * currentScale;
+        const localY = (72 - 87.5) * currentScale;
+        const rotX = localX * Math.cos(angleRad) - localY * Math.sin(angleRad);
+        const rotY = localX * Math.sin(angleRad) + localY * Math.cos(angleRad);
+        return {
+          x: centerX + rotX,
+          y: centerY + rotY
+        };
+      }
+
       function step(now) {
         const t = Math.min(1, (now - startTime) / durationMs);
         const wave = Math.sin(t * Math.PI * route.waveFreq + route.wavePhase) * route.waveAmp;
         const x = route.sx + dx * t + perpX * wave;
         const y = route.sy + dy * t + perpY * wave;
 
+        const renderedWidth = sleigh.getBoundingClientRect().width || 600;
+        const currentScale = renderedWidth / 600;
+
         if (!dropped25 && t >= 0.25) {
           dropped25 = true;
-          dropCoffeeGift(x, y);
+          const santaPos = getSantaScreenPos(x, y, currentScale);
+          dropCoffeeGift(santaPos.x, santaPos.y);
         }
         if (!dropped50 && t >= 0.50) {
           dropped50 = true;
-          dropCoffeeGift(x, y);
+          const santaPos = getSantaScreenPos(x, y, currentScale);
+          dropCoffeeGift(santaPos.x, santaPos.y);
         }
         if (!dropped75 && t >= 0.75) {
           dropped75 = true;
-          dropCoffeeGift(x, y);
+          const santaPos = getSantaScreenPos(x, y, currentScale);
+          dropCoffeeGift(santaPos.x, santaPos.y);
         }
 
         let factor = 1;
