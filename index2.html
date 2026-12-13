@@ -152,39 +152,47 @@
       }
     }
 
-    /* Yılbaşı Süslemeleri (Noel Baba & Ağaçlar) */
+    /* Alt Köşe Yılbaşı Süslemeleri — Menü Okunabilirliğini Bozmayacak Şekilde Ayarlandı */
     .holiday-decor {
       position: fixed;
-      z-index: 60;
+      z-index: 25;
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 7px;
+      border-radius: 12px;
+      background: rgba(20, 15, 12, 0.72);
+      border: 1px solid rgba(212, 163, 115, 0.22);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
 
     .santa-badge {
-      bottom: 20px;
-      left: 24px;
-      font-size: clamp(40px, 4.5vw, 65px);
+      bottom: 8px;
+      left: 10px;
+      font-size: clamp(20px, 2.2vmin, 30px);
       animation: santaBob 3.2s ease-in-out infinite;
     }
 
     .tree-left {
-      bottom: 18px;
-      left: clamp(100px, 11vw, 160px);
-      font-size: clamp(38px, 4.2vw, 60px);
+      bottom: 8px;
+      left: clamp(54px, 5.5vmin, 78px);
+      font-size: clamp(19px, 2vmin, 28px);
       animation: treeSway 4s ease-in-out infinite;
     }
 
     .tree-right {
-      bottom: 18px;
-      right: 24px;
-      font-size: clamp(38px, 4.2vw, 60px);
+      bottom: 8px;
+      right: 10px;
+      font-size: clamp(19px, 2vmin, 28px);
       animation: treeSway 4s ease-in-out infinite reverse;
     }
 
     @keyframes santaBob {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-8px) rotate(3deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
     }
 
     @keyframes treeSway {
@@ -240,7 +248,7 @@
       height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 1.3vh 1.8vw;
+      padding: 1.3vh 1.8vw 46px;
       background:
         radial-gradient(circle at 50% 0%, rgba(214, 40, 40, 0.16) 0%, transparent 38%),
         radial-gradient(circle at top center, #2b1e16 0%, #140f0c 66%);
@@ -285,7 +293,7 @@
       border: 1px solid rgba(244, 208, 111, 0.45);
       background: linear-gradient(135deg, rgba(42, 24, 18, 0.95), rgba(24, 18, 15, 0.95));
       box-shadow: 0 4px 24px rgba(214, 40, 40, 0.22), 0 4px 20px rgba(0, 0, 0, 0.45);
-      cursor: default;
+      cursor: pointer;
     }
 
     .santa-hat-corner {
@@ -389,6 +397,16 @@
       flex: 0 0 auto;
     }
 
+    .category-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid rgba(212, 163, 115, 0.22);
+      padding-bottom: 0.35vh;
+      margin-bottom: 0.45vh;
+    }
+
     .category-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(15px, 1.25vw, 23px);
@@ -396,12 +414,44 @@
       color: var(--accent-copper);
       text-transform: uppercase;
       letter-spacing: 1px;
-      border-bottom: 1px solid rgba(212, 163, 115, 0.22);
-      padding-bottom: 0.35vh;
-      margin-bottom: 0.45vh;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    /* Sürükle-bırak tutamaçları sadece yönetici modunda görünür */
+    .menu-drag-handle,
+    .menu-item-handle {
+      display: none;
+      cursor: grab;
+      color: var(--accent-gold);
+      line-height: 1;
+      border-radius: 5px;
+      background: rgba(244, 208, 111, 0.16);
+      border: 1px solid rgba(244, 208, 111, 0.35);
+      flex-shrink: 0;
+    }
+
+    body.admin-active .menu-drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      padding: 3px 6px;
+    }
+
+    body.admin-active .menu-item-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      padding: 1px 4px;
+    }
+
+    .menu-drag-handle:active,
+    .menu-item-handle:active {
+      cursor: grabbing;
     }
 
     .items-list {
@@ -421,6 +471,8 @@
       line-height: 1.22;
       min-width: 0;
       gap: 4px;
+      border-radius: 4px;
+      padding: 0 2px;
     }
 
     .item-name {
@@ -449,7 +501,7 @@
     }
 
     /* DİKEY MOD (9:16) */
-    body.portrait-mode .screen-wrapper { padding: 1.2vh 2.2vw; }
+    body.portrait-mode .screen-wrapper { padding: 1.2vh 2.2vw 48px; }
     body.portrait-mode .header { grid-template-columns: auto 1fr auto; }
     body.portrait-mode .tagline { display: none; }
     body.portrait-mode .brand-center h1 { font-size: clamp(22px, 3.2vw, 40px); }
@@ -459,7 +511,7 @@
     body.portrait-mode .menu-item { font-size: clamp(10.5px, 1.32vw, 16px); line-height: 1.16; }
 
     @media (orientation: portrait) {
-      body:not(.force-landscape) .screen-wrapper { padding: 1.2vh 2.2vw; }
+      body:not(.force-landscape) .screen-wrapper { padding: 1.2vh 2.2vw 48px; }
       body:not(.force-landscape) .header { grid-template-columns: auto 1fr auto; }
       body:not(.force-landscape) .tagline { display: none; }
       body:not(.force-landscape) .brand-center h1 { font-size: clamp(22px, 3.2vw, 40px); }
@@ -571,6 +623,32 @@
       border-color: var(--accent-copper);
     }
 
+    /* Sürükle-Bırak Stilleri */
+    .drag-handle {
+      cursor: grab;
+      color: var(--accent-copper);
+      font-size: 16px;
+      padding: 4px 6px;
+      user-select: none;
+      border-radius: 6px;
+      background: rgba(212, 163, 115, 0.1);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .dragging {
+      opacity: 0.45;
+      border-style: dashed !important;
+      border-color: var(--accent-gold) !important;
+    }
+
+    .drag-over {
+      border-top: 2px solid var(--accent-gold) !important;
+      background: rgba(244, 208, 111, 0.08);
+    }
+
     .admin-cat-card {
       background: #231a15;
       border: 1px solid var(--border-soft);
@@ -608,11 +686,12 @@
 
     .admin-item-row {
       display: grid;
-      grid-template-columns: 1fr 120px auto auto;
+      grid-template-columns: 28px 1fr 120px auto auto;
       gap: 8px;
       align-items: center;
-      padding: 6px 0;
+      padding: 6px 4px;
       border-bottom: 1px solid rgba(255,255,255,0.04);
+      border-radius: 6px;
     }
 
     .admin-item-row.is-hidden {
@@ -771,7 +850,7 @@
       <div class="header-left">
         <span class="tagline">🎄 Mutlu Yıllar • Artisan Roastery &amp; Lounge</span>
       </div>
-      <div class="brand-center" id="brandLogo">
+      <div class="brand-center" id="brandLogo" title="Yönetici paneli için 5 kez tıklayın">
         <span class="santa-hat-corner" aria-hidden="true">🎅</span>
         <img
           src="https://bratecoffee.github.io/logo.png"
@@ -795,8 +874,9 @@
   <div class="admin-overlay" id="adminOverlay">
     <div class="admin-panel">
       <div class="admin-header">
-        <h2>Brate Coffee — Menü &amp; Stok Yönetimi</h2>
+        <h2>Brate Coffee — Menü &amp; Stok Yönetimi (Yönetici Sürükle &amp; Bırak)</h2>
         <div class="admin-actions">
+          <button class="btn btn-ghost" onclick="sortAlphabeticallyNow()">🔤 İsim Sırasına Diz</button>
           <button class="btn btn-ghost" onclick="exportMenuJSON()">📋 Kodu Kopyala</button>
           <button class="btn btn-danger" onclick="resetToDefault()">↺ İlk Hale Dön</button>
           <button class="btn btn-primary" onclick="closeAdmin()">✓ Kaydet &amp; Kapat</button>
@@ -911,7 +991,6 @@
       let dropped50 = false;
       let dropped75 = false;
 
-      // SVG viewBox (600x175) içinde Noel Baba'nın konumu: merkez (300, 87.5), Noel Baba (~124, 72)
       function getSantaScreenPos(centerX, centerY, currentScale) {
         const localX = (124 - 300) * scaleX * currentScale;
         const localY = (72 - 87.5) * currentScale;
@@ -1072,7 +1151,7 @@
     }, { once: true });
 
     // =========================================================================
-    // MENÜ VERİLERİ & CLOUDFLARE KV SENKRONİZASYONU
+    // MENÜ VERİLERİ, ALFABETİK SIRALAMA & CLOUDFLARE KV SENKRONİZASYONU
     // =========================================================================
     const MENU_API_URL = "https://brate-menu-api.bratecoffee35.workers.dev/menu";
 
@@ -1211,9 +1290,25 @@
       }
     ];
 
+    function sortMenuAlphabetically(data) {
+      return data
+        .slice()
+        .sort((a, b) => (a.baslik || "").localeCompare(b.baslik || "", "tr", { sensitivity: "base" }))
+        .map(cat => ({
+          ...cat,
+          urunler: (cat.urunler || [])
+            .slice()
+            .sort((u1, u2) => (u1.ad || "").localeCompare(u2.ad || "", "tr", { sensitivity: "base" }))
+        }));
+    }
+
     const STORAGE_KEY = "brate_coffee_menu_index2_v1";
-    let menuData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(VARSAYILAN_MENU));
+    const SAVED_LOCAL = localStorage.getItem(STORAGE_KEY);
+    let menuData = SAVED_LOCAL
+      ? JSON.parse(SAVED_LOCAL)
+      : sortMenuAlphabetically(JSON.parse(JSON.stringify(VARSAYILAN_MENU)));
     let lastMenuSerialized = JSON.stringify(menuData);
+    let isAdminAuthorized = false;
 
     const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("brate_menu_index2_sync") : null;
 
@@ -1254,6 +1349,7 @@
         if (Array.isArray(remoteData)) {
           applyMenuData(remoteData, false);
         } else if (remoteData === null) {
+          menuData = sortMenuAlphabetically(menuData);
           await pushMenuToCloud();
         }
       } catch (err) {}
@@ -1276,6 +1372,14 @@
     function saveMenu() {
       applyMenuData(menuData, true);
       pushMenuToCloud();
+    }
+
+    function sortAlphabeticallyNow() {
+      if (!isAdminAuthorized) return;
+      menuData = sortMenuAlphabetically(menuData);
+      saveMenu();
+      renderAdmin();
+      showToast("Kategoriler ve ürünler isim sırasına dizildi!");
     }
 
     setInterval(pullMenuFromCloud, 10000);
@@ -1305,29 +1409,190 @@
       setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
-    function createCategoryCard(cat) {
+    // =========================================================================
+    // SADECE YÖNETİCİ (5 TIKLAMA) İÇİN SÜRÜKLE-BIRAK
+    // =========================================================================
+    let dragState = null;
+
+    function clearDragHighlights() {
+      document.querySelectorAll(".dragging, .drag-over").forEach(el => {
+        el.classList.remove("dragging", "drag-over");
+      });
+    }
+
+    function moveArrayItem(arr, fromIdx, toIdx) {
+      if (!isAdminAuthorized) return;
+      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length) return;
+      const [moved] = arr.splice(fromIdx, 1);
+      arr.splice(toIdx, 0, moved);
+    }
+
+    function moveItemBetweenCategories(fromCatIdx, fromItemIdx, toCatIdx, toItemIdx = null) {
+      if (!isAdminAuthorized) return;
+      const sourceCat = menuData[fromCatIdx];
+      const targetCat = menuData[toCatIdx];
+      if (!sourceCat || !targetCat) return;
+      if (fromItemIdx < 0 || fromItemIdx >= sourceCat.urunler.length) return;
+
+      const [movedItem] = sourceCat.urunler.splice(fromItemIdx, 1);
+      if (toItemIdx === null || toItemIdx < 0 || toItemIdx > targetCat.urunler.length) {
+        targetCat.urunler.push(movedItem);
+      } else {
+        targetCat.urunler.splice(toItemIdx, 0, movedItem);
+      }
+    }
+
+    function createCategoryCard(cat, catIdx) {
       const aktifUrunler = cat.urunler.filter(u => u.aktif !== false);
       if (aktifUrunler.length === 0) return null;
 
       const card = document.createElement("section");
       card.className = "category-card" + (aktifUrunler.length <= 4 ? " compact" : "");
+      card.dataset.catIdx = catIdx;
+
+      card.addEventListener("dragover", (e) => {
+        if (!isAdminAuthorized || !dragState) return;
+        e.preventDefault();
+        if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) {
+          card.classList.add("drag-over");
+        }
+      });
+
+      card.addEventListener("dragleave", () => {
+        card.classList.remove("drag-over");
+      });
+
+      card.addEventListener("drop", (e) => {
+        if (!isAdminAuthorized || !dragState) return;
+        e.preventDefault();
+        card.classList.remove("drag-over");
+
+        if (dragState.type === "category") {
+          const fromIdx = dragState.fromCatIdx;
+          if (fromIdx !== catIdx) {
+            moveArrayItem(menuData, fromIdx, catIdx);
+            saveMenu();
+            renderMenu();
+            showToast("Kategori sırası güncellendi!");
+          }
+        } else if (dragState.type === "item") {
+          const { fromCatIdx, fromItemIdx } = dragState;
+          const targetRow = e.target.closest(".menu-item");
+          if (!targetRow) {
+            moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, cat.urunler.length);
+            saveMenu();
+            renderMenu();
+            showToast("Ürün taşındı!");
+          }
+        }
+
+        dragState = null;
+        clearDragHighlights();
+      });
+
+      const headerRow = document.createElement("div");
+      headerRow.className = "category-header-row";
 
       const title = document.createElement("h2");
       title.className = "category-title";
       title.textContent = cat.baslik;
-      card.appendChild(title);
+
+      const catHandle = document.createElement("span");
+      catHandle.className = "menu-drag-handle";
+      catHandle.draggable = isAdminAuthorized;
+      catHandle.title = "Yönetici: Kategoriyi sürükleyip taşı";
+      catHandle.textContent = "☰";
+
+      catHandle.addEventListener("dragstart", (e) => {
+        if (!isAdminAuthorized) {
+          e.preventDefault();
+          return;
+        }
+        e.stopPropagation();
+        dragState = { type: "category", fromCatIdx: catIdx };
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", `menu-cat:${catIdx}`);
+        setTimeout(() => card.classList.add("dragging"), 0);
+      });
+
+      catHandle.addEventListener("dragend", () => {
+        dragState = null;
+        clearDragHighlights();
+      });
+
+      headerRow.appendChild(title);
+      headerRow.appendChild(catHandle);
+      card.appendChild(headerRow);
 
       const list = document.createElement("div");
       list.className = "items-list";
 
-      aktifUrunler.forEach(item => {
+      cat.urunler.forEach((item, actualItemIdx) => {
+        if (item.aktif === false) return;
+
         const row = document.createElement("div");
         row.className = "menu-item";
         row.innerHTML = `
+          <span class="menu-item-handle" draggable="${isAdminAuthorized}" title="Yönetici: Ürünü sürükleyip taşı">⋮⋮</span>
           <span class="item-name">${item.ad}</span>
           <span class="item-dots"></span>
           <span class="item-price">${item.fiyat}</span>
         `;
+
+        const itemHandle = row.querySelector(".menu-item-handle");
+        itemHandle.addEventListener("dragstart", (e) => {
+          if (!isAdminAuthorized) {
+            e.preventDefault();
+            return;
+          }
+          e.stopPropagation();
+          dragState = { type: "item", fromCatIdx: catIdx, fromItemIdx: actualItemIdx };
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", `menu-item:${catIdx}:${actualItemIdx}`);
+          setTimeout(() => row.classList.add("dragging"), 0);
+        });
+
+        itemHandle.addEventListener("dragend", () => {
+          dragState = null;
+          clearDragHighlights();
+        });
+
+        row.addEventListener("dragover", (e) => {
+          if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
+          e.preventDefault();
+          e.stopPropagation();
+          row.classList.add("drag-over");
+        });
+
+        row.addEventListener("dragleave", () => {
+          row.classList.remove("drag-over");
+        });
+
+        row.addEventListener("drop", (e) => {
+          if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
+          e.preventDefault();
+          e.stopPropagation();
+          row.classList.remove("drag-over");
+
+          const { fromCatIdx, fromItemIdx } = dragState;
+          if (fromCatIdx === catIdx) {
+            if (fromItemIdx !== actualItemIdx) {
+              moveArrayItem(cat.urunler, fromItemIdx, actualItemIdx);
+              saveMenu();
+              renderMenu();
+              showToast("Ürün sırası güncellendi!");
+            }
+          } else {
+            moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, actualItemIdx);
+            saveMenu();
+            renderMenu();
+            showToast("Ürün diğer kategoriye taşındı!");
+          }
+
+          dragState = null;
+          clearDragHighlights();
+        });
+
         list.appendChild(row);
       });
 
@@ -1354,8 +1619,8 @@
         grid.appendChild(col);
       }
 
-      menuData.forEach(cat => {
-        const card = createCategoryCard(cat);
+      menuData.forEach((cat, catIdx) => {
+        const card = createCategoryCard(cat, catIdx);
         if (!card) return;
 
         const aktifSayisi = cat.urunler.filter(u => u.aktif !== false).length;
@@ -1374,27 +1639,77 @@
     }
 
     function openAdmin() {
+      isAdminAuthorized = true;
+      document.body.classList.add("admin-active");
+      renderMenu();
       renderAdmin();
       document.getElementById("adminOverlay").classList.add("open");
     }
 
     function closeAdmin() {
       document.getElementById("adminOverlay").classList.remove("open");
+      isAdminAuthorized = false;
+      document.body.classList.remove("admin-active");
+      dragState = null;
+      clearDragHighlights();
       saveMenu();
-      showToast("Tüm açık ekranlar güncellendi!");
+      renderMenu();
+      showToast("Yönetici düzenlemeleri kaydedildi ve kilitlendi!");
     }
 
     function renderAdmin() {
+      if (!isAdminAuthorized) return;
       const container = document.getElementById("adminCategoriesContainer");
       container.innerHTML = "";
 
       menuData.forEach((cat, catIdx) => {
         const catCard = document.createElement("div");
         catCard.className = "admin-cat-card";
+        catCard.dataset.catIdx = catIdx;
+
+        catCard.addEventListener("dragover", (e) => {
+          if (!isAdminAuthorized || !dragState) return;
+          e.preventDefault();
+          if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) {
+            catCard.classList.add("drag-over");
+          }
+        });
+
+        catCard.addEventListener("dragleave", () => {
+          catCard.classList.remove("drag-over");
+        });
+
+        catCard.addEventListener("drop", (e) => {
+          if (!isAdminAuthorized || !dragState) return;
+          e.preventDefault();
+          catCard.classList.remove("drag-over");
+
+          if (dragState.type === "category") {
+            const fromIdx = dragState.fromCatIdx;
+            if (fromIdx !== catIdx) {
+              moveArrayItem(menuData, fromIdx, catIdx);
+              saveMenu();
+              renderAdmin();
+              showToast("Kategori sırası güncellendi!");
+            }
+          } else if (dragState.type === "item") {
+            const { fromCatIdx, fromItemIdx } = dragState;
+            const targetRow = e.target.closest(".admin-item-row");
+            if (!targetRow) {
+              moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, cat.urunler.length);
+              saveMenu();
+              renderAdmin();
+              showToast("Ürün taşındı!");
+            }
+          }
+          dragState = null;
+          clearDragHighlights();
+        });
 
         const header = document.createElement("div");
         header.className = "admin-cat-header";
         header.innerHTML = `
+          <span class="drag-handle" draggable="true" title="Kategoriyi mouse ile sürükleyip taşı">☰</span>
           <input type="text" class="admin-cat-title-input" value="${cat.baslik}" onchange="renameCategory(${catIdx}, this.value)" />
           <div style="display:flex; gap:6px;">
             <button class="btn btn-ghost" onclick="moveCategory(${catIdx}, -1)" title="Yukarı Taşı">↑</button>
@@ -1402,12 +1717,32 @@
             <button class="btn btn-danger" onclick="deleteCategory(${catIdx})">Kategoriyi Sil</button>
           </div>
         `;
+
+        const catHandle = header.querySelector(".drag-handle");
+        catHandle.addEventListener("dragstart", (e) => {
+          if (!isAdminAuthorized) {
+            e.preventDefault();
+            return;
+          }
+          e.stopPropagation();
+          dragState = { type: "category", fromCatIdx: catIdx };
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", `cat:${catIdx}`);
+          setTimeout(() => catCard.classList.add("dragging"), 0);
+        });
+
+        catHandle.addEventListener("dragend", () => {
+          dragState = null;
+          clearDragHighlights();
+        });
+
         catCard.appendChild(header);
 
         cat.urunler.forEach((item, itemIdx) => {
           const row = document.createElement("div");
           row.className = "admin-item-row" + (item.aktif === false ? " is-hidden" : "");
           row.innerHTML = `
+            <span class="drag-handle" draggable="true" title="Ürünü mouse ile sürükleyip taşı">⋮⋮</span>
             <input type="text" class="input-field" value="${item.ad}" onchange="updateItem(${catIdx}, ${itemIdx}, 'ad', this.value)" />
             <input type="text" class="input-field" value="${item.fiyat}" onchange="updateItem(${catIdx}, ${itemIdx}, 'fiyat', this.value)" />
             <button class="btn ${item.aktif !== false ? 'btn-success' : 'btn-ghost'}" onclick="toggleItemVisibility(${catIdx}, ${itemIdx})" title="Tükendi / Göster">
@@ -1415,6 +1750,61 @@
             </button>
             <button class="btn btn-danger" onclick="deleteItem(${catIdx}, ${itemIdx})" title="Ürünü Sil">Sil</button>
           `;
+
+          const itemHandle = row.querySelector(".drag-handle");
+          itemHandle.addEventListener("dragstart", (e) => {
+            if (!isAdminAuthorized) {
+              e.preventDefault();
+              return;
+            }
+            e.stopPropagation();
+            dragState = { type: "item", fromCatIdx: catIdx, fromItemIdx: itemIdx };
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", `item:${catIdx}:${itemIdx}`);
+            setTimeout(() => row.classList.add("dragging"), 0);
+          });
+
+          itemHandle.addEventListener("dragend", () => {
+            dragState = null;
+            clearDragHighlights();
+          });
+
+          row.addEventListener("dragover", (e) => {
+            if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
+            e.preventDefault();
+            e.stopPropagation();
+            row.classList.add("drag-over");
+          });
+
+          row.addEventListener("dragleave", () => {
+            row.classList.remove("drag-over");
+          });
+
+          row.addEventListener("drop", (e) => {
+            if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
+            e.preventDefault();
+            e.stopPropagation();
+            row.classList.remove("drag-over");
+
+            const { fromCatIdx, fromItemIdx } = dragState;
+            if (fromCatIdx === catIdx) {
+              if (fromItemIdx !== itemIdx) {
+                moveArrayItem(cat.urunler, fromItemIdx, itemIdx);
+                saveMenu();
+                renderAdmin();
+                showToast("Ürün sırası güncellendi!");
+              }
+            } else {
+              moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, itemIdx);
+              saveMenu();
+              renderAdmin();
+              showToast("Ürün diğer kategoriye taşındı!");
+            }
+
+            dragState = null;
+            clearDragHighlights();
+          });
+
           catCard.appendChild(row);
         });
 
@@ -1432,6 +1822,7 @@
     }
 
     function addCategory() {
+      if (!isAdminAuthorized) return;
       const input = document.getElementById("newCatName");
       const name = input.value.trim();
       if (!name) return;
@@ -1447,12 +1838,13 @@
     }
 
     function renameCategory(catIdx, newName) {
-      if (!newName.trim()) return;
+      if (!isAdminAuthorized || !newName.trim()) return;
       menuData[catIdx].baslik = newName.trim();
       saveMenu();
     }
 
     function deleteCategory(catIdx) {
+      if (!isAdminAuthorized) return;
       if (!confirm(`"${menuData[catIdx].baslik}" kategorisini ve içindeki tüm ürünleri silmek istediğinize emin misiniz?`)) return;
       menuData.splice(catIdx, 1);
       saveMenu();
@@ -1461,16 +1853,16 @@
     }
 
     function moveCategory(catIdx, dir) {
+      if (!isAdminAuthorized) return;
       const target = catIdx + dir;
       if (target < 0 || target >= menuData.length) return;
-      const temp = menuData[catIdx];
-      menuData[catIdx] = menuData[target];
-      menuData[target] = temp;
+      moveArrayItem(menuData, catIdx, target);
       saveMenu();
       renderAdmin();
     }
 
     function addItem(catIdx) {
+      if (!isAdminAuthorized) return;
       const nameEl = document.getElementById(`newItemName_${catIdx}`);
       const priceEl = document.getElementById(`newItemPrice_${catIdx}`);
       const ad = nameEl.value.trim();
@@ -1485,11 +1877,13 @@
     }
 
     function updateItem(catIdx, itemIdx, field, val) {
+      if (!isAdminAuthorized) return;
       menuData[catIdx].urunler[itemIdx][field] = val.trim();
       saveMenu();
     }
 
     function toggleItemVisibility(catIdx, itemIdx) {
+      if (!isAdminAuthorized) return;
       const current = menuData[catIdx].urunler[itemIdx].aktif !== false;
       menuData[catIdx].urunler[itemIdx].aktif = !current;
       saveMenu();
@@ -1498,6 +1892,7 @@
     }
 
     function deleteItem(catIdx, itemIdx) {
+      if (!isAdminAuthorized) return;
       menuData[catIdx].urunler.splice(itemIdx, 1);
       saveMenu();
       renderAdmin();
@@ -1505,14 +1900,16 @@
     }
 
     function resetToDefault() {
-      if (!confirm("Tüm değişiklikler silinip ilk menüye dönülsün mü?")) return;
-      menuData = JSON.parse(JSON.stringify(VARSAYILAN_MENU));
+      if (!isAdminAuthorized) return;
+      if (!confirm("Tüm değişiklikler silinip alfabetik sıralı ilk menüye dönülsün mü?")) return;
+      menuData = sortMenuAlphabetically(JSON.parse(JSON.stringify(VARSAYILAN_MENU)));
       saveMenu();
       renderAdmin();
-      showToast("Varsayılan menü geri yüklendi.");
+      showToast("Varsayılan menü alfabetik sırayla geri yüklendi.");
     }
 
     function exportMenuJSON() {
+      if (!isAdminAuthorized) return;
       const code = "const VARSAYILAN_MENU = " + JSON.stringify(menuData, null, 2) + ";";
       navigator.clipboard.writeText(code).then(() => {
         showToast("Güncel menü kodu panoya kopyalandı!");
