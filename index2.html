@@ -240,6 +240,26 @@
       border-color: var(--accent-copper);
     }
 
+    /* Canlı Sürükle-Bırak Düzenleme Çubuğu */
+    #liveEditBanner {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 950;
+      background: var(--accent-copper);
+      color: #140f0c;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
     /* Ana Ekran Çerçevesi */
     .screen-wrapper {
       position: relative;
@@ -564,7 +584,7 @@
 
     .admin-header h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
+      font-size: 24px;
       color: var(--accent-copper);
     }
 
@@ -844,6 +864,12 @@
     <button class="control-btn" onclick="toggleFullscreen()">Tam Ekran</button>
   </div>
 
+  <!-- Canlı Düzenleme Modu Bildirim Çubuğu -->
+  <div id="liveEditBanner">
+    <span>✋ Düzenleme Modu Açık — Kategori (☰) ve ürünleri (⋮⋮) sürükleyip taşıyabilirsin</span>
+    <button class="btn btn-primary" style="background:#140f0c; color:#f4d06f; padding:5px 12px;" onclick="lockLiveEdit()">✓ Bitir &amp; Kilitle</button>
+  </div>
+
   <!-- TV Menü Görünümü -->
   <div class="screen-wrapper">
     <header class="header">
@@ -874,8 +900,9 @@
   <div class="admin-overlay" id="adminOverlay">
     <div class="admin-panel">
       <div class="admin-header">
-        <h2>Brate Coffee — Menü &amp; Stok Yönetimi (Yönetici Sürükle &amp; Bırak)</h2>
+        <h2>Brate Coffee — Menü &amp; Stok Yönetimi</h2>
         <div class="admin-actions">
+          <button class="btn btn-gold" onclick="enableLiveReorder()">✋ Ekranda Sürükle &amp; Düzenle</button>
           <button class="btn btn-ghost" onclick="sortAlphabeticallyNow()">🔤 İsim Sırasına Diz</button>
           <button class="btn btn-ghost" onclick="exportMenuJSON()">📋 Kodu Kopyala</button>
           <button class="btn btn-danger" onclick="resetToDefault()">↺ İlk Hale Dön</button>
@@ -1641,6 +1668,7 @@
     function openAdmin() {
       isAdminAuthorized = true;
       document.body.classList.add("admin-active");
+      document.getElementById("liveEditBanner").style.display = "none";
       renderMenu();
       renderAdmin();
       document.getElementById("adminOverlay").classList.add("open");
@@ -1648,6 +1676,7 @@
 
     function closeAdmin() {
       document.getElementById("adminOverlay").classList.remove("open");
+      document.getElementById("liveEditBanner").style.display = "none";
       isAdminAuthorized = false;
       document.body.classList.remove("admin-active");
       dragState = null;
@@ -1655,6 +1684,26 @@
       saveMenu();
       renderMenu();
       showToast("Yönetici düzenlemeleri kaydedildi ve kilitlendi!");
+    }
+
+    function enableLiveReorder() {
+      isAdminAuthorized = true;
+      document.getElementById("adminOverlay").classList.remove("open");
+      document.body.classList.add("admin-active");
+      document.getElementById("liveEditBanner").style.display = "flex";
+      renderMenu();
+      showToast("Ana ekranda sürükle-bırak açıldı!");
+    }
+
+    function lockLiveEdit() {
+      isAdminAuthorized = false;
+      document.body.classList.remove("admin-active");
+      document.getElementById("liveEditBanner").style.display = "none";
+      dragState = null;
+      clearDragHighlights();
+      saveMenu();
+      renderMenu();
+      showToast("Düzenlemeler kaydedildi ve kilitlendi!");
     }
 
     function renderAdmin() {
@@ -1831,10 +1880,11 @@
         baslik: name,
         urunler: []
       });
+      menuData.sort((a, b) => (a.baslik || "").localeCompare(b.baslik || "", "tr", { sensitivity: "base" }));
       input.value = "";
       saveMenu();
       renderAdmin();
-      showToast("Yeni kategori eklendi!");
+      showToast("Yeni kategori isim sırasına göre eklendi!");
     }
 
     function renameCategory(catIdx, newName) {
@@ -1871,9 +1921,12 @@
       if (!fiyat.includes("₺")) fiyat += " ₺";
 
       menuData[catIdx].urunler.push({ ad, fiyat, aktif: true });
+      menuData[catIdx].urunler.sort((u1, u2) =>
+        (u1.ad || "").localeCompare(u2.ad || "", "tr", { sensitivity: "base" })
+      );
       saveMenu();
       renderAdmin();
-      showToast("Ürün eklendi!");
+      showToast("Ürün isim sırasına göre eklendi!");
     }
 
     function updateItem(catIdx, itemIdx, field, val) {
