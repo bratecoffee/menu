@@ -481,6 +481,7 @@
       flex-shrink: 0;
     }
 
+    /* TAM EKRAN KAMPANYA KATMANI */
     .campaign-screen {
       display: none;
       position: fixed;
@@ -490,11 +491,11 @@
       height: 100vh;
       align-items: center;
       justify-content: center;
-      padding: clamp(12px, 2.5vh, 32px) clamp(14px, 3vw, 48px);
+      padding: clamp(14px, 2.4vh, 36px) clamp(18px, 3vw, 52px);
       background:
         radial-gradient(circle at 50% 15%, rgba(244, 208, 111, 0.20), transparent 48%),
         radial-gradient(circle at 50% 85%, rgba(214, 40, 40, 0.20), transparent 55%),
-        linear-gradient(160deg, rgba(36, 22, 16, 0.92) 0%, rgba(18, 13, 10, 0.96) 100%);
+        linear-gradient(160deg, rgba(36, 22, 16, 0.94) 0%, rgba(18, 13, 10, 0.98) 100%);
       overflow: hidden;
     }
 
@@ -503,25 +504,39 @@
     }
 
     .campaign-card {
-      width: min(1180px, 94vw);
-      max-height: calc(100vh - clamp(24px, 5vh, 64px));
-      background: linear-gradient(155deg, rgba(38, 25, 19, 0.95), rgba(18, 13, 10, 0.98));
+      width: min(1420px, 95vw);
+      max-height: calc(100vh - clamp(24px, 4.5vh, 64px));
+      background: linear-gradient(155deg, rgba(38, 25, 19, 0.96), rgba(18, 13, 10, 0.99));
       border: 2px solid var(--accent-gold);
-      border-radius: clamp(20px, 2.5vmin, 32px);
-      padding: clamp(18px, 3vh, 44px) clamp(20px, 4vw, 64px);
+      border-radius: clamp(22px, 2.4vmin, 34px);
+      padding: clamp(20px, 3vh, 42px) clamp(24px, 3.6vw, 54px);
       text-align: center;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8), 0 0 60px rgba(244, 208, 111, 0.16);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), 0 0 60px rgba(244, 208, 111, 0.18);
+      display: grid;
+      grid-template-columns: 1.25fr auto;
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-areas:
+        "header qr"
+        "stars qr"
+        "title qr"
+        "timer qr";
+      align-items: center;
+      gap: clamp(12px, 2vh, 26px) clamp(24px, 3.5vw, 56px);
+      cursor: pointer;
+    }
+
+    .campaign-top-row {
+      grid-area: header;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 1.5vh, 22px);
-      cursor: pointer;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .campaign-brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(15px, 2.1vmin, 30px);
+      font-size: clamp(20px, 2.6vmin, 36px);
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--accent-copper);
@@ -532,46 +547,51 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: clamp(5px, 0.7vh, 8px) clamp(14px, 1.8vw, 22px);
+      padding: clamp(6px, 0.7vh, 10px) clamp(16px, 1.8vw, 24px);
       border-radius: 999px;
-      background: rgba(214, 40, 40, 0.25);
-      border: 1px solid rgba(244, 208, 111, 0.6);
+      background: rgba(214, 40, 40, 0.28);
+      border: 1px solid rgba(244, 208, 111, 0.65);
       color: var(--accent-gold);
-      font-size: clamp(11px, 1.45vmin, 18px);
+      font-size: clamp(12px, 1.5vmin, 19px);
       font-weight: 700;
       letter-spacing: 1.6px;
       text-transform: uppercase;
     }
 
     .campaign-stars {
-      font-size: clamp(22px, 3.8vmin, 56px);
-      letter-spacing: clamp(4px, 0.8vw, 10px);
-      filter: drop-shadow(0 0 20px rgba(244, 208, 111, 0.8));
+      grid-area: stars;
+      font-size: clamp(26px, 4.2vmin, 62px);
+      letter-spacing: clamp(5px, 0.9vw, 12px);
+      filter: drop-shadow(0 0 20px rgba(244, 208, 111, 0.85));
     }
 
     .campaign-title {
+      grid-area: title;
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 4.4vmin, 58px);
-      line-height: 1.16;
+      font-size: clamp(24px, 4.2vmin, 56px);
+      line-height: 1.18;
       color: var(--text-main);
       font-weight: 700;
-      max-width: 28ch;
+      max-width: 26ch;
+      margin: 0 auto;
       white-space: pre-line;
     }
 
     .campaign-timer-box {
-      padding: clamp(10px, 1.4vh, 18px) clamp(22px, 3.4vw, 44px);
+      grid-area: timer;
+      padding: clamp(12px, 1.5vh, 20px) clamp(24px, 3.2vw, 48px);
       border-radius: clamp(14px, 2vmin, 24px);
-      background: rgba(20, 15, 12, 0.92);
+      background: rgba(20, 15, 12, 0.94);
       border: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-self: center;
       gap: 4px;
     }
 
     .campaign-timer-label {
-      font-size: clamp(10px, 1.35vmin, 16px);
+      font-size: clamp(11px, 1.35vmin, 16px);
       color: var(--accent-copper);
       text-transform: uppercase;
       letter-spacing: 1.6px;
@@ -580,11 +600,99 @@
 
     .campaign-timer {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(32px, 6.2vmin, 84px);
+      font-size: clamp(34px, 5.8vmin, 80px);
       font-weight: 700;
       color: var(--accent-gold);
       font-variant-numeric: tabular-nums;
       line-height: 1;
+    }
+
+    .campaign-qr-panel {
+      grid-area: qr;
+      background: #ffffff;
+      color: #140f0c;
+      border: 3px solid var(--accent-gold);
+      border-radius: clamp(18px, 2.2vmin, 28px);
+      padding: clamp(14px, 2vmin, 26px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.4vh, 18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      min-width: clamp(270px, 28vw, 430px);
+    }
+
+    .campaign-qr-label {
+      font-size: clamp(13px, 1.6vmin, 21px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #1d140f;
+    }
+
+    .campaign-qr-frame {
+      width: clamp(210px, 23vw, 350px);
+      height: clamp(210px, 23vw, 350px);
+      background: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .campaign-qr-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .campaign-qr-url {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #140f0c;
+      color: var(--accent-gold);
+      font-size: clamp(13px, 1.45vmin, 20px);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      word-break: break-all;
+      border: 1px solid rgba(212, 163, 115, 0.45);
+    }
+
+    .campaign-qr-hint {
+      font-size: clamp(11px, 1.25vmin, 16px);
+      font-weight: 600;
+      color: #3b2b22;
+    }
+
+    @media (orientation: portrait) {
+      .campaign-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto auto;
+        grid-template-areas:
+          "header"
+          "stars"
+          "title"
+          "qr"
+          "timer";
+        padding: 18px 20px;
+        gap: 12px;
+      }
+
+      .campaign-qr-panel {
+        min-width: 0;
+        width: min(86vw, 400px);
+        padding: 14px;
+      }
+
+      .campaign-qr-frame {
+        width: min(64vw, 310px);
+        height: min(64vw, 310px);
+      }
     }
 
     body.portrait-mode .screen-wrapper { padding: 38px 2.2vw 48px; }
@@ -964,13 +1072,36 @@
 
   <section class="campaign-screen" id="campaignScreen" aria-live="polite">
     <div class="campaign-card" id="campaignCard" title="Yönetici paneli için 5 kez tıklayın">
-      <div class="campaign-brand">Brate Coffee</div>
-      <div class="campaign-badge">📣 Anlık Kampanya</div>
+      <div class="campaign-top-row">
+        <div class="campaign-brand">Brate Coffee</div>
+        <div class="campaign-badge">📣 Anlık Kampanya</div>
+      </div>
       <div class="campaign-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
       <h2 class="campaign-title" id="campaignDisplayText"></h2>
       <div class="campaign-timer-box">
         <span class="campaign-timer-label">Kampanya Sona Ermesine</span>
         <div class="campaign-timer" id="campaignTimer">15:00</div>
+      </div>
+
+      <div class="campaign-qr-panel">
+        <div class="campaign-qr-label">📱 Telefonla Tara &amp; Yorum Yap</div>
+        <div class="campaign-qr-frame">
+          <img
+            src="./yorum.png"
+            alt="Brate Coffee Google Yorum QR Kodu"
+            class="campaign-qr-img"
+            id="campaignQrImg"
+            onerror="this.style.display='none'; document.getElementById('campaignQrFallback').style.display='block';"
+          />
+          <img
+            id="campaignQrFallback"
+            alt="Brate Coffee Google Yorum QR Kodu"
+            class="campaign-qr-img"
+            style="display:none;"
+          />
+        </div>
+        <div class="campaign-qr-url">https://g.page/r/CfGciOZnbmxnEBM/review</div>
+        <div class="campaign-qr-hint">Google Haritalar Yorum Adresi</div>
       </div>
     </div>
   </section>
@@ -1021,6 +1152,15 @@
   <div class="toast" id="toast">İşlem kaydedildi!</div>
 
   <script>
+    const REVIEW_URL = "https://g.page/r/CfGciOZnbmxnEBM/review";
+
+    function initCampaignQrFallback() {
+      const fb = document.getElementById("campaignQrFallback");
+      if (!fb) return;
+      fb.src = "https://api.qrserver.com/v1/create-qr-code/?size=512x512&margin=12&data=" + encodeURIComponent(REVIEW_URL);
+    }
+    initCampaignQrFallback();
+
     function createSnowflakes() {
       const layer = document.getElementById("snowLayer");
       if (!layer) return;
