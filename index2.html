@@ -46,6 +46,10 @@
       overflow: hidden;
     }
 
+    body.campaign-active .snow-layer {
+      z-index: 650;
+    }
+
     .snowflake {
       position: absolute;
       top: -24px;
@@ -56,24 +60,22 @@
     }
 
     @keyframes snowFall {
-      0% {
-        transform: translate3d(0, -24px, 0) rotate(0deg);
-      }
-      50% {
-        transform: translate3d(18px, 50vh, 0) rotate(180deg);
-      }
-      100% {
-        transform: translate3d(-12px, 105vh, 0) rotate(360deg);
-      }
+      0% { transform: translate3d(0, -24px, 0) rotate(0deg); }
+      50% { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
+      100% { transform: translate3d(-12px, 105vh, 0) rotate(360deg); }
     }
 
-    /* Noel Baba, 4 Geyik ve Brate Coffee Kızağı (Şeffaf SVG Katmanı) */
+    /* Noel Baba, 4 Geyik ve Brate Coffee Kızağı */
     .sleigh-layer {
       position: fixed;
       inset: 0;
       z-index: 80;
       pointer-events: none;
       overflow: hidden;
+    }
+
+    body.campaign-active .sleigh-layer {
+      z-index: 700;
     }
 
     .santa-sleigh-roam {
@@ -89,7 +91,6 @@
       filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.7));
     }
 
-    /* Yatay (16:9) Modda Kızağı Ekrana Göre Boyutlandır (2x) */
     body.force-landscape .santa-sleigh-roam {
       width: clamp(440px, 48vw, 760px);
     }
@@ -122,7 +123,6 @@
       100% { transform: rotate(-22deg); }
     }
 
-    /* Düşen Kahve Fincanı Hediyeleri (3x Boyut) */
     .coffee-gift {
       position: fixed;
       z-index: 85;
@@ -133,26 +133,18 @@
       animation: giftDrop 3.2s cubic-bezier(0.25, 0.8, 0.4, 1) forwards;
     }
 
-    @keyframes giftDrop {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.4) rotate(-15deg);
-      }
-      15% {
-        opacity: 1;
-        transform: translate(-50%, -20px) scale(1.15) rotate(8deg);
-      }
-      80% {
-        opacity: 0.9;
-        transform: translate(-50%, 110px) scale(1) rotate(-10deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, 160px) scale(0.75) rotate(12deg);
-      }
+    body.campaign-active .coffee-gift {
+      z-index: 710;
     }
 
-    /* Alt Köşe Yılbaşı Süslemeleri — Menü Okunabilirliğini Bozmayacak Şekilde Ayarlandı */
+    @keyframes giftDrop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(-15deg); }
+      15% { opacity: 1; transform: translate(-50%, -20px) scale(1.15) rotate(8deg); }
+      80% { opacity: 0.9; transform: translate(-50%, 110px) scale(1) rotate(-10deg); }
+      100% { opacity: 0; transform: translate(-50%, 160px) scale(0.75) rotate(12deg); }
+    }
+
+    /* Alt Köşe Yılbaşı Süslemeleri */
     .holiday-decor {
       position: fixed;
       z-index: 25;
@@ -169,26 +161,9 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
 
-    .santa-badge {
-      bottom: 8px;
-      left: 10px;
-      font-size: clamp(20px, 2.2vmin, 30px);
-      animation: santaBob 3.2s ease-in-out infinite;
-    }
-
-    .tree-left {
-      bottom: 8px;
-      left: clamp(54px, 5.5vmin, 78px);
-      font-size: clamp(19px, 2vmin, 28px);
-      animation: treeSway 4s ease-in-out infinite;
-    }
-
-    .tree-right {
-      bottom: 8px;
-      right: 10px;
-      font-size: clamp(19px, 2vmin, 28px);
-      animation: treeSway 4s ease-in-out infinite reverse;
-    }
+    .santa-badge { bottom: 8px; left: 10px; font-size: clamp(20px, 2.2vmin, 30px); animation: santaBob 3.2s ease-in-out infinite; }
+    .tree-left { bottom: 8px; left: clamp(54px, 5.5vmin, 78px); font-size: clamp(19px, 2vmin, 28px); animation: treeSway 4s ease-in-out infinite; }
+    .tree-right { bottom: 8px; right: 10px; font-size: clamp(19px, 2vmin, 28px); animation: treeSway 4s ease-in-out infinite reverse; }
 
     @keyframes santaBob {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
@@ -240,7 +215,6 @@
       border-color: var(--accent-copper);
     }
 
-    /* Canlı Sürükle-Bırak Düzenleme Çubuğu */
     #liveEditBanner {
       display: none;
       position: fixed;
@@ -276,6 +250,10 @@
       overflow: hidden;
     }
 
+    body.campaign-active .screen-wrapper {
+      display: none;
+    }
+
     .header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -287,11 +265,7 @@
       gap: 12px;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
+    .header-left { display: flex; align-items: center; justify-content: flex-start; }
 
     .tagline {
       font-size: clamp(10.5px, 0.85vw, 14px);
@@ -301,7 +275,6 @@
       font-weight: 600;
     }
 
-    /* Üst Ortadaki Logo Alanı */
     .brand-center {
       position: relative;
       display: flex;
@@ -379,7 +352,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Grid Yapısı */
     .menu-grid {
       flex: 1;
       display: grid;
@@ -413,9 +385,7 @@
       backdrop-filter: blur(4px);
     }
 
-    .category-card.compact {
-      flex: 0 0 auto;
-    }
+    .category-card.compact { flex: 0 0 auto; }
 
     .category-header-row {
       display: flex;
@@ -440,7 +410,6 @@
       flex: 1;
     }
 
-    /* Sürükle-bırak tutamaçları sadece yönetici modunda görünür */
     .menu-drag-handle,
     .menu-item-handle {
       display: none;
@@ -469,10 +438,7 @@
       padding: 1px 4px;
     }
 
-    .menu-drag-handle:active,
-    .menu-item-handle:active {
-      cursor: grabbing;
-    }
+    .menu-drag-handle:active, .menu-item-handle:active { cursor: grabbing; }
 
     .items-list {
       display: flex;
@@ -520,6 +486,113 @@
       flex-shrink: 0;
     }
 
+    /* TAM EKRAN KAMPANYA KATMANI */
+    .campaign-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      width: 100vw;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 2.5vh, 32px) clamp(14px, 3vw, 48px);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(244, 208, 111, 0.20), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(214, 40, 40, 0.20), transparent 55%),
+        linear-gradient(160deg, rgba(36, 22, 16, 0.92) 0%, rgba(18, 13, 10, 0.96) 100%);
+      overflow: hidden;
+    }
+
+    body.campaign-active .campaign-screen {
+      display: flex;
+    }
+
+    .campaign-card {
+      width: min(1180px, 94vw);
+      max-height: calc(100vh - clamp(24px, 5vh, 64px));
+      background: linear-gradient(155deg, rgba(38, 25, 19, 0.95), rgba(18, 13, 10, 0.98));
+      border: 2px solid var(--accent-gold);
+      border-radius: clamp(20px, 2.5vmin, 32px);
+      padding: clamp(18px, 3vh, 44px) clamp(20px, 4vw, 64px);
+      text-align: center;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8), 0 0 60px rgba(244, 208, 111, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.5vh, 22px);
+      cursor: pointer;
+    }
+
+    .campaign-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(15px, 2.1vmin, 30px);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-copper);
+      font-weight: 700;
+    }
+
+    .campaign-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(5px, 0.7vh, 8px) clamp(14px, 1.8vw, 22px);
+      border-radius: 999px;
+      background: rgba(214, 40, 40, 0.25);
+      border: 1px solid rgba(244, 208, 111, 0.6);
+      color: var(--accent-gold);
+      font-size: clamp(11px, 1.45vmin, 18px);
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .campaign-stars {
+      font-size: clamp(22px, 3.8vmin, 56px);
+      letter-spacing: clamp(4px, 0.8vw, 10px);
+      filter: drop-shadow(0 0 20px rgba(244, 208, 111, 0.8));
+    }
+
+    .campaign-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 4.4vmin, 58px);
+      line-height: 1.16;
+      color: var(--text-main);
+      font-weight: 700;
+      max-width: 28ch;
+      white-space: pre-line;
+    }
+
+    .campaign-timer-box {
+      padding: clamp(10px, 1.4vh, 18px) clamp(22px, 3.4vw, 44px);
+      border-radius: clamp(14px, 2vmin, 24px);
+      background: rgba(20, 15, 12, 0.92);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .campaign-timer-label {
+      font-size: clamp(10px, 1.35vmin, 16px);
+      color: var(--accent-copper);
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-weight: 600;
+    }
+
+    .campaign-timer {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 6.2vmin, 84px);
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
     /* DİKEY MOD (9:16) */
     body.portrait-mode .screen-wrapper { padding: 1.2vh 2.2vw 48px; }
     body.portrait-mode .header { grid-template-columns: auto 1fr auto; }
@@ -554,16 +627,14 @@
       padding: 20px;
     }
 
-    .admin-overlay.open {
-      display: flex;
-    }
+    .admin-overlay.open { display: flex; }
 
     .admin-panel {
       background: #1c1511;
       border: 1px solid var(--accent-copper);
       border-radius: 16px;
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       height: 88vh;
       display: flex;
       flex-direction: column;
@@ -588,11 +659,7 @@
       color: var(--accent-copper);
     }
 
-    .admin-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       border: none;
@@ -620,6 +687,42 @@
       gap: 18px;
     }
 
+    .campaign-composer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: #241b16;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-gold);
+    }
+
+    .campaign-composer.open { display: flex; }
+
+    .campaign-composer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .campaign-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .campaign-composer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .add-category-box {
       display: flex;
       gap: 10px;
@@ -639,11 +742,8 @@
       outline: none;
     }
 
-    .input-field:focus {
-      border-color: var(--accent-copper);
-    }
+    .input-field:focus { border-color: var(--accent-copper); }
 
-    /* Sürükle-Bırak Stilleri */
     .drag-handle {
       cursor: grab;
       color: var(--accent-copper);
@@ -654,20 +754,9 @@
       background: rgba(212, 163, 115, 0.1);
     }
 
-    .drag-handle:active {
-      cursor: grabbing;
-    }
-
-    .dragging {
-      opacity: 0.45;
-      border-style: dashed !important;
-      border-color: var(--accent-gold) !important;
-    }
-
-    .drag-over {
-      border-top: 2px solid var(--accent-gold) !important;
-      background: rgba(244, 208, 111, 0.08);
-    }
+    .drag-handle:active { cursor: grabbing; }
+    .dragging { opacity: 0.45; border-style: dashed !important; border-color: var(--accent-gold) !important; }
+    .drag-over { border-top: 2px solid var(--accent-gold) !important; background: rgba(244, 208, 111, 0.08); }
 
     .admin-cat-card {
       background: #231a15;
@@ -714,9 +803,7 @@
       border-radius: 6px;
     }
 
-    .admin-item-row.is-hidden {
-      opacity: 0.45;
-    }
+    .admin-item-row.is-hidden { opacity: 0.45; }
 
     .admin-add-item {
       display: grid;
@@ -751,27 +838,22 @@
   <!-- Noel Baba, 4 Geyik ve Brate Coffee Kızağı -->
   <div class="sleigh-layer" id="sleighLayer" aria-hidden="true">
     <svg id="santaSleigh" class="santa-sleigh-roam" viewBox="0 0 600 175" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Dizgin İpleri -->
       <line x1="168" y1="98" x2="235" y2="88" stroke="#f4d06f" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85" />
       <line x1="235" y1="88" x2="365" y2="82" stroke="#f4d06f" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85" />
 
-      <!-- Kızak -->
       <g id="sleighGroup">
         <path d="M32 132 H160 C174 132 184 122 184 108" stroke="#f4d06f" stroke-width="4.5" stroke-linecap="round" />
         <line x1="58" y1="112" x2="58" y2="132" stroke="#d4a373" stroke-width="4" />
         <line x1="138" y1="112" x2="138" y2="132" stroke="#d4a373" stroke-width="4" />
         <path d="M40 78 H162 L148 113 H52 L40 78 Z" fill="#b71c1c" stroke="#f4d06f" stroke-width="2.5" stroke-linejoin="round" />
         <path d="M36 78 H166" stroke="#f4d06f" stroke-width="4" stroke-linecap="round" />
-        <!-- Kızak Üzerinde Brate Coffee Yazısı -->
         <text id="sleighText" x="100" y="101" text-anchor="middle" fill="#f4d06f" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" font-weight="700" letter-spacing="0.8">Brate Coffee</text>
-        <!-- Hediyeler -->
         <rect x="48" y="58" width="22" height="20" rx="2" fill="#2a9d8f" stroke="#185c54" stroke-width="1.5" />
         <line x1="59" y1="58" x2="59" y2="78" stroke="#f4d06f" stroke-width="2" />
         <rect x="74" y="52" width="24" height="26" rx="2" fill="#f4d06f" stroke="#b58d22" stroke-width="1.5" />
         <line x1="86" y1="52" x2="86" y2="78" stroke="#d62828" stroke-width="2" />
       </g>
 
-      <!-- Noel Baba -->
       <g id="santaGroup" transform="translate(110, 32)">
         <ellipse cx="14" cy="36" rx="15" ry="14" fill="#d62828" />
         <rect x="0" y="36" width="28" height="5" fill="#1e1612" />
@@ -786,7 +868,6 @@
         <circle cx="15" cy="-5" r="3.5" fill="#ffffff" />
       </g>
 
-      <!-- Arka Geyik Çifti -->
       <g id="deerRearTop" transform="translate(215, 58)">
         <line x1="12" y1="28" x2="8" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
         <line x1="34" y1="28" x2="38" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
@@ -817,7 +898,6 @@
         <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
       </g>
 
-      <!-- Ön Geyik Çifti -->
       <g id="deerFrontTop" transform="translate(335, 50)">
         <line x1="12" y1="28" x2="8" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
         <line x1="34" y1="28" x2="38" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
@@ -855,7 +935,7 @@
   <div class="holiday-decor tree-left" aria-hidden="true">🎄</div>
   <div class="holiday-decor tree-right" aria-hidden="true">🎄</div>
 
-  <!-- Kontrol Paneli (4 sn hareketsizlikte gizlenir) -->
+  <!-- Kontrol Paneli -->
   <div class="control-bar" id="controlBar">
     <button class="control-btn active" id="btnAuto" onclick="setMode('auto')">Otomatik</button>
     <button class="control-btn" id="btnLandscape" onclick="setMode('landscape')">Yatay (16:9)</button>
@@ -896,12 +976,28 @@
     <main class="menu-grid" id="menuGrid"></main>
   </div>
 
+  <!-- Tam Ekran Kampanya Katmanı -->
+  <section class="campaign-screen" id="campaignScreen" aria-live="polite">
+    <div class="campaign-card" id="campaignCard" title="Yönetici paneli için 5 kez tıklayın">
+      <div class="campaign-brand">Brate Coffee</div>
+      <div class="campaign-badge">📣 Anlık Kampanya</div>
+      <div class="campaign-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+      <h2 class="campaign-title" id="campaignDisplayText"></h2>
+      <div class="campaign-timer-box">
+        <span class="campaign-timer-label">Kampanya Sona Ermesine</span>
+        <div class="campaign-timer" id="campaignTimer">15:00</div>
+      </div>
+    </div>
+  </section>
+
   <!-- Yönetim Paneli Modalı -->
   <div class="admin-overlay" id="adminOverlay">
     <div class="admin-panel">
       <div class="admin-header">
         <h2>Brate Coffee — Menü &amp; Stok Yönetimi</h2>
         <div class="admin-actions">
+          <button class="btn btn-gold" onclick="toggleCampaignComposer()">📣 Kampanya</button>
+          <button class="btn btn-danger" id="btnStopCampaignHeader" style="display:none;" onclick="stopCampaign()">✖ Kampanyayı Kapat</button>
           <button class="btn btn-gold" onclick="enableLiveReorder()">✋ Ekranda Sürükle &amp; Düzenle</button>
           <button class="btn btn-ghost" onclick="sortAlphabeticallyNow()">🔤 İsim Sırasına Diz</button>
           <button class="btn btn-ghost" onclick="exportMenuJSON()">📋 Kodu Kopyala</button>
@@ -911,6 +1007,23 @@
       </div>
 
       <div class="admin-body">
+        <div class="campaign-composer" id="campaignComposer">
+          <div class="campaign-composer-header">
+            <span>📣 Tam Ekran Kampanya Metni (15 Dakika Geri Sayım)</span>
+            <span id="composerStatusBadge">Kapalı</span>
+          </div>
+          <textarea
+            id="campaignTextInput"
+            class="input-field campaign-textarea"
+            placeholder="Kampanya metnini yazın..."
+          ></textarea>
+          <div class="campaign-composer-actions">
+            <button class="btn btn-ghost" onclick="fillDefaultCampaignText()">Varsayılan Metni Yaz</button>
+            <button class="btn btn-danger" id="btnStopCampaignComposer" style="display:none;" onclick="stopCampaign()">✖ Kampanyayı Kapat</button>
+            <button class="btn btn-success" onclick="startCampaign()">▶ Başlat (15:00)</button>
+          </div>
+        </div>
+
         <div class="add-category-box">
           <input type="text" id="newCatName" class="input-field" style="flex:1" placeholder="Yeni Kategori Adı (Örn: Soğuk Kahveler, Kampanyalar...)" />
           <button class="btn btn-gold" onclick="addCategory()">+ Kategori Ekle</button>
@@ -949,7 +1062,7 @@
     }
 
     // =========================================================================
-    // NOEL BABA, 4 GEYİK & BRATE COFFEE KIZAĞI — ROTA + NOEL BABA'DAN 3 HEDİYE
+    // NOEL BABA, 4 GEYİK & BRATE COFFEE KIZAĞI
     // =========================================================================
     const MAX_ROAM_OPACITY = 0.72;
     let sleighAnimFrame = null;
@@ -1023,10 +1136,7 @@
         const localY = (72 - 87.5) * currentScale;
         const rotX = localX * Math.cos(angleRad) - localY * Math.sin(angleRad);
         const rotY = localX * Math.sin(angleRad) + localY * Math.cos(angleRad);
-        return {
-          x: centerX + rotX,
-          y: centerY + rotY
-        };
+        return { x: centerX + rotX, y: centerY + rotY };
       }
 
       function step(now) {
@@ -1146,12 +1256,8 @@
       if (!musicEnabled) return;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       scheduleJingleSequence();
     }
 
@@ -1178,9 +1284,17 @@
     }, { once: true });
 
     // =========================================================================
-    // MENÜ VERİLERİ, ALFABETİK SIRALAMA & CLOUDFLARE KV SENKRONİZASYONU
+    // MENÜ VERİLERİ, KAMPANYA (15 DK) & CLOUDFLARE KV SENKRONİZASYONU
     // =========================================================================
-    const MENU_API_URL = "https://brate-menu-api.bratecoffee35.workers.dev/menu";
+    const API_BASE = "https://brate-menu-api.bratecoffee35.workers.dev";
+    const MENU_API_URL = `${API_BASE}/menu`;
+    const CAMPAIGN_API_URL = `${API_BASE}/campaign`;
+
+    const STORAGE_KEY = "brate_coffee_menu_index2_v1";
+    const CAMPAIGN_STORAGE_KEY = "brate_coffee_campaign_v1";
+    const RELOAD_STORAGE_KEY = "brate_coffee_menu_reload_v1";
+    const CAMPAIGN_DURATION_MS = 15 * 60 * 1000;
+    const DEFAULT_CAMPAIGN_TEXT = "Google Maps (Haritalar) üzerinden BRATE COFFEE'ye 5 yıldız puan verip güzel yorum yapan değerli müşterilerimize AMERICANO ikram edilecektir.";
 
     const VARSAYILAN_MENU = [
       {
@@ -1329,18 +1443,175 @@
         }));
     }
 
-    const STORAGE_KEY = "brate_coffee_menu_index2_v1";
-    const SAVED_LOCAL = localStorage.getItem(STORAGE_KEY);
-    let menuData = SAVED_LOCAL
-      ? JSON.parse(SAVED_LOCAL)
-      : sortMenuAlphabetically(JSON.parse(JSON.stringify(VARSAYILAN_MENU)));
+    function loadInitialMenu() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch {}
+      return sortMenuAlphabetically(JSON.parse(JSON.stringify(VARSAYILAN_MENU)));
+    }
+
+    let menuData = loadInitialMenu();
     let lastMenuSerialized = JSON.stringify(menuData);
+    let lastSeenReloadId = localStorage.getItem(RELOAD_STORAGE_KEY) || "";
     let isAdminAuthorized = false;
+    let isSavingAndReloading = false;
+    let serverClockOffsetMs = 0;
 
     const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("brate_menu_index2_sync") : null;
 
+    let campaignState = { active: false, endsAt: 0, text: DEFAULT_CAMPAIGN_TEXT };
+    let campaignInterval = null;
+
+    function nowSynced() {
+      return Date.now() + serverClockOffsetMs;
+    }
+
+    function formatCountdown(remainingMs) {
+      const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function triggerRemoteReload(reloadId) {
+      if (!reloadId || reloadId === lastSeenReloadId || isSavingAndReloading) return;
+      lastSeenReloadId = reloadId;
+      localStorage.setItem(RELOAD_STORAGE_KEY, reloadId);
+      location.reload();
+    }
+
+    function toggleCampaignComposer(forceOpen = null) {
+      if (!isAdminAuthorized) return;
+      const box = document.getElementById("campaignComposer");
+      const input = document.getElementById("campaignTextInput");
+      const open = forceOpen !== null ? forceOpen : !box.classList.contains("open");
+      box.classList.toggle("open", open);
+      if (open && !input.value.trim()) {
+        input.value = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
+      }
+      if (open) input.focus();
+    }
+
+    function fillDefaultCampaignText() {
+      document.getElementById("campaignTextInput").value = DEFAULT_CAMPAIGN_TEXT;
+    }
+
+    function updateCampaignUI() {
+      const isActive = Boolean(campaignState.active && campaignState.endsAt > nowSynced());
+      const textEl = document.getElementById("campaignDisplayText");
+      if (textEl) textEl.textContent = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
+
+      const stopHeaderBtn = document.getElementById("btnStopCampaignHeader");
+      const stopComposerBtn = document.getElementById("btnStopCampaignComposer");
+      const badgeEl = document.getElementById("composerStatusBadge");
+      if (stopHeaderBtn) stopHeaderBtn.style.display = isActive ? "inline-block" : "none";
+      if (stopComposerBtn) stopComposerBtn.style.display = isActive ? "inline-block" : "none";
+      if (badgeEl) {
+        badgeEl.textContent = isActive ? "Aktif (Yayında)" : "Kapalı";
+        badgeEl.style.color = isActive ? "var(--success)" : "var(--text-muted)";
+      }
+    }
+
+    function applyCampaignState(nextState, broadcast = false) {
+      const text = (nextState && typeof nextState.text === "string" && nextState.text.trim())
+        ? nextState.text.trim()
+        : (campaignState.text || DEFAULT_CAMPAIGN_TEXT);
+
+      let endsAt = Number(nextState && nextState.endsAt) || 0;
+      if (nextState && typeof nextState.remainingMs === "number") {
+        endsAt = nextState.active && nextState.remainingMs > 0
+          ? nowSynced() + nextState.remainingMs
+          : 0;
+      }
+
+      const valid = Boolean(nextState && nextState.active && endsAt > nowSynced());
+      campaignState = valid ? { active: true, endsAt, text } : { active: false, endsAt: 0, text };
+
+      localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(campaignState));
+      document.body.classList.toggle("campaign-active", campaignState.active);
+      updateCampaignUI();
+
+      clearInterval(campaignInterval);
+      if (campaignState.active) {
+        const tick = () => {
+          const rem = campaignState.endsAt - nowSynced();
+          const timerEl = document.getElementById("campaignTimer");
+          if (timerEl) timerEl.textContent = formatCountdown(rem);
+          if (rem <= 0) {
+            applyCampaignState({ active: false, endsAt: 0, text: campaignState.text }, false);
+            showToast("15 dakikalık kampanya bitti, dijital menüye dönüldü.");
+          }
+        };
+        tick();
+        campaignInterval = setInterval(tick, 1000);
+      }
+
+      if (broadcast && syncChannel) {
+        syncChannel.postMessage({ type: "CAMPAIGN_UPDATED", payload: campaignState });
+      }
+    }
+
+    async function pullCampaignFromCloud() {
+      try {
+        const res = await fetch(CAMPAIGN_API_URL + "?_t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && typeof remote.serverNow === "number") {
+          serverClockOffsetMs = remote.serverNow - Date.now();
+        }
+        if (remote && typeof remote === "object") {
+          applyCampaignState(remote, false);
+        }
+      } catch {}
+    }
+
+    async function startCampaign() {
+      if (!isAdminAuthorized) return;
+      const input = document.getElementById("campaignTextInput");
+      const text = (input.value || "").trim() || DEFAULT_CAMPAIGN_TEXT;
+      input.value = text;
+
+      applyCampaignState({ active: true, endsAt: nowSynced() + CAMPAIGN_DURATION_MS, text }, true);
+      document.getElementById("adminOverlay").classList.remove("open");
+
+      try {
+        const res = await fetch(CAMPAIGN_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ active: true, text, durationMs: CAMPAIGN_DURATION_MS })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.serverNow === "number") {
+            serverClockOffsetMs = data.serverNow - Date.now();
+          }
+          applyCampaignState({
+            active: true,
+            text,
+            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : CAMPAIGN_DURATION_MS
+          }, true);
+        }
+      } catch {}
+      showToast("15 dakikalık kampanya tüm ekranlara gönderildi!");
+    }
+
+    async function stopCampaign() {
+      if (!isAdminAuthorized) return;
+      applyCampaignState({ active: false, endsAt: 0, text: campaignState.text }, true);
+      try {
+        await fetch(CAMPAIGN_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ active: false, text: campaignState.text, durationMs: 0 })
+        });
+      } catch {}
+      showToast("Kampanya tüm ekranlarda kapatıldı.");
+    }
+
     function applyMenuData(newData, broadcast = false) {
-      if (!Array.isArray(newData)) return;
+      if (!Array.isArray(newData) || newData.length === 0) return;
       const serialized = JSON.stringify(newData);
       menuData = newData;
       localStorage.setItem(STORAGE_KEY, serialized);
@@ -1358,41 +1629,67 @@
       }
     }
 
-    async function pushMenuToCloud() {
+    async function pushMenuToCloud(reloadId = "") {
       try {
-        await fetch(MENU_API_URL, {
+        const payload = reloadId
+          ? { menu: menuData, reloadId, updatedAt: Date.now() }
+          : menuData;
+        const res = await fetch(MENU_API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(menuData)
+          body: JSON.stringify(payload)
         });
-      } catch (err) {}
+        return res.ok;
+      } catch {
+        return false;
+      }
     }
 
     async function pullMenuFromCloud() {
       try {
         const res = await fetch(MENU_API_URL + "?_t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
-        const remoteData = await res.json();
-        if (Array.isArray(remoteData)) {
-          applyMenuData(remoteData, false);
-        } else if (remoteData === null) {
+        const remote = await res.json();
+
+        if (remote && typeof remote.serverNow === "number") {
+          serverClockOffsetMs = remote.serverNow - Date.now();
+        }
+
+        if (remote && !Array.isArray(remote) && Array.isArray(remote.menu) && remote.menu.length > 0) {
+          applyMenuData(remote.menu, false);
+          if (remote.reloadId && remote.reloadId !== lastSeenReloadId) {
+            if (!lastSeenReloadId) {
+              lastSeenReloadId = remote.reloadId;
+              localStorage.setItem(RELOAD_STORAGE_KEY, remote.reloadId);
+            } else {
+              triggerRemoteReload(remote.reloadId);
+            }
+          }
+        } else if (Array.isArray(remote) && remote.length > 0) {
+          applyMenuData(remote, false);
+        } else if (remote === null) {
           menuData = sortMenuAlphabetically(menuData);
           await pushMenuToCloud();
         }
-      } catch (err) {}
+      } catch {}
     }
 
     if (syncChannel) {
       syncChannel.onmessage = (event) => {
-        if (event.data && event.data.type === "MENU_UPDATED") {
-          applyMenuData(event.data.payload, false);
-        }
+        if (!event.data) return;
+        if (event.data.type === "MENU_UPDATED") applyMenuData(event.data.payload, false);
+        else if (event.data.type === "CAMPAIGN_UPDATED") applyCampaignState(event.data.payload, false);
+        else if (event.data.type === "FORCE_RELOAD") triggerRemoteReload(event.data.reloadId);
       };
     }
 
     window.addEventListener("storage", (e) => {
       if (e.key === STORAGE_KEY && e.newValue) {
-        applyMenuData(JSON.parse(e.newValue), false);
+        try { applyMenuData(JSON.parse(e.newValue), false); } catch {}
+      } else if (e.key === CAMPAIGN_STORAGE_KEY && e.newValue) {
+        try { applyCampaignState(JSON.parse(e.newValue), false); } catch {}
+      } else if (e.key === RELOAD_STORAGE_KEY && e.newValue) {
+        triggerRemoteReload(e.newValue);
       }
     });
 
@@ -1409,25 +1706,27 @@
       showToast("Kategoriler ve ürünler isim sırasına dizildi!");
     }
 
-    setInterval(pullMenuFromCloud, 10000);
+    setInterval(pullMenuFromCloud, 3000);
+    setInterval(pullCampaignFromCloud, 3000);
     pullMenuFromCloud();
+    pullCampaignFromCloud();
 
     let logoClickCount = 0;
     let logoClickTimer = null;
 
-    document.getElementById("brandLogo").addEventListener("click", () => {
+    function handleAdminTriggerClick() {
       logoClickCount++;
       clearTimeout(logoClickTimer);
-
       if (logoClickCount >= 5) {
         logoClickCount = 0;
         openAdmin();
       } else {
-        logoClickTimer = setTimeout(() => {
-          logoClickCount = 0;
-        }, 3000);
+        logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 3000);
       }
-    });
+    }
+
+    document.getElementById("brandLogo").addEventListener("click", handleAdminTriggerClick);
+    document.getElementById("campaignCard").addEventListener("click", handleAdminTriggerClick);
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -1462,11 +1761,8 @@
       if (fromItemIdx < 0 || fromItemIdx >= sourceCat.urunler.length) return;
 
       const [movedItem] = sourceCat.urunler.splice(fromItemIdx, 1);
-      if (toItemIdx === null || toItemIdx < 0 || toItemIdx > targetCat.urunler.length) {
-        targetCat.urunler.push(movedItem);
-      } else {
-        targetCat.urunler.splice(toItemIdx, 0, movedItem);
-      }
+      if (toItemIdx === null || toItemIdx < 0 || toItemIdx > targetCat.urunler.length) targetCat.urunler.push(movedItem);
+      else targetCat.urunler.splice(toItemIdx, 0, movedItem);
     }
 
     function createCategoryCard(cat, catIdx) {
@@ -1480,20 +1776,13 @@
       card.addEventListener("dragover", (e) => {
         if (!isAdminAuthorized || !dragState) return;
         e.preventDefault();
-        if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) {
-          card.classList.add("drag-over");
-        }
+        if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) card.classList.add("drag-over");
       });
-
-      card.addEventListener("dragleave", () => {
-        card.classList.remove("drag-over");
-      });
-
+      card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
       card.addEventListener("drop", (e) => {
         if (!isAdminAuthorized || !dragState) return;
         e.preventDefault();
         card.classList.remove("drag-over");
-
         if (dragState.type === "category") {
           const fromIdx = dragState.fromCatIdx;
           if (fromIdx !== catIdx) {
@@ -1504,15 +1793,13 @@
           }
         } else if (dragState.type === "item") {
           const { fromCatIdx, fromItemIdx } = dragState;
-          const targetRow = e.target.closest(".menu-item");
-          if (!targetRow) {
+          if (!e.target.closest(".menu-item")) {
             moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, cat.urunler.length);
             saveMenu();
             renderMenu();
             showToast("Ürün taşındı!");
           }
         }
-
         dragState = null;
         clearDragHighlights();
       });
@@ -1531,21 +1818,14 @@
       catHandle.textContent = "☰";
 
       catHandle.addEventListener("dragstart", (e) => {
-        if (!isAdminAuthorized) {
-          e.preventDefault();
-          return;
-        }
+        if (!isAdminAuthorized) { e.preventDefault(); return; }
         e.stopPropagation();
         dragState = { type: "category", fromCatIdx: catIdx };
         e.dataTransfer.effectAllowed = "move";
         e.dataTransfer.setData("text/plain", `menu-cat:${catIdx}`);
         setTimeout(() => card.classList.add("dragging"), 0);
       });
-
-      catHandle.addEventListener("dragend", () => {
-        dragState = null;
-        clearDragHighlights();
-      });
+      catHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
 
       headerRow.appendChild(title);
       headerRow.appendChild(catHandle);
@@ -1556,7 +1836,6 @@
 
       cat.urunler.forEach((item, actualItemIdx) => {
         if (item.aktif === false) return;
-
         const row = document.createElement("div");
         row.className = "menu-item";
         row.innerHTML = `
@@ -1568,21 +1847,14 @@
 
         const itemHandle = row.querySelector(".menu-item-handle");
         itemHandle.addEventListener("dragstart", (e) => {
-          if (!isAdminAuthorized) {
-            e.preventDefault();
-            return;
-          }
+          if (!isAdminAuthorized) { e.preventDefault(); return; }
           e.stopPropagation();
           dragState = { type: "item", fromCatIdx: catIdx, fromItemIdx: actualItemIdx };
           e.dataTransfer.effectAllowed = "move";
           e.dataTransfer.setData("text/plain", `menu-item:${catIdx}:${actualItemIdx}`);
           setTimeout(() => row.classList.add("dragging"), 0);
         });
-
-        itemHandle.addEventListener("dragend", () => {
-          dragState = null;
-          clearDragHighlights();
-        });
+        itemHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
 
         row.addEventListener("dragover", (e) => {
           if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
@@ -1590,17 +1862,12 @@
           e.stopPropagation();
           row.classList.add("drag-over");
         });
-
-        row.addEventListener("dragleave", () => {
-          row.classList.remove("drag-over");
-        });
-
+        row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
         row.addEventListener("drop", (e) => {
           if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
           e.preventDefault();
           e.stopPropagation();
           row.classList.remove("drag-over");
-
           const { fromCatIdx, fromItemIdx } = dragState;
           if (fromCatIdx === catIdx) {
             if (fromItemIdx !== actualItemIdx) {
@@ -1615,7 +1882,6 @@
             renderMenu();
             showToast("Ürün diğer kategoriye taşındı!");
           }
-
           dragState = null;
           clearDragHighlights();
         });
@@ -1649,17 +1915,12 @@
       menuData.forEach((cat, catIdx) => {
         const card = createCategoryCard(cat, catIdx);
         if (!card) return;
-
         const aktifSayisi = cat.urunler.filter(u => u.aktif !== false).length;
         const weight = aktifSayisi + 2.5;
-
         let minColIndex = 0;
         for (let i = 1; i < numCols; i++) {
-          if (colWeights[i] < colWeights[minColIndex]) {
-            minColIndex = i;
-          }
+          if (colWeights[i] < colWeights[minColIndex]) minColIndex = i;
         }
-
         columns[minColIndex].appendChild(card);
         colWeights[minColIndex] += weight;
       });
@@ -1669,26 +1930,46 @@
       isAdminAuthorized = true;
       document.body.classList.add("admin-active");
       document.getElementById("liveEditBanner").style.display = "none";
+      document.getElementById("campaignTextInput").value = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
+      updateCampaignUI();
       renderMenu();
       renderAdmin();
       document.getElementById("adminOverlay").classList.add("open");
     }
 
-    function closeAdmin() {
+    async function closeAdmin() {
+      if (isSavingAndReloading) return;
+      isSavingAndReloading = true;
+
       document.getElementById("adminOverlay").classList.remove("open");
-      document.getElementById("liveEditBanner").style.display = "none";
+      document.getElementById("campaignComposer").classList.remove("open");
+      document.getElementById("liveEditBanner").style.display = "none");
       isAdminAuthorized = false;
       document.body.classList.remove("admin-active");
       dragState = null;
       clearDragHighlights();
-      saveMenu();
-      renderMenu();
-      showToast("Yönetici düzenlemeleri kaydedildi ve kilitlendi!");
+
+      const reloadId = String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7);
+      lastSeenReloadId = reloadId;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
+      localStorage.setItem(RELOAD_STORAGE_KEY, reloadId);
+
+      if (syncChannel) {
+        syncChannel.postMessage({ type: "FORCE_RELOAD", reloadId });
+      }
+
+      try {
+        await pushMenuToCloud(reloadId);
+      } catch {}
+
+      location.reload();
     }
 
     function enableLiveReorder() {
       isAdminAuthorized = true;
+      document.body.classList.remove("campaign-active");
       document.getElementById("adminOverlay").classList.remove("open");
+      document.getElementById("campaignComposer").classList.remove("open");
       document.body.classList.add("admin-active");
       document.getElementById("liveEditBanner").style.display = "flex";
       renderMenu();
@@ -1699,6 +1980,7 @@
       isAdminAuthorized = false;
       document.body.classList.remove("admin-active");
       document.getElementById("liveEditBanner").style.display = "none";
+      if (campaignState.active && campaignState.endsAt > nowSynced()) document.body.classList.add("campaign-active");
       dragState = null;
       clearDragHighlights();
       saveMenu();
@@ -1719,20 +2001,13 @@
         catCard.addEventListener("dragover", (e) => {
           if (!isAdminAuthorized || !dragState) return;
           e.preventDefault();
-          if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) {
-            catCard.classList.add("drag-over");
-          }
+          if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) catCard.classList.add("drag-over");
         });
-
-        catCard.addEventListener("dragleave", () => {
-          catCard.classList.remove("drag-over");
-        });
-
+        catCard.addEventListener("dragleave", () => catCard.classList.remove("drag-over"));
         catCard.addEventListener("drop", (e) => {
           if (!isAdminAuthorized || !dragState) return;
           e.preventDefault();
           catCard.classList.remove("drag-over");
-
           if (dragState.type === "category") {
             const fromIdx = dragState.fromCatIdx;
             if (fromIdx !== catIdx) {
@@ -1743,8 +2018,7 @@
             }
           } else if (dragState.type === "item") {
             const { fromCatIdx, fromItemIdx } = dragState;
-            const targetRow = e.target.closest(".admin-item-row");
-            if (!targetRow) {
+            if (!e.target.closest(".admin-item-row")) {
               moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, cat.urunler.length);
               saveMenu();
               renderAdmin();
@@ -1769,21 +2043,14 @@
 
         const catHandle = header.querySelector(".drag-handle");
         catHandle.addEventListener("dragstart", (e) => {
-          if (!isAdminAuthorized) {
-            e.preventDefault();
-            return;
-          }
+          if (!isAdminAuthorized) { e.preventDefault(); return; }
           e.stopPropagation();
           dragState = { type: "category", fromCatIdx: catIdx };
           e.dataTransfer.effectAllowed = "move";
           e.dataTransfer.setData("text/plain", `cat:${catIdx}`);
           setTimeout(() => catCard.classList.add("dragging"), 0);
         });
-
-        catHandle.addEventListener("dragend", () => {
-          dragState = null;
-          clearDragHighlights();
-        });
+        catHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
 
         catCard.appendChild(header);
 
@@ -1802,21 +2069,14 @@
 
           const itemHandle = row.querySelector(".drag-handle");
           itemHandle.addEventListener("dragstart", (e) => {
-            if (!isAdminAuthorized) {
-              e.preventDefault();
-              return;
-            }
+            if (!isAdminAuthorized) { e.preventDefault(); return; }
             e.stopPropagation();
             dragState = { type: "item", fromCatIdx: catIdx, fromItemIdx: itemIdx };
             e.dataTransfer.effectAllowed = "move";
             e.dataTransfer.setData("text/plain", `item:${catIdx}:${itemIdx}`);
             setTimeout(() => row.classList.add("dragging"), 0);
           });
-
-          itemHandle.addEventListener("dragend", () => {
-            dragState = null;
-            clearDragHighlights();
-          });
+          itemHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
 
           row.addEventListener("dragover", (e) => {
             if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
@@ -1824,17 +2084,12 @@
             e.stopPropagation();
             row.classList.add("drag-over");
           });
-
-          row.addEventListener("dragleave", () => {
-            row.classList.remove("drag-over");
-          });
-
+          row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
           row.addEventListener("drop", (e) => {
             if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
             e.preventDefault();
             e.stopPropagation();
             row.classList.remove("drag-over");
-
             const { fromCatIdx, fromItemIdx } = dragState;
             if (fromCatIdx === catIdx) {
               if (fromItemIdx !== itemIdx) {
@@ -1849,7 +2104,6 @@
               renderAdmin();
               showToast("Ürün diğer kategoriye taşındı!");
             }
-
             dragState = null;
             clearDragHighlights();
           });
@@ -1865,7 +2119,6 @@
           <button class="btn btn-primary" onclick="addItem(${catIdx})">+ Ürün Ekle</button>
         `;
         catCard.appendChild(addRow);
-
         container.appendChild(catCard);
       });
     }
@@ -1875,11 +2128,7 @@
       const input = document.getElementById("newCatName");
       const name = input.value.trim();
       if (!name) return;
-      menuData.push({
-        id: "cat_" + Date.now(),
-        baslik: name,
-        urunler: []
-      });
+      menuData.push({ id: "cat_" + Date.now(), baslik: name, urunler: [] });
       menuData.sort((a, b) => (a.baslik || "").localeCompare(b.baslik || "", "tr", { sensitivity: "base" }));
       input.value = "";
       saveMenu();
@@ -1988,11 +2237,8 @@
     }
 
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen();
-      }
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
     }
 
     let hideTimer;
@@ -2009,6 +2255,13 @@
 
     createSnowflakes();
     renderMenu();
+    try {
+      const savedCampaign = JSON.parse(localStorage.getItem(CAMPAIGN_STORAGE_KEY) || "null");
+      if (savedCampaign) applyCampaignState(savedCampaign, false);
+      else updateCampaignUI();
+    } catch {
+      updateCampaignUI();
+    }
     startJingleMusic();
     resetHideTimer();
   </script>
