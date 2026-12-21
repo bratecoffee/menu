@@ -504,7 +504,7 @@
     }
 
     .campaign-card {
-      width: min(1420px, 95vw);
+      width: min(1440px, 95vw);
       max-height: calc(100vh - clamp(24px, 4.5vh, 64px));
       background: linear-gradient(155deg, rgba(38, 25, 19, 0.96), rgba(18, 13, 10, 0.99));
       border: 2px solid var(--accent-gold);
@@ -534,9 +534,28 @@
       flex-wrap: wrap;
     }
 
+    .campaign-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 208, 111, 0.5);
+      background: rgba(24, 18, 15, 0.92);
+    }
+
+    .campaign-logo-img {
+      height: clamp(34px, 3.8vmin, 56px);
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
     .campaign-brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 2.6vmin, 36px);
+      font-size: clamp(22px, 2.8vmin, 40px);
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--accent-copper);
@@ -790,7 +809,7 @@
     .campaign-composer {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       background: #241b16;
       padding: 16px;
       border-radius: 12px;
@@ -807,6 +826,21 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--accent-gold);
+    }
+
+    .campaign-duration-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .campaign-duration-input {
+      width: 96px;
+      text-align: center;
+      font-weight: 700;
     }
 
     .campaign-textarea {
@@ -1036,7 +1070,7 @@
     <button class="control-btn active" id="btnAuto" onclick="setMode('auto')">Otomatik</button>
     <button class="control-btn" id="btnLandscape" onclick="setMode('landscape')">Yatay (16:9)</button>
     <button class="control-btn" id="btnPortrait" onclick="setMode('portrait')">Dikey (9:16)</button>
-    <button class="control-btn active" id="btnMusic" onclick="toggleJingleMusic()">🎵 Jingle Bells: Açık</button>
+    <button class="control-btn" id="btnMusic" onclick="toggleJingleMusic()">🔇 Jingle Bells: Kapalı</button>
     <button class="control-btn" onclick="toggleFullscreen()">Tam Ekran</button>
   </div>
 
@@ -1073,14 +1107,24 @@
   <section class="campaign-screen" id="campaignScreen" aria-live="polite">
     <div class="campaign-card" id="campaignCard" title="Yönetici paneli için 5 kez tıklayın">
       <div class="campaign-top-row">
-        <div class="campaign-brand">Brate Coffee</div>
+        <div class="campaign-brand-pill">
+          <img
+            src="https://bratecoffee.github.io/logo.png"
+            alt="Brate Coffee Logo"
+            class="campaign-logo-img"
+            id="campaignLogoImg"
+            onerror="this.style.display='none'; document.getElementById('campaignFallbackMark').style.display='flex';"
+          />
+          <div class="brand-mark" id="campaignFallbackMark" style="display:none;">B</div>
+          <div class="campaign-brand">Brate Coffee</div>
+        </div>
         <div class="campaign-badge">📣 Anlık Kampanya</div>
       </div>
       <div class="campaign-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
       <h2 class="campaign-title" id="campaignDisplayText"></h2>
       <div class="campaign-timer-box">
         <span class="campaign-timer-label">Kampanya Sona Ermesine</span>
-        <div class="campaign-timer" id="campaignTimer">15:00</div>
+        <div class="campaign-timer" id="campaignTimer">00:00</div>
       </div>
 
       <div class="campaign-qr-panel">
@@ -1124,8 +1168,24 @@
       <div class="admin-body">
         <div class="campaign-composer" id="campaignComposer">
           <div class="campaign-composer-header">
-            <span>📣 Tam Ekran Kampanya Metni (15 Dakika Geri Sayım)</span>
+            <span>📣 Tam Ekran Kampanya Metni &amp; Süresi</span>
             <span id="composerStatusBadge">Kapalı</span>
+          </div>
+          <div class="campaign-duration-row">
+            <label for="campaignMinutesInput">Süre (Dakika):</label>
+            <input
+              type="number"
+              id="campaignMinutesInput"
+              class="input-field campaign-duration-input"
+              min="1"
+              max="240"
+              value="15"
+            />
+            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(5)">5 dk</button>
+            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(10)">10 dk</button>
+            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(15)">15 dk</button>
+            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(30)">30 dk</button>
+            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(60)">60 dk</button>
           </div>
           <textarea
             id="campaignTextInput"
@@ -1135,7 +1195,7 @@
           <div class="campaign-composer-actions">
             <button class="btn btn-ghost" onclick="fillDefaultCampaignText()">Varsayılan Metni Yaz</button>
             <button class="btn btn-danger" id="btnStopCampaignComposer" style="display:none;" onclick="stopCampaign()">✖ Kampanyayı Kapat</button>
-            <button class="btn btn-success" onclick="startCampaign()">▶ Başlat (15:00)</button>
+            <button class="btn btn-success" onclick="startCampaign()">▶ Kampanyayı Başlat</button>
           </div>
         </div>
 
@@ -1305,7 +1365,7 @@
 
     let audioCtx = null;
     let jingleTimer = null;
-    let musicEnabled = true;
+    let musicEnabled = false;
 
     const JINGLE_BELLS_NOTES = [
       { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.48 },
@@ -1396,10 +1456,6 @@
       }
     }
 
-    window.addEventListener("click", () => {
-      if (musicEnabled) startJingleMusic();
-    }, { once: true });
-
     const API_BASE = "https://brate-menu-api.bratecoffee35.workers.dev";
     const MENU_API_URL = `${API_BASE}/menu`;
     const CAMPAIGN_API_URL = `${API_BASE}/campaign`;
@@ -1407,7 +1463,7 @@
     const STORAGE_KEY = "brate_coffee_menu_index2_v1";
     const CAMPAIGN_STORAGE_KEY = "brate_coffee_campaign_v1";
     const RELOAD_STORAGE_KEY = "brate_coffee_menu_reload_v1";
-    const CAMPAIGN_DURATION_MS = 15 * 60 * 1000;
+    const DEFAULT_CAMPAIGN_MINUTES = 15;
     const DEFAULT_CAMPAIGN_TEXT = "Google Maps (Haritalar) üzerinden BRATE COFFEE'ye 5 yıldız puan verip güzel yorum yapan değerli müşterilerimize AMERICANO ikram edilecektir.";
 
     const VARSAYILAN_MENU = [
@@ -1575,7 +1631,7 @@
 
     const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("brate_menu_index2_sync") : null;
 
-    let campaignState = { active: false, endsAt: 0, text: DEFAULT_CAMPAIGN_TEXT };
+    let campaignState = { active: false, endsAt: 0, text: DEFAULT_CAMPAIGN_TEXT, durationMinutes: DEFAULT_CAMPAIGN_MINUTES };
     let campaignInterval = null;
 
     function nowSynced() {
@@ -1584,9 +1640,25 @@
 
     function formatCountdown(remainingMs) {
       const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
-      const mins = Math.floor(totalSec / 60);
+      const hours = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
       const secs = totalSec % 60;
+      if (hours > 0) {
+        return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
       return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getSelectedCampaignMinutes() {
+      const el = document.getElementById("campaignMinutesInput");
+      const raw = Number(el && el.value);
+      if (!Number.isFinite(raw) || raw < 1) return DEFAULT_CAMPAIGN_MINUTES;
+      return Math.min(240, Math.round(raw));
+    }
+
+    function setCampaignMinutes(mins) {
+      const el = document.getElementById("campaignMinutesInput");
+      if (el) el.value = String(mins);
     }
 
     function triggerRemoteReload(reloadId) {
@@ -1600,10 +1672,14 @@
       if (!isAdminAuthorized) return;
       const box = document.getElementById("campaignComposer");
       const input = document.getElementById("campaignTextInput");
+      const minsInput = document.getElementById("campaignMinutesInput");
       const open = forceOpen !== null ? forceOpen : !box.classList.contains("open");
       box.classList.toggle("open", open);
       if (open && !input.value.trim()) {
         input.value = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
+      }
+      if (open && minsInput) {
+        minsInput.value = String(campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
       }
       if (open) input.focus();
     }
@@ -1640,8 +1716,14 @@
           : 0;
       }
 
+      const durationMinutes = Number(nextState && nextState.durationMinutes) > 0
+        ? Number(nextState.durationMinutes)
+        : (campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
+
       const valid = Boolean(nextState && nextState.active && endsAt > nowSynced());
-      campaignState = valid ? { active: true, endsAt, text } : { active: false, endsAt: 0, text };
+      campaignState = valid
+        ? { active: true, endsAt, text, durationMinutes }
+        : { active: false, endsAt: 0, text, durationMinutes };
 
       localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(campaignState));
       document.body.classList.toggle("campaign-active", campaignState.active);
@@ -1654,8 +1736,8 @@
           const timerEl = document.getElementById("campaignTimer");
           if (timerEl) timerEl.textContent = formatCountdown(rem);
           if (rem <= 0) {
-            applyCampaignState({ active: false, endsAt: 0, text: campaignState.text }, false);
-            showToast("15 dakikalık kampanya bitti, dijital menüye dönüldü.");
+            applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes }, false);
+            showToast("Kampanya süresi doldu, dijital menüye dönüldü.");
           }
         };
         tick();
@@ -1687,14 +1769,17 @@
       const text = (input.value || "").trim() || DEFAULT_CAMPAIGN_TEXT;
       input.value = text;
 
-      applyCampaignState({ active: true, endsAt: nowSynced() + CAMPAIGN_DURATION_MS, text }, true);
+      const durationMinutes = getSelectedCampaignMinutes();
+      const durationMs = durationMinutes * 60 * 1000;
+
+      applyCampaignState({ active: true, endsAt: nowSynced() + durationMs, text, durationMinutes }, true);
       document.getElementById("adminOverlay").classList.remove("open");
 
       try {
         const res = await fetch(CAMPAIGN_API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ active: true, text, durationMs: CAMPAIGN_DURATION_MS })
+          body: JSON.stringify({ active: true, text, durationMs, durationMinutes })
         });
         if (res.ok) {
           const data = await res.json();
@@ -1704,16 +1789,17 @@
           applyCampaignState({
             active: true,
             text,
-            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : CAMPAIGN_DURATION_MS
+            durationMinutes,
+            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : durationMs
           }, true);
         }
       } catch (err) {}
-      showToast("15 dakikalık kampanya tüm ekranlara gönderildi!");
+      showToast(`${durationMinutes} dakikalık kampanya tüm ekranlara gönderildi!`);
     }
 
     async function stopCampaign() {
       if (!isAdminAuthorized) return;
-      applyCampaignState({ active: false, endsAt: 0, text: campaignState.text }, true);
+      applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes: campaignState.durationMinutes }, true);
       try {
         await fetch(CAMPAIGN_API_URL, {
           method: "POST",
@@ -2042,6 +2128,7 @@
       document.body.classList.add("admin-active");
       document.getElementById("liveEditBanner").style.display = "none";
       document.getElementById("campaignTextInput").value = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
+      document.getElementById("campaignMinutesInput").value = String(campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
       updateCampaignUI();
       renderMenu();
       renderAdmin();
@@ -2373,7 +2460,7 @@
     } catch (err) {
       updateCampaignUI();
     }
-    startJingleMusic();
+    stopJingleMusic();
     resetHideTimer();
   </script>
 </body>
