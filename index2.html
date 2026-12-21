@@ -37,7 +37,6 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Kar Taneleri Katmanı */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -65,7 +64,6 @@
       100% { transform: translate3d(-12px, 105vh, 0) rotate(360deg); }
     }
 
-    /* Noel Baba, 4 Geyik ve Brate Coffee Kızağı */
     .sleigh-layer {
       position: fixed;
       inset: 0;
@@ -144,7 +142,6 @@
       100% { opacity: 0; transform: translate(-50%, 160px) scale(0.75) rotate(12deg); }
     }
 
-    /* Alt Köşe Yılbaşı Süslemeleri */
     .holiday-decor {
       position: fixed;
       z-index: 25;
@@ -175,17 +172,16 @@
       50% { transform: rotate(2.5deg); }
     }
 
-    /* Üst Kontrol Barı */
     .control-bar {
       position: fixed;
-      top: 12px;
-      right: 16px;
+      top: 6px;
+      right: 12px;
       z-index: 900;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: rgba(20, 15, 12, 0.94);
       border: 1px solid var(--border-soft);
-      padding: 6px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
       backdrop-filter: blur(8px);
       transition: opacity 0.4s ease, transform 0.4s ease;
@@ -201,9 +197,9 @@
       background: transparent;
       border: 1px solid var(--border-soft);
       color: var(--text-main);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -234,7 +230,6 @@
       white-space: nowrap;
     }
 
-    /* Ana Ekran Çerçevesi */
     .screen-wrapper {
       position: relative;
       z-index: 10;
@@ -242,7 +237,7 @@
       height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 1.3vh 1.8vw 46px;
+      padding: 38px 1.8vw 46px;
       background:
         radial-gradient(circle at 50% 0%, rgba(214, 40, 40, 0.16) 0%, transparent 38%),
         radial-gradient(circle at top center, #2b1e16 0%, #140f0c 66%);
@@ -486,7 +481,6 @@
       flex-shrink: 0;
     }
 
-    /* TAM EKRAN KAMPANYA KATMANI */
     .campaign-screen {
       display: none;
       position: fixed;
@@ -593,8 +587,7 @@
       line-height: 1;
     }
 
-    /* DİKEY MOD (9:16) */
-    body.portrait-mode .screen-wrapper { padding: 1.2vh 2.2vw 48px; }
+    body.portrait-mode .screen-wrapper { padding: 38px 2.2vw 48px; }
     body.portrait-mode .header { grid-template-columns: auto 1fr auto; }
     body.portrait-mode .tagline { display: none; }
     body.portrait-mode .brand-center h1 { font-size: clamp(22px, 3.2vw, 40px); }
@@ -604,7 +597,7 @@
     body.portrait-mode .menu-item { font-size: clamp(10.5px, 1.32vw, 16px); line-height: 1.16; }
 
     @media (orientation: portrait) {
-      body:not(.force-landscape) .screen-wrapper { padding: 1.2vh 2.2vw 48px; }
+      body:not(.force-landscape) .screen-wrapper { padding: 38px 2.2vw 48px; }
       body:not(.force-landscape) .header { grid-template-columns: auto 1fr auto; }
       body:not(.force-landscape) .tagline { display: none; }
       body:not(.force-landscape) .brand-center h1 { font-size: clamp(22px, 3.2vw, 40px); }
@@ -614,7 +607,6 @@
       body:not(.force-landscape) .menu-item { font-size: clamp(10.5px, 1.32vw, 16px); line-height: 1.16; }
     }
 
-    /* YÖNETİM PANELİ (ADMIN MODAL) */
     .admin-overlay {
       position: fixed;
       inset: 0;
@@ -832,10 +824,8 @@
 </head>
 <body>
 
-  <!-- Kar Taneleri -->
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-  <!-- Noel Baba, 4 Geyik ve Brate Coffee Kızağı -->
   <div class="sleigh-layer" id="sleighLayer" aria-hidden="true">
     <svg id="santaSleigh" class="santa-sleigh-roam" viewBox="0 0 600 175" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="168" y1="98" x2="235" y2="88" stroke="#f4d06f" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85" />
@@ -930,12 +920,10 @@
     </svg>
   </div>
 
-  <!-- Noel Baba & Yılbaşı Ağaçları -->
   <div class="holiday-decor santa-badge" aria-hidden="true">🎅</div>
   <div class="holiday-decor tree-left" aria-hidden="true">🎄</div>
   <div class="holiday-decor tree-right" aria-hidden="true">🎄</div>
 
-  <!-- Kontrol Paneli -->
   <div class="control-bar" id="controlBar">
     <button class="control-btn active" id="btnAuto" onclick="setMode('auto')">Otomatik</button>
     <button class="control-btn" id="btnLandscape" onclick="setMode('landscape')">Yatay (16:9)</button>
@@ -944,13 +932,11 @@
     <button class="control-btn" onclick="toggleFullscreen()">Tam Ekran</button>
   </div>
 
-  <!-- Canlı Düzenleme Modu Bildirim Çubuğu -->
   <div id="liveEditBanner">
     <span>✋ Düzenleme Modu Açık — Kategori (☰) ve ürünleri (⋮⋮) sürükleyip taşıyabilirsin</span>
     <button class="btn btn-primary" style="background:#140f0c; color:#f4d06f; padding:5px 12px;" onclick="lockLiveEdit()">✓ Bitir &amp; Kilitle</button>
   </div>
 
-  <!-- TV Menü Görünümü -->
   <div class="screen-wrapper">
     <header class="header">
       <div class="header-left">
@@ -976,7 +962,6 @@
     <main class="menu-grid" id="menuGrid"></main>
   </div>
 
-  <!-- Tam Ekran Kampanya Katmanı -->
   <section class="campaign-screen" id="campaignScreen" aria-live="polite">
     <div class="campaign-card" id="campaignCard" title="Yönetici paneli için 5 kez tıklayın">
       <div class="campaign-brand">Brate Coffee</div>
@@ -990,7 +975,6 @@
     </div>
   </section>
 
-  <!-- Yönetim Paneli Modalı -->
   <div class="admin-overlay" id="adminOverlay">
     <div class="admin-panel">
       <div class="admin-header">
@@ -1037,9 +1021,6 @@
   <div class="toast" id="toast">İşlem kaydedildi!</div>
 
   <script>
-    // =========================================================================
-    // KAR TANELERİ EFEKTİ (1.5x YOĞUNLUK)
-    // =========================================================================
     function createSnowflakes() {
       const layer = document.getElementById("snowLayer");
       if (!layer) return;
@@ -1061,9 +1042,6 @@
       }
     }
 
-    // =========================================================================
-    // NOEL BABA, 4 GEYİK & BRATE COFFEE KIZAĞI
-    // =========================================================================
     const MAX_ROAM_OPACITY = 0.72;
     let sleighAnimFrame = null;
 
@@ -1185,9 +1163,6 @@
     setTimeout(launchSantaSleigh, 1200);
     setInterval(launchSantaSleigh, 10000);
 
-    // =========================================================================
-    // JINGLE BELLS MELODİSİ (WEB AUDIO API)
-    // =========================================================================
     let audioCtx = null;
     let jingleTimer = null;
     let musicEnabled = true;
@@ -1257,7 +1232,9 @@
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
       if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function () {});
+      }
       scheduleJingleSequence();
     }
 
@@ -1283,9 +1260,6 @@
       if (musicEnabled) startJingleMusic();
     }, { once: true });
 
-    // =========================================================================
-    // MENÜ VERİLERİ, KAMPANYA (15 DK) & CLOUDFLARE KV SENKRONİZASYONU
-    // =========================================================================
     const API_BASE = "https://brate-menu-api.bratecoffee35.workers.dev";
     const MENU_API_URL = `${API_BASE}/menu`;
     const CAMPAIGN_API_URL = `${API_BASE}/campaign`;
@@ -1448,7 +1422,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : null;
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch {}
+      } catch (err) {}
       return sortMenuAlphabetically(JSON.parse(JSON.stringify(VARSAYILAN_MENU)));
     }
 
@@ -1564,7 +1538,7 @@
         if (remote && typeof remote === "object") {
           applyCampaignState(remote, false);
         }
-      } catch {}
+      } catch (err) {}
     }
 
     async function startCampaign() {
@@ -1593,7 +1567,7 @@
             remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : CAMPAIGN_DURATION_MS
           }, true);
         }
-      } catch {}
+      } catch (err) {}
       showToast("15 dakikalık kampanya tüm ekranlara gönderildi!");
     }
 
@@ -1606,7 +1580,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ active: false, text: campaignState.text, durationMs: 0 })
         });
-      } catch {}
+      } catch (err) {}
       showToast("Kampanya tüm ekranlarda kapatıldı.");
     }
 
@@ -1640,7 +1614,7 @@
           body: JSON.stringify(payload)
         });
         return res.ok;
-      } catch {
+      } catch (err) {
         return false;
       }
     }
@@ -1671,7 +1645,7 @@
           menuData = sortMenuAlphabetically(menuData);
           await pushMenuToCloud();
         }
-      } catch {}
+      } catch (err) {}
     }
 
     if (syncChannel) {
@@ -1685,9 +1659,9 @@
 
     window.addEventListener("storage", (e) => {
       if (e.key === STORAGE_KEY && e.newValue) {
-        try { applyMenuData(JSON.parse(e.newValue), false); } catch {}
+        try { applyMenuData(JSON.parse(e.newValue), false); } catch (err) {}
       } else if (e.key === CAMPAIGN_STORAGE_KEY && e.newValue) {
-        try { applyCampaignState(JSON.parse(e.newValue), false); } catch {}
+        try { applyCampaignState(JSON.parse(e.newValue), false); } catch (err) {}
       } else if (e.key === RELOAD_STORAGE_KEY && e.newValue) {
         triggerRemoteReload(e.newValue);
       }
@@ -1735,9 +1709,6 @@
       setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
-    // =========================================================================
-    // SADECE YÖNETİCİ (5 TIKLAMA) İÇİN SÜRÜKLE-BIRAK
-    // =========================================================================
     let dragState = null;
 
     function clearDragHighlights() {
@@ -1943,7 +1914,7 @@
 
       document.getElementById("adminOverlay").classList.remove("open");
       document.getElementById("campaignComposer").classList.remove("open");
-      document.getElementById("liveEditBanner").style.display = "none");
+      document.getElementById("liveEditBanner").style.display = "none";
       isAdminAuthorized = false;
       document.body.classList.remove("admin-active");
       dragState = null;
@@ -1960,7 +1931,7 @@
 
       try {
         await pushMenuToCloud(reloadId);
-      } catch {}
+      } catch (err) {}
 
       location.reload();
     }
@@ -2237,7 +2208,7 @@
     }
 
     function toggleFullscreen() {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
       else document.exitFullscreen();
     }
 
@@ -2259,7 +2230,7 @@
       const savedCampaign = JSON.parse(localStorage.getItem(CAMPAIGN_STORAGE_KEY) || "null");
       if (savedCampaign) applyCampaignState(savedCampaign, false);
       else updateCampaignUI();
-    } catch {
+    } catch (err) {
       updateCampaignUI();
     }
     startJingleMusic();
