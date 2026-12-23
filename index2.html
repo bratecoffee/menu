@@ -6,7 +6,7 @@
   <title>Brate Coffee — Yeni Yıl Dijital Menü Panosu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #140f0c;
@@ -74,7 +74,10 @@
 
     body.campaign-active .sleigh-layer,
     body.campaign-active .coffee-gift,
-    body.campaign-active .holiday-decor {
+    body.campaign-active .holiday-decor,
+    body.intro-active .sleigh-layer,
+    body.intro-active .coffee-gift,
+    body.intro-active .holiday-decor {
       display: none !important;
       visibility: hidden !important;
     }
@@ -244,7 +247,8 @@
       overflow: hidden;
     }
 
-    body.campaign-active .screen-wrapper {
+    body.campaign-active .screen-wrapper,
+    body.intro-active .screen-wrapper {
       display: none;
     }
 
@@ -480,7 +484,173 @@
       flex-shrink: 0;
     }
 
-    /* TAM EKRAN KAMPANYA KATMANI — HER EKRAN BOYUTUNDA (YATAY/DİKEY) %100 SIĞAN YAPI */
+    /* =====================================================================
+       FLAŞLI (STROBE) KAMPANYA İNTRO KATMANI — 3,8 SANİYE
+       ===================================================================== */
+    .intro-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      width: 100%;
+      height: 100dvh;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0d0907;
+      user-select: none;
+    }
+
+    body.intro-active .intro-overlay {
+      display: flex;
+      animation: introShake 3.8s linear forwards;
+    }
+
+    @keyframes introShake {
+      0%, 100% { transform: translate(0, 0); }
+      6% { transform: translate(-10px, 6px); }
+      8% { transform: translate(10px, -8px); }
+      10% { transform: translate(-8px, -6px); }
+      12% { transform: translate(6px, 8px); }
+      14% { transform: translate(0, 0); }
+      38% { transform: translate(-12px, 5px); }
+      40% { transform: translate(12px, -6px); }
+      42% { transform: translate(-6px, 8px); }
+      44% { transform: translate(0, 0); }
+      70% { transform: translate(-9px, -6px); }
+      72% { transform: translate(9px, 7px); }
+      74% { transform: translate(0, 0); }
+    }
+
+    .strobe-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 820;
+    }
+
+    body.intro-active .strobe-flash {
+      animation: strobeBurst 3.8s linear forwards;
+    }
+
+    @keyframes strobeBurst {
+      0%   { opacity: 0; background: #fff; }
+      3%   { opacity: 0.95; background: #ffffff; }
+      6%   { opacity: 0; }
+      9%   { opacity: 0.85; background: #f4d06f; }
+      12%  { opacity: 0; }
+      15%  { opacity: 0.7; background: #e63946; }
+      19%  { opacity: 0; }
+      35%  { opacity: 0; }
+      38%  { opacity: 0.92; background: #ffffff; }
+      41%  { opacity: 0; }
+      44%  { opacity: 0.8; background: #f4d06f; }
+      48%  { opacity: 0; }
+      67%  { opacity: 0; }
+      70%  { opacity: 0.95; background: #ffffff; }
+      73%  { opacity: 0; }
+      76%  { opacity: 0.75; background: #e63946; }
+      80%  { opacity: 0; }
+      94%  { opacity: 0.9; background: #ffffff; }
+      100% { opacity: 0; }
+    }
+
+    .lens-sweep {
+      position: absolute;
+      top: -20%;
+      left: -40%;
+      width: 30%;
+      height: 140%;
+      transform: rotate(22deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), rgba(244, 208, 111, 0.85), transparent);
+      filter: blur(8px);
+      z-index: 810;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.intro-active .lens-sweep {
+      animation: sweepAcross 3.8s ease-in-out forwards;
+    }
+
+    @keyframes sweepAcross {
+      0%, 20% { left: -45%; opacity: 0; }
+      25% { opacity: 1; }
+      36% { left: 120%; opacity: 0; }
+      56% { left: -45%; opacity: 0; }
+      60% { opacity: 1; }
+      72% { left: 120%; opacity: 0; }
+      100% { left: 120%; opacity: 0; }
+    }
+
+    .intro-stage {
+      position: relative;
+      z-index: 815;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw;
+      text-align: center;
+    }
+
+    .intro-phrase {
+      position: absolute;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.05;
+      opacity: 0;
+      transform: scale(0.35);
+      filter: drop-shadow(0 0 28px rgba(244, 208, 111, 0.85));
+    }
+
+    .intro-phrase-1 {
+      font-size: clamp(36px, 9.5vw, 132px);
+      color: #ffffff;
+      text-shadow: 0 0 24px #f4d06f, 0 0 60px #e63946;
+    }
+
+    .intro-phrase-2 {
+      font-size: clamp(32px, 8.2vw, 116px);
+      color: #f4d06f;
+      text-shadow: 0 0 24px #e63946, 0 0 60px #f4d06f;
+    }
+
+    .intro-phrase-3 {
+      font-size: clamp(34px, 8.6vw, 120px);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.92), rgba(212, 163, 115, 0.92));
+      padding: 0.25em 0.6em;
+      border-radius: 24px;
+      border: 3px solid #f4d06f;
+      box-shadow: 0 0 60px rgba(244, 208, 111, 0.7);
+    }
+
+    body.intro-active .intro-phrase-1 {
+      animation: phraseSlam 1.25s cubic-bezier(0.18, 0.9, 0.25, 1.15) 0.05s forwards;
+    }
+
+    body.intro-active .intro-phrase-2 {
+      animation: phraseSlam 1.25s cubic-bezier(0.18, 0.9, 0.25, 1.15) 1.3s forwards;
+    }
+
+    body.intro-active .intro-phrase-3 {
+      animation: phraseSlam 1.2s cubic-bezier(0.18, 0.9, 0.25, 1.15) 2.55s forwards;
+    }
+
+    @keyframes phraseSlam {
+      0%   { opacity: 0; transform: scale(2.4); }
+      18%  { opacity: 1; transform: scale(0.95); }
+      32%  { opacity: 1; transform: scale(1.04); }
+      78%  { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.7); }
+    }
+
+    /* TAM EKRAN KAMPANYA KATMANI — TV & TELEFON (YATAY/DİKEY) %100 SIĞAN YAPI */
     .campaign-screen {
       display: none;
       position: fixed;
@@ -715,73 +885,41 @@
       flex-shrink: 0;
     }
 
-    /* DİKEY KAMPANYA DÜZENİ */
-    body.portrait-mode .campaign-card {
-      flex-direction: column;
-      justify-content: space-evenly;
-      gap: 1.2vh;
-      padding: 1.4vh 3vw;
-    }
-
-    body.portrait-mode .campaign-left-col {
-      flex: 0 1 auto;
-      height: auto;
-      width: 100%;
-      gap: 0.8vh;
-    }
-
-    body.portrait-mode .campaign-title {
-      font-size: clamp(15px, 3vh, 34px);
-      max-width: 30ch;
-    }
-
-    body.portrait-mode .campaign-qr-panel {
-      flex: 1 1 auto;
-      width: min(92vw, 440px);
-      height: auto;
-      max-height: 48dvh;
-      padding: 1vh 3vw;
-    }
-
-    body.portrait-mode .campaign-qr-frame {
-      height: auto;
-      width: min(56vw, 26dvh, 260px);
-      max-height: 26dvh;
-    }
+    /* DİKEY EKRAN (CEP TELEFONU & 9:16) — UZUN METİNDE BİLE SAYAÇ VE QR ASLA KESİLMEZ */
+    body.portrait-mode .campaign-screen { padding: 1.2dvh 2.5vw; }
+    body.portrait-mode .campaign-card { flex-direction: column; justify-content: space-between; gap: 0.9dvh; padding: 1.4dvh 3vw; }
+    body.portrait-mode .campaign-left-col { flex: 1 1 auto; height: auto; min-height: 0; width: 100%; justify-content: space-evenly; gap: 0.6dvh; overflow: hidden; }
+    body.portrait-mode .campaign-logo-img { height: clamp(18px, 3dvh, 30px); }
+    body.portrait-mode .campaign-brand { font-size: clamp(14px, 2.2dvh, 22px); }
+    body.portrait-mode .campaign-badge { font-size: clamp(9px, 1.35dvh, 13px); padding: 0.4dvh 2.6vw; }
+    body.portrait-mode .campaign-stars { font-size: clamp(14px, 2.4dvh, 24px); }
+    body.portrait-mode .campaign-title { font-size: clamp(13px, 2.1dvh, 20px); line-height: 1.18; max-width: 100%; overflow-y: auto; }
+    body.portrait-mode .campaign-timer-box { padding: 0.6dvh 5vw; }
+    body.portrait-mode .campaign-timer-label { font-size: clamp(8.5px, 1.2dvh, 12px); }
+    body.portrait-mode .campaign-timer { font-size: clamp(20px, 3.6dvh, 34px); }
+    body.portrait-mode .campaign-qr-panel { flex: 0 0 auto; width: min(88vw, 340px); height: auto; max-height: 39dvh; padding: 1dvh 3vw; gap: 0.5dvh; }
+    body.portrait-mode .campaign-qr-label { font-size: clamp(9.5px, 1.45dvh, 13px); }
+    body.portrait-mode .campaign-qr-frame { flex: 0 0 auto; height: auto; width: min(46vw, 23dvh, 200px); max-height: 23dvh; }
+    body.portrait-mode .campaign-qr-url { font-size: clamp(8px, 1.15dvh, 11px); padding: 0.45dvh 2vw; }
+    body.portrait-mode .campaign-qr-hint { font-size: clamp(8px, 1.1dvh, 11px); }
 
     @media (orientation: portrait) {
-      body:not(.force-landscape) .campaign-card {
-        flex-direction: column;
-        justify-content: space-evenly;
-        gap: 1.2vh;
-        padding: 1.4vh 3vw;
-      }
-
-      body:not(.force-landscape) .campaign-left-col {
-        flex: 0 1 auto;
-        height: auto;
-        width: 100%;
-        gap: 0.8vh;
-      }
-
-      body:not(.force-landscape) .campaign-title {
-        font-size: clamp(15px, 3vh, 34px);
-        max-width: 30ch;
-      }
-
-      body:not(.force-landscape) .campaign-qr-panel {
-        flex: 1 1 auto;
-        width: min(92vw, 440px);
-        height: auto;
-        max-height: 48dvh;
-        padding: 1vh 3vw;
-      }
-
-      body:not(.force-landscape) .campaign-qr-frame {
-        height: auto;
-        width: min(56vw, 26dvh, 260px);
-        max-height: 26dvh;
-      }
+      body:not(.force-landscape) .campaign-screen { padding: 1.2dvh 2.5vw; }
+      body:not(.force-landscape) .campaign-card { flex-direction: column; justify-content: space-between; gap: 0.9dvh; padding: 1.4dvh 3vw; }
+      body:not(.force-landscape) .campaign-left-col { flex: 1 1 auto; height: auto; min-height: 0; width: 100%; justify-content: space-evenly; gap: 0.6dvh; overflow: hidden; }
+      body:not(.force-landscape) .campaign-logo-img { height: clamp(18px, 3dvh, 30px); }
+      body:not(.force-landscape) .campaign-brand { font-size: clamp(14px, 2.2dvh, 22px); }
+      body:not(.force-landscape) .campaign-badge { font-size: clamp(9px, 1.35dvh, 13px); padding: 0.4dvh 2.6vw; }
+      body:not(.force-landscape) .campaign-stars { font-size: clamp(14px, 2.4dvh, 24px); }
+      body:not(.force-landscape) .campaign-title { font-size: clamp(13px, 2.1dvh, 20px); line-height: 1.18; max-width: 100%; overflow-y: auto; }
+      body:not(.force-landscape) .campaign-timer-box { padding: 0.6dvh 5vw; }
+      body:not(.force-landscape) .campaign-timer-label { font-size: clamp(8.5px, 1.2dvh, 12px); }
+      body:not(.force-landscape) .campaign-timer { font-size: clamp(20px, 3.6dvh, 34px); }
+      body:not(.force-landscape) .campaign-qr-panel { flex: 0 0 auto; width: min(88vw, 340px); height: auto; max-height: 39dvh; padding: 1dvh 3vw; gap: 0.5dvh; }
+      body:not(.force-landscape) .campaign-qr-label { font-size: clamp(9.5px, 1.45dvh, 13px); }
+      body:not(.force-landscape) .campaign-qr-frame { flex: 0 0 auto; height: auto; width: min(46vw, 23dvh, 200px); max-height: 23dvh; }
+      body:not(.force-landscape) .campaign-qr-url { font-size: clamp(8px, 1.15dvh, 11px); padding: 0.45dvh 2vw; }
+      body:not(.force-landscape) .campaign-qr-hint { font-size: clamp(8px, 1.1dvh, 11px); }
     }
 
     body.portrait-mode .screen-wrapper { padding: 38px 2.2vw 48px; }
@@ -925,6 +1063,44 @@
       gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
+    }
+
+    .auto-campaign-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(20, 15, 12, 0.78);
+      border: 1px solid rgba(244, 208, 111, 0.35);
+    }
+
+    .auto-campaign-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .auto-campaign-title {
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-size: 14px;
+    }
+
+    .auto-campaign-status {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .auto-settings-grid {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
     .add-category-box {
@@ -1174,6 +1350,17 @@
     <main class="menu-grid" id="menuGrid"></main>
   </div>
 
+  <!-- 3,8 SANİYELİK FLAŞLI İNTRO EKRANI -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+    <div class="lens-sweep"></div>
+    <div class="strobe-flash"></div>
+    <div class="intro-stage">
+      <div class="intro-phrase intro-phrase-1">⚡ DİKKAT!</div>
+      <div class="intro-phrase intro-phrase-2">🔥 ANLIK FIRSAT!</div>
+      <div class="intro-phrase intro-phrase-3">📱 QR'I TARA!</div>
+    </div>
+  </div>
+
   <section class="campaign-screen" id="campaignScreen" aria-live="polite">
     <div class="campaign-card" id="campaignCard" title="Yönetici paneli için 5 kez tıklayın">
       <div class="campaign-left-col">
@@ -1265,9 +1452,46 @@
             placeholder="Kampanya metnini yazın..."
           ></textarea>
           <div class="campaign-composer-actions">
-            <button class="btn btn-ghost" onclick="fillDefaultCampaignText()">Varsayılan Metni Yaz</button>
-            <button class="btn btn-danger" id="btnStopCampaignComposer" style="display:none;" onclick="stopCampaign()">✖ Kampanyayı Kapat</button>
-            <button class="btn btn-success" onclick="startCampaign()">▶ Kampanyayı Başlat</button>
+            <button type="button" class="btn btn-ghost" onclick="fillDefaultCampaignText()">Varsayılan Metni Yaz</button>
+            <button type="button" class="btn btn-danger" id="btnStopCampaignComposer" style="display:none;" onclick="stopCampaign()">✖ Kampanyayı Kapat</button>
+            <button type="button" class="btn btn-success" onclick="startCampaign()">▶ Kampanyayı Başlat</button>
+          </div>
+
+          <div class="auto-campaign-box">
+            <div class="auto-campaign-top">
+              <div>
+                <div class="auto-campaign-title">🤖 Otomatik Kampanya Ayarları</div>
+                <div class="auto-campaign-status" id="autoCampaignStatus">Kapalı</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold" id="btnStartAutoCampaign" onclick="startAutoCampaign()">🤖 Otomatik Kampanya Başlat</button>
+                <button type="button" class="btn btn-danger" id="btnStopAutoCampaign" style="display:none;" onclick="stopAutoCampaign()">⏹ Otomatik Kampanyayı Bitir</button>
+              </div>
+            </div>
+            <div class="auto-settings-grid">
+              <label for="autoIntervalSecInput">Kaç saniyede bir:</label>
+              <input
+                type="number"
+                id="autoIntervalSecInput"
+                class="input-field campaign-duration-input"
+                min="5"
+                max="86400"
+                value="600"
+              />
+              <label for="autoDurationSecInput">Kaç saniye göster:</label>
+              <input
+                type="number"
+                id="autoDurationSecInput"
+                class="input-field campaign-duration-input"
+                min="5"
+                max="3600"
+                value="30"
+              />
+              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(600, 30)">10 dk / 30 sn</button>
+              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(300, 20)">5 dk / 20 sn</button>
+              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(60, 15)">1 dk / 15 sn</button>
+              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(30, 10)">30 sn / 10 sn</button>
+            </div>
           </div>
         </div>
 
@@ -1285,6 +1509,7 @@
 
   <script>
     const REVIEW_URL = "https://g.page/r/CfGciOZnbmxnEBM/review";
+    const INTRO_DURATION_MS = 3800;
 
     function initCampaignQrFallback() {
       const fb = document.getElementById("campaignQrFallback");
@@ -1318,7 +1543,7 @@
     let sleighAnimFrame = null;
 
     function dropCoffeeGift(x, y) {
-      if (document.body.classList.contains("campaign-active")) return;
+      if (document.body.classList.contains("campaign-active") || document.body.classList.contains("intro-active")) return;
       const layer = document.getElementById("sleighLayer");
       if (!layer) return;
       const safeX = Math.max(60, Math.min(window.innerWidth - 60, x));
@@ -1351,7 +1576,7 @@
     }
 
     function launchSantaSleigh() {
-      if (document.body.classList.contains("campaign-active")) return;
+      if (document.body.classList.contains("campaign-active") || document.body.classList.contains("intro-active")) return;
       const sleigh = document.getElementById("santaSleigh");
       if (!sleigh) return;
       if (sleighAnimFrame) cancelAnimationFrame(sleighAnimFrame);
@@ -1392,7 +1617,7 @@
       }
 
       function step(now) {
-        if (document.body.classList.contains("campaign-active")) {
+        if (document.body.classList.contains("campaign-active") || document.body.classList.contains("intro-active")) {
           sleigh.style.opacity = "0";
           sleighAnimFrame = null;
           return;
@@ -1541,6 +1766,7 @@
 
     const STORAGE_KEY = "brate_coffee_menu_index2_v1";
     const CAMPAIGN_STORAGE_KEY = "brate_coffee_campaign_v1";
+    const AUTO_CAMPAIGN_STORAGE_KEY = "brate_coffee_auto_campaign_v1";
     const RELOAD_STORAGE_KEY = "brate_coffee_menu_reload_v1";
     const DEFAULT_CAMPAIGN_MINUTES = 15;
     const DEFAULT_CAMPAIGN_TEXT = "Google Maps (Haritalar) üzerinden BRATE COFFEE'ye 5 yıldız puan verip güzel yorum yapan değerli müşterilerimize AMERICANO ikram edilecektir.";
@@ -1712,6 +1938,18 @@
 
     let campaignState = { active: false, endsAt: 0, text: DEFAULT_CAMPAIGN_TEXT, durationMinutes: DEFAULT_CAMPAIGN_MINUTES };
     let campaignInterval = null;
+    let introTimeout = null;
+    let wasCampaignActive = false;
+
+    let autoCampaignState = {
+      enabled: false,
+      intervalSec: 600,
+      durationSec: 30,
+      nextRunAt: 0,
+      text: DEFAULT_CAMPAIGN_TEXT
+    };
+    let autoCampaignTickInterval = null;
+    let autoCampaignRunCounter = 0;
 
     function nowSynced() {
       return Date.now() + serverClockOffsetMs;
@@ -1740,6 +1978,21 @@
       if (el) el.value = String(mins);
     }
 
+    function applyAutoPreset(intervalSec, durationSec) {
+      const iEl = document.getElementById("autoIntervalSecInput");
+      const dEl = document.getElementById("autoDurationSecInput");
+      if (iEl) iEl.value = String(intervalSec);
+      if (dEl) dEl.value = String(durationSec);
+    }
+
+    function readAutoSettings() {
+      const iRaw = Number(document.getElementById("autoIntervalSecInput")?.value);
+      const dRaw = Number(document.getElementById("autoDurationSecInput")?.value);
+      const intervalSec = Number.isFinite(iRaw) ? Math.max(5, Math.min(86400, Math.round(iRaw))) : 600;
+      const durationSec = Number.isFinite(dRaw) ? Math.max(5, Math.min(3600, Math.round(dRaw))) : 30;
+      return { intervalSec, durationSec };
+    }
+
     function triggerRemoteReload(reloadId) {
       if (!reloadId || reloadId === lastSeenReloadId || isSavingAndReloading) return;
       lastSeenReloadId = reloadId;
@@ -1760,6 +2013,7 @@
       if (open && minsInput) {
         minsInput.value = String(campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
       }
+      updateAutoCampaignUI();
       if (open) input.focus();
     }
 
@@ -1783,7 +2037,159 @@
       }
     }
 
-    function applyCampaignState(nextState, broadcast = false) {
+    function updateAutoCampaignUI() {
+      const startBtn = document.getElementById("btnStartAutoCampaign");
+      const stopBtn = document.getElementById("btnStopAutoCampaign");
+      const statusEl = document.getElementById("autoCampaignStatus");
+      if (!startBtn || !stopBtn || !statusEl) return;
+
+      if (!autoCampaignState.enabled) {
+        startBtn.style.display = "inline-block";
+        stopBtn.style.display = "none";
+        statusEl.textContent = `Kapalı (Ayar: ${autoCampaignState.intervalSec} sn'de bir • ${autoCampaignState.durationSec} sn)`;
+        statusEl.style.color = "var(--text-muted)";
+      } else {
+        startBtn.style.display = "none";
+        stopBtn.style.display = "inline-block";
+        const rem = Math.max(0, autoCampaignState.nextRunAt - nowSynced());
+        statusEl.textContent = `Aktif (${autoCampaignState.intervalSec} sn'de bir • ${autoCampaignState.durationSec} sn) — Sonrakine: ${formatCountdown(rem)}`;
+        statusEl.style.color = "var(--success)";
+      }
+    }
+
+    async function triggerAutoCampaignBurst(text) {
+      const runId = ++autoCampaignRunCounter;
+      const durationMs = autoCampaignState.durationSec * 1000;
+      const totalEndsAt = nowSynced() + INTRO_DURATION_MS + durationMs;
+      applyCampaignState({ active: true, endsAt: totalEndsAt, text, durationMinutes: autoCampaignState.durationSec / 60 }, true, true);
+
+      try {
+        const res = await fetch(CAMPAIGN_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            active: true,
+            text,
+            durationMs: durationMs + INTRO_DURATION_MS,
+            durationMinutes: autoCampaignState.durationSec / 60,
+            autoLoop: true,
+            autoRunId: runId
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.serverNow === "number") {
+            serverClockOffsetMs = data.serverNow - Date.now();
+          }
+          applyCampaignState({
+            active: true,
+            text,
+            durationMinutes: autoCampaignState.durationSec / 60,
+            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS)
+          }, false, false);
+        }
+      } catch (err) {}
+    }
+
+    function applyAutoCampaignState(nextState, broadcast = false) {
+      const enabled = Boolean(nextState && nextState.enabled);
+      const intervalSec = Math.max(5, Number(nextState?.intervalSec) || 600);
+      const durationSec = Math.max(5, Number(nextState?.durationSec) || 30);
+      const text = (nextState && typeof nextState.text === "string" && nextState.text.trim())
+        ? nextState.text.trim()
+        : (document.getElementById("campaignTextInput")?.value.trim() || campaignState.text || DEFAULT_CAMPAIGN_TEXT);
+      const nextRunAt = enabled ? (Number(nextState.nextRunAt) || (nowSynced() + intervalSec * 1000)) : 0;
+
+      autoCampaignState = { enabled, intervalSec, durationSec, nextRunAt, text };
+      localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
+
+      const iEl = document.getElementById("autoIntervalSecInput");
+      const dEl = document.getElementById("autoDurationSecInput");
+      if (iEl) iEl.value = String(intervalSec);
+      if (dEl) dEl.value = String(durationSec);
+
+      clearInterval(autoCampaignTickInterval);
+      autoCampaignTickInterval = null;
+
+      if (enabled) {
+        autoCampaignTickInterval = setInterval(() => {
+          updateAutoCampaignUI();
+          if (nowSynced() >= autoCampaignState.nextRunAt) {
+            autoCampaignState.nextRunAt = nowSynced() + autoCampaignState.intervalSec * 1000;
+            localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
+            triggerAutoCampaignBurst(autoCampaignState.text);
+          }
+        }, 1000);
+      }
+
+      updateAutoCampaignUI();
+      if (broadcast && syncChannel) {
+        syncChannel.postMessage({ type: "AUTO_CAMPAIGN_UPDATED", payload: autoCampaignState });
+      }
+    }
+
+    function startAutoCampaign() {
+      if (!isAdminAuthorized) return;
+      const { intervalSec, durationSec } = readAutoSettings();
+      const input = document.getElementById("campaignTextInput");
+      const text = (input.value || "").trim() || DEFAULT_CAMPAIGN_TEXT;
+      input.value = text;
+
+      const nextRunAt = nowSynced() + intervalSec * 1000;
+      applyAutoCampaignState({ enabled: true, intervalSec, durationSec, nextRunAt, text }, true);
+      document.getElementById("adminOverlay").classList.remove("open");
+      showToast(`Otomatik kampanya başlatıldı (${intervalSec} sn'de bir • ${durationSec} sn).`);
+    }
+
+    function stopAutoCampaign() {
+      if (!isAdminAuthorized) return;
+      applyAutoCampaignState({ ...autoCampaignState, enabled: false, nextRunAt: 0 }, true);
+      showToast("Otomatik kampanya döngüsü durduruldu.");
+    }
+
+    function stopIntro() {
+      clearTimeout(introTimeout);
+      introTimeout = null;
+      document.body.classList.remove("intro-active");
+    }
+
+    function playIntroThenShowCampaign() {
+      stopIntro();
+      const overlay = document.getElementById("introOverlay");
+      if (overlay) void overlay.offsetWidth;
+      document.body.classList.remove("campaign-active");
+      document.body.classList.add("intro-active");
+      if (sleighAnimFrame) {
+        cancelAnimationFrame(sleighAnimFrame);
+        sleighAnimFrame = null;
+      }
+      document.querySelectorAll(".coffee-gift").forEach(el => el.remove());
+
+      introTimeout = setTimeout(() => {
+        document.body.classList.remove("intro-active");
+        if (campaignState.active && campaignState.endsAt > nowSynced()) {
+          document.body.classList.add("campaign-active");
+          startCampaignCountdownTicker();
+        }
+      }, INTRO_DURATION_MS);
+    }
+
+    function startCampaignCountdownTicker() {
+      clearInterval(campaignInterval);
+      const tick = () => {
+        const rem = campaignState.endsAt - nowSynced();
+        const timerEl = document.getElementById("campaignTimer");
+        if (timerEl) timerEl.textContent = formatCountdown(rem);
+        if (rem <= 0) {
+          applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes: campaignState.durationMinutes }, false, false);
+          showToast("Kampanya süresi doldu, dijital menüye dönüldü.");
+        }
+      };
+      tick();
+      campaignInterval = setInterval(tick, 1000);
+    }
+
+    function applyCampaignState(nextState, broadcast = false, forceIntro = false) {
       const text = (nextState && typeof nextState.text === "string" && nextState.text.trim())
         ? nextState.text.trim()
         : (campaignState.text || DEFAULT_CAMPAIGN_TEXT);
@@ -1800,38 +2206,37 @@
         : (campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
 
       const valid = Boolean(nextState && nextState.active && endsAt > nowSynced());
+      const justActivated = valid && !wasCampaignActive;
+
       campaignState = valid
         ? { active: true, endsAt, text, durationMinutes }
         : { active: false, endsAt: 0, text, durationMinutes };
 
+      wasCampaignActive = valid;
       localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(campaignState));
-      document.body.classList.toggle("campaign-active", campaignState.active);
-      if (campaignState.active && sleighAnimFrame) {
-        cancelAnimationFrame(sleighAnimFrame);
-        sleighAnimFrame = null;
-      }
-      if (campaignState.active) {
-        document.querySelectorAll(".coffee-gift").forEach(el => el.remove());
-      }
       updateCampaignUI();
 
-      clearInterval(campaignInterval);
       if (campaignState.active) {
-        const tick = () => {
-          const rem = campaignState.endsAt - nowSynced();
-          const timerEl = document.getElementById("campaignTimer");
-          if (timerEl) timerEl.textContent = formatCountdown(rem);
-          if (rem <= 0) {
-            applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes }, false);
-            showToast("Kampanya süresi doldu, dijital menüye dönüldü.");
-          }
-        };
-        tick();
-        campaignInterval = setInterval(tick, 1000);
+        if (sleighAnimFrame) {
+          cancelAnimationFrame(sleighAnimFrame);
+          sleighAnimFrame = null;
+        }
+        document.querySelectorAll(".coffee-gift").forEach(el => el.remove());
+
+        if (forceIntro || justActivated) {
+          playIntroThenShowCampaign();
+        } else if (!document.body.classList.contains("intro-active")) {
+          document.body.classList.add("campaign-active");
+          startCampaignCountdownTicker();
+        }
+      } else {
+        stopIntro();
+        clearInterval(campaignInterval);
+        document.body.classList.remove("campaign-active");
       }
 
       if (broadcast && syncChannel) {
-        syncChannel.postMessage({ type: "CAMPAIGN_UPDATED", payload: campaignState });
+        syncChannel.postMessage({ type: "CAMPAIGN_UPDATED", payload: campaignState, forceIntro });
       }
     }
 
@@ -1844,7 +2249,9 @@
           serverClockOffsetMs = remote.serverNow - Date.now();
         }
         if (remote && typeof remote === "object") {
-          applyCampaignState(remote, false);
+          const forceIntro = Boolean(remote.autoLoop && remote.autoRunId && remote.autoRunId !== autoCampaignRunCounter);
+          if (remote.autoRunId) autoCampaignRunCounter = Number(remote.autoRunId);
+          applyCampaignState(remote, false, forceIntro);
         }
       } catch (err) {}
     }
@@ -1857,15 +2264,16 @@
 
       const durationMinutes = getSelectedCampaignMinutes();
       const durationMs = durationMinutes * 60 * 1000;
+      const totalEndsAt = nowSynced() + INTRO_DURATION_MS + durationMs;
 
-      applyCampaignState({ active: true, endsAt: nowSynced() + durationMs, text, durationMinutes }, true);
       document.getElementById("adminOverlay").classList.remove("open");
+      applyCampaignState({ active: true, endsAt: totalEndsAt, text, durationMinutes }, true, true);
 
       try {
         const res = await fetch(CAMPAIGN_API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ active: true, text, durationMs, durationMinutes })
+          body: JSON.stringify({ active: true, text, durationMs: durationMs + INTRO_DURATION_MS, durationMinutes })
         });
         if (res.ok) {
           const data = await res.json();
@@ -1876,16 +2284,16 @@
             active: true,
             text,
             durationMinutes,
-            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : durationMs
-          }, true);
+            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS)
+          }, false, false);
         }
       } catch (err) {}
-      showToast(`${durationMinutes} dakikalık kampanya tüm ekranlara gönderildi!`);
+      showToast(`${durationMinutes} dakikalık kampanya introsuyla tüm ekranlara gönderildi!`);
     }
 
     async function stopCampaign() {
       if (!isAdminAuthorized) return;
-      applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes: campaignState.durationMinutes }, true);
+      applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes: campaignState.durationMinutes }, true, false);
       try {
         await fetch(CAMPAIGN_API_URL, {
           method: "POST",
@@ -1964,7 +2372,8 @@
       syncChannel.onmessage = (event) => {
         if (!event.data) return;
         if (event.data.type === "MENU_UPDATED") applyMenuData(event.data.payload, false);
-        else if (event.data.type === "CAMPAIGN_UPDATED") applyCampaignState(event.data.payload, false);
+        else if (event.data.type === "CAMPAIGN_UPDATED") applyCampaignState(event.data.payload, false, Boolean(event.data.forceIntro));
+        else if (event.data.type === "AUTO_CAMPAIGN_UPDATED") applyAutoCampaignState(event.data.payload, false);
         else if (event.data.type === "FORCE_RELOAD") triggerRemoteReload(event.data.reloadId);
       };
     }
@@ -1973,7 +2382,9 @@
       if (e.key === STORAGE_KEY && e.newValue) {
         try { applyMenuData(JSON.parse(e.newValue), false); } catch (err) {}
       } else if (e.key === CAMPAIGN_STORAGE_KEY && e.newValue) {
-        try { applyCampaignState(JSON.parse(e.newValue), false); } catch (err) {}
+        try { applyCampaignState(JSON.parse(e.newValue), false, false); } catch (err) {}
+      } else if (e.key === AUTO_CAMPAIGN_STORAGE_KEY && e.newValue) {
+        try { applyAutoCampaignState(JSON.parse(e.newValue), false); } catch (err) {}
       } else if (e.key === RELOAD_STORAGE_KEY && e.newValue) {
         triggerRemoteReload(e.newValue);
       }
@@ -2216,6 +2627,7 @@
       document.getElementById("campaignTextInput").value = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
       document.getElementById("campaignMinutesInput").value = String(campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
       updateCampaignUI();
+      updateAutoCampaignUI();
       renderMenu();
       renderAdmin();
       document.getElementById("adminOverlay").classList.add("open");
@@ -2251,6 +2663,7 @@
 
     function enableLiveReorder() {
       isAdminAuthorized = true;
+      stopIntro();
       document.body.classList.remove("campaign-active");
       document.getElementById("adminOverlay").classList.remove("open");
       document.getElementById("campaignComposer").classList.remove("open");
@@ -2541,10 +2954,17 @@
     renderMenu();
     try {
       const savedCampaign = JSON.parse(localStorage.getItem(CAMPAIGN_STORAGE_KEY) || "null");
-      if (savedCampaign) applyCampaignState(savedCampaign, false);
+      if (savedCampaign) applyCampaignState(savedCampaign, false, false);
       else updateCampaignUI();
     } catch (err) {
       updateCampaignUI();
+    }
+    try {
+      const savedAuto = JSON.parse(localStorage.getItem(AUTO_CAMPAIGN_STORAGE_KEY) || "null");
+      if (savedAuto) applyAutoCampaignState(savedAuto, false);
+      else updateAutoCampaignUI();
+    } catch (err) {
+      updateAutoCampaignUI();
     }
     stopJingleMusic();
     resetHideTimer();
