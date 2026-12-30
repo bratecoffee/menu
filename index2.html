@@ -1107,6 +1107,7 @@
     let isPageHidden = document.hidden;
     let isCampaignPreviewOpen = false;
     let serverClockOffsetMs = 0;
+    let autoCampaignSyncingUntil = 0;
 
     function nowSynced() { return Date.now() + serverClockOffsetMs; }
 
@@ -1168,12 +1169,23 @@
       }
     }
 
+    async function pushThemeToCloud(theme) {
+      try {
+        await fetch(CAMPAIGN_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ theme })
+        });
+      } catch (err) {}
+    }
+
     function setAdminTheme(theme) {
       if (!isAdminAuthorized) return;
       activeTheme = theme === "valentine" ? "valentine" : "newyear";
       localStorage.setItem(THEME_KEY, activeTheme);
       applySeasonalTheme(true);
       if (syncChannel) syncChannel.postMessage({ type: "THEME_UPDATED", theme: activeTheme });
+      pushThemeToCloud(activeTheme);
       showToast(activeTheme === "valentine" ? "Sevgililer Günü teması seçildi 💘" : "Yılbaşı teması seçildi 🎄");
     }
 
@@ -1769,7 +1781,7 @@
     let wasCampaignActive = false;
     let isCampaignScreenVisible = false;
 
-    let autoCampaignState = { enabled: false, intervalSec: 600, durationSec: 30, nextRunAt: 0, text: "" };
+    let autoCampaignState = { enabled: false, intervalSec: 600, durationSec: 30, nextRunAt: 0, text: "", updatedAt: 0 };
     let autoCampaignTickInterval = null;
     let autoCampaignRunCounter = 0;
     let autoCampaignTriggering = false;
@@ -1849,6 +1861,30 @@
       updateMenuCampaignTicker();
     }
 
+    async function pushAutoCampaignToCloud(state) {
+      autoCampaignSyncingUntil = Date.now() + 4000;
+      try {
+        const res = await fetch(CAMPAIGN_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            autoCampaign: {
+              enabled: Boolean(state.enabled),
+              intervalSec: Number(state.intervalSec) || 600,
+              durationSec: Number(state.durationSec) || 30,
+              nextRunAt: Number(state.nextRunAt) || 0,
+              text: state.text || "",
+              updatedAt: Number(state.updatedAt) || Date.now()
+            }
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.serverNow === "number") serverClockOffsetMs = data.serverNow - Date.now();
+        }
+      } catch (err) {}
+    }
+
     async function triggerAutoCampaignBurst(text) {
       if (autoCampaignTriggering) return;
       autoCampaignTriggering = true;
@@ -1865,18 +1901,19 @@
       finally { autoCampaignTriggering = false; }
     }
 
-    function applyAutoCampaignState(nextState, broadcast = false, freshMenuCountdown = false) {
+    function applyAutoCampaignState(nextState, broadcast = false, freshMenuCountdown = false, pushCloud = false) {
       const enabled = Boolean(nextState && nextState.enabled);
       const intervalSec = Math.max(5, Number(nextState?.intervalSec) || 600);
       const durationSec = Math.max(5, Number(nextState?.durationSec) || 30);
       const text = (nextState && typeof nextState.text === "string") ? nextState.text : (document.getElementById("campaignTextInput")?.value ?? campaignState.text ?? "");
+      const updatedAt = Number(nextState?.updatedAt) || Date.now();
       let nextRunAt = 0;
       if (enabled && isMenuTransitionComplete()) {
         nextRunAt = freshMenuCountdown
           ? (nowSynced() + intervalSec * 1000)
           : (Number(nextState?.nextRunAt) > nowSynced() ? Number(nextState.nextRunAt) : (nowSynced() + intervalSec * 1000));
       }
-      autoCampaignState = { enabled, intervalSec, durationSec, nextRunAt, text };
+      autoCampaignState = { enabled, intervalSec, durationSec, nextRunAt, text, updatedAt };
       localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
       document.getElementById("autoIntervalSecInput").value = String(intervalSec);
       document.getElementById("autoDurationSecInput").value = String(durationSec);
@@ -1891,6 +1928,7 @@
       }
       updateAutoCampaignUI();
       if (broadcast && syncChannel) syncChannel.postMessage({ type: "AUTO_CAMPAIGN_UPDATED", payload: autoCampaignState });
+      if (pushCloud) pushAutoCampaignToCloud(autoCampaignState);
     }
 
     function exitAdminEditMode() {
@@ -1910,11 +1948,15 @@
       const { intervalSec, durationSec } = readAutoSettings();
       const text = document.getElementById("campaignTextInput").value || "";
       exitAdminEditMode();
-      applyAutoCampaignState({ enabled: true, intervalSec, durationSec, nextRunAt: nowSynced() + intervalSec * 1000, text }, true, true);
+      applyAutoCampaignState({ enabled: true, intervalSec, durationSec, nextRunAt: nowSynced() + intervalSec * 1000, text, updatedAt: Date.now() }, true, true, true);
       showToast(`Otomatik kampanya başlatıldı (${intervalSec} sn'de bir • ${durationSec} sn).`);
     }
 
-    function stopAutoCampaign() { if (!isAdminAuthorized) return; applyAutoCampaignState({ ...autoCampaignState, enabled: false, nextRunAt: 0 }, true, false); showToast("Otomatik kampanya döngüsü durduruldu."); }
+    function stopAutoCampaign() {
+      if (!isAdminAuthorized) return;
+      applyAutoCampaignState({ ...autoCampaignState, enabled: false, nextRunAt: 0, updatedAt: Date.now() }, true, false, true);
+      showToast("Otomatik kampanya döngüsü durduruldu.");
+    }
 
     function stopIntro() { clearTimeout(introTimeout); introTimeout = null; document.body.classList.remove("intro-active"); }
 
@@ -2025,6 +2067,24 @@
         const remote = await res.json();
         if (remote && typeof remote.serverNow === "number") serverClockOffsetMs = remote.serverNow - Date.now();
         if (remote && typeof remote === "object") {
+          if (remote.theme === "valentine" || remote.theme === "newyear") {
+            if (remote.theme !== activeTheme) {
+              activeTheme = remote.theme;
+              localStorage.setItem(THEME_KEY, activeTheme);
+              applySeasonalTheme(true);
+            }
+          }
+          if (Date.now() > autoCampaignSyncingUntil) {
+            if (remote.autoCampaign && typeof remote.autoCampaign === "object") {
+              const remoteUpdated = Number(remote.autoCampaign.updatedAt) || 0;
+              const localUpdated = Number(autoCampaignState.updatedAt) || 0;
+              if (remoteUpdated >= localUpdated || Boolean(remote.autoCampaign.enabled) !== Boolean(autoCampaignState.enabled)) {
+                applyAutoCampaignState(remote.autoCampaign, false, false, false);
+              }
+            } else if (remote.autoCampaign === null && autoCampaignState.enabled && Number(remote.updatedAt) > Number(autoCampaignState.updatedAt)) {
+              applyAutoCampaignState({ ...autoCampaignState, enabled: false, nextRunAt: 0, updatedAt: Number(remote.updatedAt) }, false, false, false);
+            }
+          }
           const remoteActive = Boolean(remote.active && typeof remote.remainingMs === "number" && remote.remainingMs > 0);
           if (!remoteActive && !wasCampaignActive && isMenuTransitionComplete()) return;
           const forceIntro = Boolean(remote.autoLoop && remote.autoRunId && remote.autoRunId !== autoCampaignRunCounter);
@@ -2128,7 +2188,7 @@
     }
 
     setInterval(pullMenuFromCloud, 12000);
-    setInterval(pullCampaignFromCloud, 12000);
+    setInterval(pullCampaignFromCloud, 5000);
     pullMenuFromCloud();
     pullCampaignFromCloud();
 
@@ -2413,7 +2473,7 @@
       const savedAuto = JSON.parse(localStorage.getItem(AUTO_CAMPAIGN_STORAGE_KEY) || "null");
       if (savedAuto) {
         const hasValidFutureRun = savedAuto.enabled && Number(savedAuto.nextRunAt) > nowSynced();
-        applyAutoCampaignState(savedAuto, false, !hasValidFutureRun);
+        applyAutoCampaignState(savedAuto, false, !hasValidFutureRun, false);
       } else updateAutoCampaignUI();
     } catch (err) { updateAutoCampaignUI(); }
     updateMenuCampaignTicker();
