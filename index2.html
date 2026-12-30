@@ -1107,9 +1107,19 @@
     let isPageHidden = document.hidden;
     let isCampaignPreviewOpen = false;
     let serverClockOffsetMs = 0;
+    let clockSyncedOnce = false;
     let autoCampaignSyncingUntil = 0;
 
     function nowSynced() { return Date.now() + serverClockOffsetMs; }
+
+    function applyServerClockOffset(serverNow, force = false) {
+      if (typeof serverNow !== "number" || !Number.isFinite(serverNow)) return;
+      const candidate = serverNow - Date.now();
+      if (!clockSyncedOnce || force || Math.abs(candidate - serverClockOffsetMs) > 800) {
+        serverClockOffsetMs = candidate;
+        clockSyncedOnce = true;
+      }
+    }
 
     function updateMusicButtonLabel() {
       const btn = document.getElementById("btnMusic");
@@ -1862,7 +1872,7 @@
     }
 
     async function pushAutoCampaignToCloud(state) {
-      autoCampaignSyncingUntil = Date.now() + 4000;
+      autoCampaignSyncingUntil = Date.now() + 8000;
       try {
         const res = await fetch(CAMPAIGN_API_URL, {
           method: "POST",
@@ -1880,7 +1890,7 @@
         });
         if (res.ok) {
           const data = await res.json();
-          if (typeof data.serverNow === "number") serverClockOffsetMs = data.serverNow - Date.now();
+          if (typeof data.serverNow === "number") applyServerClockOffset(data.serverNow, false);
         }
       } catch (err) {}
     }
@@ -1896,7 +1906,7 @@
       applyCampaignState({ active: true, endsAt: nowSynced() + INTRO_DURATION_MS + durationMs, text, durationSeconds: durationSec }, true, true);
       try {
         const res = await fetch(CAMPAIGN_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active: true, text, durationMs: durationMs + INTRO_DURATION_MS, durationSeconds: durationSec, autoLoop: true, autoRunId: runId }) });
-        if (res.ok) { const data = await res.json(); if (typeof data.serverNow === "number") serverClockOffsetMs = data.serverNow - Date.now(); applyCampaignState({ active: true, text, durationSeconds: durationSec, remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS) }, false, false); }
+        if (res.ok) { const data = await res.json(); if (typeof data.serverNow === "number") applyServerClockOffset(data.serverNow, false); applyCampaignState({ active: true, text, durationSeconds: durationSec, remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS) }, false, false); }
       } catch (err) {}
       finally { autoCampaignTriggering = false; }
     }
@@ -1909,9 +1919,17 @@
       const updatedAt = Number(nextState?.updatedAt) || Date.now();
       let nextRunAt = 0;
       if (enabled && isMenuTransitionComplete()) {
-        nextRunAt = freshMenuCountdown
-          ? (nowSynced() + intervalSec * 1000)
-          : (Number(nextState?.nextRunAt) > nowSynced() ? Number(nextState.nextRunAt) : (nowSynced() + intervalSec * 1000));
+        const candidateRunAt = Number(nextState?.nextRunAt) || 0;
+        const maxReasonableRunAt = nowSynced() + intervalSec * 1000 + 30000;
+        if (freshMenuCountdown) {
+          nextRunAt = nowSynced() + intervalSec * 1000;
+        } else if (candidateRunAt > nowSynced() && candidateRunAt <= maxReasonableRunAt) {
+          nextRunAt = candidateRunAt;
+        } else if (autoCampaignState.enabled && autoCampaignState.nextRunAt > nowSynced() && autoCampaignState.intervalSec === intervalSec) {
+          nextRunAt = autoCampaignState.nextRunAt;
+        } else {
+          nextRunAt = nowSynced() + intervalSec * 1000;
+        }
       }
       autoCampaignState = { enabled, intervalSec, durationSec, nextRunAt, text, updatedAt };
       localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
@@ -2065,7 +2083,7 @@
         const res = await fetch(CAMPAIGN_API_URL + "?_t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const remote = await res.json();
-        if (remote && typeof remote.serverNow === "number") serverClockOffsetMs = remote.serverNow - Date.now();
+        if (remote && typeof remote.serverNow === "number") applyServerClockOffset(remote.serverNow, false);
         if (remote && typeof remote === "object") {
           if (remote.theme === "valentine" || remote.theme === "newyear") {
             if (remote.theme !== activeTheme) {
@@ -2076,12 +2094,18 @@
           }
           if (Date.now() > autoCampaignSyncingUntil) {
             if (remote.autoCampaign && typeof remote.autoCampaign === "object") {
+              const remoteEnabled = Boolean(remote.autoCampaign.enabled);
+              const localEnabled = Boolean(autoCampaignState.enabled);
               const remoteUpdated = Number(remote.autoCampaign.updatedAt) || 0;
               const localUpdated = Number(autoCampaignState.updatedAt) || 0;
-              if (remoteUpdated >= localUpdated || Boolean(remote.autoCampaign.enabled) !== Boolean(autoCampaignState.enabled)) {
+              const enabledChanged = remoteEnabled !== localEnabled;
+              const newerRemote = remoteUpdated > localUpdated + 1500;
+              const validRemoteRunAt = Number(remote.autoCampaign.nextRunAt) > nowSynced();
+              const localRunExpired = !autoCampaignState.nextRunAt || autoCampaignState.nextRunAt <= nowSynced();
+              if (enabledChanged || (newerRemote && (!localEnabled || validRemoteRunAt || localRunExpired))) {
                 applyAutoCampaignState(remote.autoCampaign, false, false, false);
               }
-            } else if (remote.autoCampaign === null && autoCampaignState.enabled && Number(remote.updatedAt) > Number(autoCampaignState.updatedAt)) {
+            } else if (remote.autoCampaign === null && autoCampaignState.enabled && Number(remote.updatedAt) > Number(autoCampaignState.updatedAt) + 1500) {
               applyAutoCampaignState({ ...autoCampaignState, enabled: false, nextRunAt: 0, updatedAt: Number(remote.updatedAt) }, false, false, false);
             }
           }
@@ -2103,7 +2127,7 @@
       applyCampaignState({ active: true, endsAt: nowSynced() + INTRO_DURATION_MS + durationMs, text, durationSeconds }, true, true);
       try {
         const res = await fetch(CAMPAIGN_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active: true, text, durationMs: durationMs + INTRO_DURATION_MS, durationSeconds }) });
-        if (res.ok) { const data = await res.json(); if (typeof data.serverNow === "number") serverClockOffsetMs = data.serverNow - Date.now(); applyCampaignState({ active: true, text, durationSeconds, remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS) }, false, false); }
+        if (res.ok) { const data = await res.json(); if (typeof data.serverNow === "number") applyServerClockOffset(data.serverNow, false); applyCampaignState({ active: true, text, durationSeconds, remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS) }, false, false); }
       } catch (err) {}
       showToast(`${durationSeconds} saniyelik kampanya introsuyla tüm ekranlara gönderildi!`);
     }
@@ -2138,7 +2162,7 @@
         const res = await fetch(MENU_API_URL + "?_t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const remote = await res.json();
-        if (remote && typeof remote.serverNow === "number") serverClockOffsetMs = remote.serverNow - Date.now();
+        if (remote && typeof remote.serverNow === "number") applyServerClockOffset(remote.serverNow, false);
         if (remote && !Array.isArray(remote) && Array.isArray(remote.menu) && remote.menu.length > 0) {
           applyMenuData(remote.menu, false);
           if (remote.reloadId && remote.reloadId !== lastSeenReloadId) {
@@ -2472,7 +2496,7 @@
     try {
       const savedAuto = JSON.parse(localStorage.getItem(AUTO_CAMPAIGN_STORAGE_KEY) || "null");
       if (savedAuto) {
-        const hasValidFutureRun = savedAuto.enabled && Number(savedAuto.nextRunAt) > nowSynced();
+        const hasValidFutureRun = savedAuto.enabled && Number(savedAuto.nextRunAt) > Date.now();
         applyAutoCampaignState(savedAuto, false, !hasValidFutureRun, false);
       } else updateAutoCampaignUI();
     } catch (err) { updateAutoCampaignUI(); }
