@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brate Coffee — Yeni Yıl Dijital Menü Panosu</title>
+  <title>Brate Coffee — Dijital Menü &amp; Kampanya Panosu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #140f0c;
-      --bg-card: rgba(29, 22, 18, 0.88);
+      --bg-card: rgba(29, 22, 18, 0.92);
       --border-soft: rgba(212, 163, 115, 0.28);
       --accent-copper: #d4a373;
       --accent-gold: #f4d06f;
@@ -22,15 +22,22 @@
       --success: #2a9d8f;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    body.theme-valentine {
+      --bg-dark: #190b10;
+      --bg-card: rgba(38, 17, 25, 0.92);
+      --border-soft: rgba(255, 117, 143, 0.34);
+      --accent-copper: #ff8fa3;
+      --accent-gold: #ffd6e0;
+      --text-main: #fff5f7;
+      --text-muted: #e5b8c3;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background-color: var(--bg-dark);
       color: var(--text-main);
@@ -43,25 +50,50 @@
       z-index: 50;
       pointer-events: none;
       overflow: hidden;
+      contain: strict;
     }
 
-    body.campaign-active .snow-layer {
-      z-index: 650;
-    }
+    body.campaign-active .snow-layer,
+    body.campaign-preview .snow-layer { z-index: 650; }
 
     .snowflake {
       position: absolute;
-      top: -24px;
+      top: -28px;
       color: #ffffff;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
       user-select: none;
+      will-change: transform;
       animation: snowFall linear infinite;
     }
 
+    .snowflake.valentine-heart {
+      color: #ff1e42;
+      text-shadow: 0 0 8px rgba(255, 30, 66, 0.72);
+      animation: heartFall linear infinite;
+    }
+
+    .snowflake.valentine-star {
+      color: #ff4d6d;
+      text-shadow: 0 0 10px rgba(255, 77, 109, 0.95), 0 0 18px rgba(255, 20, 60, 0.65);
+      animation: starFall linear infinite;
+    }
+
     @keyframes snowFall {
-      0% { transform: translate3d(0, -24px, 0) rotate(0deg); }
-      50% { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
-      100% { transform: translate3d(-12px, 105vh, 0) rotate(360deg); }
+      0% { transform: translate3d(0, -28px, 0); }
+      50% { transform: translate3d(14px, 50vh, 0); }
+      100% { transform: translate3d(-10px, 106vh, 0); }
+    }
+
+    @keyframes heartFall {
+      0% { transform: translate3d(0, -28px, 0) scale(0.9) rotate(-8deg); }
+      50% { transform: translate3d(18px, 50vh, 0) scale(1.12) rotate(12deg); }
+      100% { transform: translate3d(-14px, 106vh, 0) scale(0.95) rotate(-10deg); }
+    }
+
+    @keyframes starFall {
+      0% { transform: translate3d(0, -28px, 0) scale(0.75) rotate(0deg); }
+      50% { transform: translate3d(-12px, 50vh, 0) scale(1.32) rotate(180deg); }
+      100% { transform: translate3d(12px, 106vh, 0) scale(0.8) rotate(360deg); }
     }
 
     .sleigh-layer {
@@ -75,56 +107,91 @@
     body.campaign-active .sleigh-layer,
     body.campaign-active .coffee-gift,
     body.campaign-active .holiday-decor,
+    body.campaign-active .valentine-target-cup,
+    body.campaign-active .eros-arrow-shot,
+    body.campaign-active .cup-hit-heart,
+    body.campaign-preview .sleigh-layer,
+    body.campaign-preview .coffee-gift,
+    body.campaign-preview .holiday-decor,
+    body.campaign-preview .valentine-target-cup,
+    body.campaign-preview .eros-arrow-shot,
+    body.campaign-preview .cup-hit-heart,
     body.intro-active .sleigh-layer,
     body.intro-active .coffee-gift,
-    body.intro-active .holiday-decor {
+    body.intro-active .holiday-decor,
+    body.intro-active .valentine-target-cup,
+    body.intro-active .eros-arrow-shot,
+    body.intro-active .cup-hit-heart {
       display: none !important;
       visibility: hidden !important;
     }
 
-    .santa-sleigh-roam {
+    .santa-sleigh-roam,
+    .eros-roam {
       position: fixed;
       top: 0;
       left: 0;
-      width: clamp(640px, 80vw, 1200px);
       height: auto;
       opacity: 0;
       pointer-events: none;
       transform-origin: center center;
       will-change: transform, opacity;
-      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.7));
     }
 
-    body.force-landscape .santa-sleigh-roam {
-      width: clamp(440px, 48vw, 760px);
-    }
+    .santa-sleigh-roam { width: clamp(640px, 80vw, 1200px); }
+    .eros-roam { width: clamp(230px, 24vw, 390px); }
+
+    body.theme-valentine .santa-sleigh-roam { display: none !important; }
+    body:not(.theme-valentine) .eros-roam { display: none !important; }
+
+    body.force-landscape .santa-sleigh-roam { width: clamp(440px, 48vw, 760px); }
 
     @media (orientation: landscape) {
-      body:not(.portrait-mode) .santa-sleigh-roam {
-        width: clamp(440px, 48vw, 760px);
-      }
+      body:not(.portrait-mode) .santa-sleigh-roam { width: clamp(440px, 48vw, 760px); }
+    }
+
+    .eros-wing-top {
+      transform-box: fill-box;
+      transform-origin: right bottom;
+      animation: wingFlapA 0.34s ease-in-out infinite alternate;
+    }
+
+    .eros-wing-bottom {
+      transform-box: fill-box;
+      transform-origin: right top;
+      animation: wingFlapB 0.34s ease-in-out infinite alternate;
+    }
+
+    @keyframes wingFlapA {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    @keyframes wingFlapB {
+      0% { transform: rotate(15deg); }
+      100% { transform: rotate(-16deg); }
     }
 
     .reindeer-leg-front {
       transform-box: fill-box;
       transform-origin: top center;
-      animation: legGallopA 0.4s ease-in-out infinite alternate;
+      animation: legGallopA 0.45s ease-in-out infinite alternate;
     }
 
     .reindeer-leg-back {
       transform-box: fill-box;
       transform-origin: top center;
-      animation: legGallopB 0.4s ease-in-out infinite alternate;
+      animation: legGallopB 0.45s ease-in-out infinite alternate;
     }
 
     @keyframes legGallopA {
-      0% { transform: rotate(-20deg); }
-      100% { transform: rotate(22deg); }
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(20deg); }
     }
 
     @keyframes legGallopB {
-      0% { transform: rotate(20deg); }
-      100% { transform: rotate(-22deg); }
+      0% { transform: rotate(18deg); }
+      100% { transform: rotate(-20deg); }
     }
 
     .coffee-gift {
@@ -133,15 +200,64 @@
       font-size: clamp(78px, 8.4vw, 126px);
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 0 18px rgba(244, 208, 111, 0.95)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.75));
+      will-change: transform, opacity;
       animation: giftDrop 3.2s cubic-bezier(0.25, 0.8, 0.4, 1) forwards;
     }
 
     @keyframes giftDrop {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(-15deg); }
-      15% { opacity: 1; transform: translate(-50%, -20px) scale(1.15) rotate(8deg); }
-      80% { opacity: 0.9; transform: translate(-50%, 110px) scale(1) rotate(-10deg); }
-      100% { opacity: 0; transform: translate(-50%, 160px) scale(0.75) rotate(12deg); }
+      0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.4) rotate(-15deg); }
+      15% { opacity: 1; transform: translate3d(-50%, -20px, 0) scale(1.15) rotate(8deg); }
+      80% { opacity: 0.9; transform: translate3d(-50%, 110px, 0) scale(1) rotate(-10deg); }
+      100% { opacity: 0; transform: translate3d(-50%, 160px, 0) scale(0.75) rotate(12deg); }
+    }
+
+    .valentine-target-cup {
+      position: fixed;
+      z-index: 84;
+      pointer-events: none;
+      user-select: none;
+      transform: translate3d(-50%, -50%, 0) scale(0.7);
+      opacity: 0;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+      animation: cupPopIn 0.25s ease-out forwards;
+    }
+
+    .valentine-target-cup.cup-hit {
+      animation: cupHitPulse 0.55s ease-out forwards;
+    }
+
+    @keyframes cupPopIn {
+      0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.45) rotate(-12deg); }
+      100% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes cupHitPulse {
+      0% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.22); }
+      55% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.32) rotate(6deg); }
+      100% { opacity: 0; transform: translate3d(-50%, -62%, 0) scale(0.75) rotate(-8deg); }
+    }
+
+    .eros-arrow-shot {
+      position: fixed;
+      z-index: 88;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+      filter: drop-shadow(0 0 10px rgba(255, 30, 66, 0.85));
+    }
+
+    .cup-hit-heart {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      user-select: none;
+      font-size: clamp(18px, 2.2vw, 30px);
+      animation: heartBurst 0.92s ease-out forwards;
+    }
+
+    @keyframes heartBurst {
+      0% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(0.4); }
+      100% { opacity: 0; transform: translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px)), 0) scale(1.35); }
     }
 
     .holiday-decor {
@@ -154,10 +270,9 @@
       justify-content: center;
       padding: 4px 7px;
       border-radius: 12px;
-      background: rgba(20, 15, 12, 0.72);
+      background: rgba(20, 15, 12, 0.84);
       border: 1px solid rgba(212, 163, 115, 0.22);
-      backdrop-filter: blur(4px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
 
     .santa-badge { bottom: 8px; left: 10px; font-size: clamp(20px, 2.2vmin, 30px); animation: santaBob 3.2s ease-in-out infinite; }
@@ -165,13 +280,49 @@
     .tree-right { bottom: 8px; right: 10px; font-size: clamp(19px, 2vmin, 28px); animation: treeSway 4s ease-in-out infinite reverse; }
 
     @keyframes santaBob {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-4px) rotate(3deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      50% { transform: translate3d(0, -4px, 0) rotate(3deg); }
     }
 
     @keyframes treeSway {
       0%, 100% { transform: rotate(-2deg); }
       50% { transform: rotate(2.5deg); }
+    }
+
+    .menu-campaign-ticker {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      pointer-events: none;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(20, 15, 12, 0.92);
+      border: 1px solid rgba(244, 208, 111, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      font-size: clamp(10.5px, 1.15vmin, 13.5px);
+      color: var(--text-muted);
+      white-space: nowrap;
+      max-width: calc(100vw - 220px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-campaign-ticker strong {
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    body.campaign-active .menu-campaign-ticker,
+    body.campaign-preview .menu-campaign-ticker,
+    body.intro-active .menu-campaign-ticker {
+      display: none !important;
     }
 
     .control-bar {
@@ -180,37 +331,86 @@
       right: 12px;
       z-index: 900;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 6px;
-      background: rgba(20, 15, 12, 0.94);
+      background: rgba(20, 15, 12, 0.96);
       border: 1px solid var(--border-soft);
       padding: 4px 8px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .control-bar.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-10px);
-    }
+    .control-bar.hidden { opacity: 0; pointer-events: none; transform: translateY(-10px); }
+    body.campaign-preview .control-bar { opacity: 0; pointer-events: none; }
 
     .control-btn {
       background: transparent;
       border: 1px solid var(--border-soft);
       color: var(--text-main);
-      font-size: 11px;
+      font-size: clamp(10px, 1.3vmin, 12px);
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
     }
 
     .control-btn:hover, .control-btn.active {
       background: var(--accent-copper);
       color: #140f0c;
       border-color: var(--accent-copper);
+    }
+
+    .ctrl-scale {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      padding: 0 3px;
+      align-self: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .campaign-only-ctrl { display: none; }
+    body.campaign-active .campaign-only-ctrl { display: inline-flex; align-items: center; }
+
+    .preview-dock {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      width: min(96vw, 980px);
+      background: rgba(20, 15, 12, 0.96);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.campaign-preview .preview-dock { display: flex; }
+
+    .preview-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+    .preview-dock-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .preview-dock-input {
+      width: 100%;
+      min-height: 54px;
+      max-height: 92px;
+      resize: vertical;
+      font-size: 13px;
+      line-height: 1.35;
     }
 
     #liveEditBanner {
@@ -237,6 +437,7 @@
       z-index: 10;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       padding: 38px 1.8vw 46px;
@@ -247,10 +448,16 @@
       overflow: hidden;
     }
 
-    body.campaign-active .screen-wrapper,
-    body.intro-active .screen-wrapper {
-      display: none;
+    body.theme-valentine .screen-wrapper {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at top center, #3b1320 0%, #190b10 68%);
     }
+
+    body.admin-active .screen-wrapper { user-select: auto; }
+    body.campaign-active .screen-wrapper,
+    body.campaign-preview .screen-wrapper,
+    body.intro-active .screen-wrapper { display: none; }
 
     .header {
       display: grid;
@@ -283,7 +490,7 @@
       border-radius: 999px;
       border: 1px solid rgba(244, 208, 111, 0.45);
       background: linear-gradient(135deg, rgba(42, 24, 18, 0.95), rgba(24, 18, 15, 0.95));
-      box-shadow: 0 4px 24px rgba(214, 40, 40, 0.22), 0 4px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
 
@@ -293,7 +500,6 @@
       left: -6px;
       font-size: clamp(18px, 1.8vw, 28px);
       transform: rotate(-18deg);
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
     }
 
     .brand-logo-img {
@@ -360,13 +566,7 @@
       width: 100%;
     }
 
-    .column {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9vh;
-      min-height: 0;
-      min-width: 0;
-    }
+    .column { display: flex; flex-direction: column; gap: 0.9vh; min-height: 0; min-width: 0; }
 
     .category-card {
       background: var(--bg-card);
@@ -380,7 +580,6 @@
       min-height: 0;
       min-width: 0;
       overflow: hidden;
-      backdrop-filter: blur(4px);
     }
 
     .category-card.compact { flex: 0 0 auto; }
@@ -408,8 +607,25 @@
       flex: 1;
     }
 
-    .menu-drag-handle,
-    .menu-item-handle {
+    .live-dir-group { display: none; align-items: center; gap: 2px; flex-shrink: 0; }
+    body.admin-active .live-dir-group { display: inline-flex; }
+
+    .dir-btn {
+      background: rgba(244, 208, 111, 0.14);
+      border: 1px solid rgba(244, 208, 111, 0.38);
+      color: var(--accent-gold);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .dir-btn:hover { background: var(--accent-gold); color: #140f0c; }
+
+    .admin-dir-group { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .menu-drag-handle, .menu-item-handle {
       display: none;
       cursor: grab;
       color: var(--accent-gold);
@@ -418,508 +634,115 @@
       background: rgba(244, 208, 111, 0.16);
       border: 1px solid rgba(244, 208, 111, 0.35);
       flex-shrink: 0;
-    }
-
-    body.admin-active .menu-drag-handle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      padding: 3px 6px;
-    }
-
-    body.admin-active .menu-item-handle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      padding: 1px 4px;
+      touch-action: none;
     }
 
     .menu-drag-handle:active, .menu-item-handle:active { cursor: grabbing; }
 
-    .items-list {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 0.18vh;
-      min-width: 0;
-    }
+    body.admin-active .menu-drag-handle { display: inline-flex; align-items: center; justify-content: center; font-size: 13px; padding: 3px 6px; }
+    body.admin-active .menu-item-handle { display: inline-flex; align-items: center; justify-content: center; font-size: 11px; padding: 1px 4px; }
 
-    .menu-item {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      font-size: clamp(11px, 0.86vw, 16px);
-      line-height: 1.22;
-      min-width: 0;
-      gap: 4px;
-      border-radius: 4px;
-      padding: 0 2px;
-    }
+    .drag-source { opacity: 0.45; }
+    .drag-over-card { outline: 2px dashed var(--accent-gold); outline-offset: -2px; }
+    .drag-over-item { border-top: 2px solid var(--accent-gold) !important; }
 
-    .item-name {
-      color: var(--text-main);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-      flex: 0 1 auto;
-    }
+    .items-list { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 0.18vh; min-width: 0; }
+    .menu-item { display: flex; align-items: baseline; justify-content: space-between; font-size: clamp(11px, 0.86vw, 16px); line-height: 1.22; min-width: 0; gap: 4px; border-radius: 4px; padding: 0 2px; }
+    .item-name { color: var(--text-main); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+    .item-dots { flex: 1 1 8px; border-bottom: 1px dotted rgba(244, 208, 111, 0.28); margin: 0 4px; min-width: 8px; }
+    .item-price { color: var(--accent-gold); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
 
-    .item-dots {
-      flex: 1 1 8px;
-      border-bottom: 1px dotted rgba(244, 208, 111, 0.28);
-      margin: 0 4px;
-      min-width: 8px;
-    }
-
-    .item-price {
-      color: var(--accent-gold);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* =====================================================================
-       FLAŞLI (STROBE) KAMPANYA İNTRO KATMANI — 3,8 SANİYE
-       ===================================================================== */
-    .intro-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 800;
-      width: 100%;
-      height: 100dvh;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #0d0907;
-      user-select: none;
-    }
-
-    body.intro-active .intro-overlay {
-      display: flex;
-      animation: introShake 3.8s linear forwards;
-    }
+    .intro-overlay { display: none; position: fixed; inset: 0; z-index: 800; width: 100%; height: 100dvh; align-items: center; justify-content: center; overflow: hidden; background: #0d0907; user-select: none; }
+    body.intro-active .intro-overlay { display: flex; animation: introShake 3.8s linear forwards; }
 
     @keyframes introShake {
-      0%, 100% { transform: translate(0, 0); }
-      6% { transform: translate(-10px, 6px); }
-      8% { transform: translate(10px, -8px); }
-      10% { transform: translate(-8px, -6px); }
-      12% { transform: translate(6px, 8px); }
-      14% { transform: translate(0, 0); }
-      38% { transform: translate(-12px, 5px); }
-      40% { transform: translate(12px, -6px); }
-      42% { transform: translate(-6px, 8px); }
-      44% { transform: translate(0, 0); }
-      70% { transform: translate(-9px, -6px); }
-      72% { transform: translate(9px, 7px); }
-      74% { transform: translate(0, 0); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      8% { transform: translate3d(8px, -6px, 0); }
+      14% { transform: translate3d(0, 0, 0); }
+      40% { transform: translate3d(-10px, 5px, 0); }
+      44% { transform: translate3d(0, 0, 0); }
+      72% { transform: translate3d(7px, 6px, 0); }
+      76% { transform: translate3d(0, 0, 0); }
     }
 
-    .strobe-flash {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 820;
-    }
-
-    body.intro-active .strobe-flash {
-      animation: strobeBurst 3.8s linear forwards;
-    }
+    .strobe-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 820; }
+    body.intro-active .strobe-flash { animation: strobeBurst 3.8s linear forwards; }
 
     @keyframes strobeBurst {
-      0%   { opacity: 0; background: #fff; }
-      3%   { opacity: 0.95; background: #ffffff; }
-      6%   { opacity: 0; }
-      9%   { opacity: 0.85; background: #f4d06f; }
-      12%  { opacity: 0; }
-      15%  { opacity: 0.7; background: #e63946; }
-      19%  { opacity: 0; }
-      35%  { opacity: 0; }
-      38%  { opacity: 0.92; background: #ffffff; }
-      41%  { opacity: 0; }
-      44%  { opacity: 0.8; background: #f4d06f; }
-      48%  { opacity: 0; }
-      67%  { opacity: 0; }
-      70%  { opacity: 0.95; background: #ffffff; }
-      73%  { opacity: 0; }
-      76%  { opacity: 0.75; background: #e63946; }
-      80%  { opacity: 0; }
-      94%  { opacity: 0.9; background: #ffffff; }
-      100% { opacity: 0; }
+      0% { opacity: 0; background: #fff; } 3% { opacity: 0.9; background: #ffffff; } 6% { opacity: 0; }
+      9% { opacity: 0.8; background: #f4d06f; } 12% { opacity: 0; } 15% { opacity: 0.65; background: #e63946; }
+      19% { opacity: 0; } 38% { opacity: 0.85; background: #ffffff; } 41% { opacity: 0; }
+      44% { opacity: 0.75; background: #f4d06f; } 48% { opacity: 0; } 70% { opacity: 0.9; background: #ffffff; }
+      73% { opacity: 0; } 94% { opacity: 0.85; background: #ffffff; } 100% { opacity: 0; }
     }
 
-    .lens-sweep {
-      position: absolute;
-      top: -20%;
-      left: -40%;
-      width: 30%;
-      height: 140%;
-      transform: rotate(22deg);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), rgba(244, 208, 111, 0.85), transparent);
-      filter: blur(8px);
-      z-index: 810;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    body.intro-active .lens-sweep {
-      animation: sweepAcross 3.8s ease-in-out forwards;
-    }
+    .lens-sweep { position: absolute; top: -20%; left: -40%; width: 30%; height: 140%; transform: rotate(22deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), rgba(244, 208, 111, 0.85), transparent); z-index: 810; opacity: 0; pointer-events: none; }
+    body.intro-active .lens-sweep { animation: sweepAcross 3.8s ease-in-out forwards; }
 
     @keyframes sweepAcross {
-      0%, 20% { left: -45%; opacity: 0; }
-      25% { opacity: 1; }
-      36% { left: 120%; opacity: 0; }
-      56% { left: -45%; opacity: 0; }
-      60% { opacity: 1; }
-      72% { left: 120%; opacity: 0; }
-      100% { left: 120%; opacity: 0; }
+      0%, 20% { left: -45%; opacity: 0; } 25% { opacity: 1; } 36% { left: 120%; opacity: 0; }
+      56% { left: -45%; opacity: 0; } 60% { opacity: 1; } 72% { left: 120%; opacity: 0; } 100% { left: 120%; opacity: 0; }
     }
 
-    .intro-stage {
-      position: relative;
-      z-index: 815;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4vw;
-      text-align: center;
-    }
+    .intro-stage { position: relative; z-index: 815; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 4vw; text-align: center; }
+    .intro-phrase { position: absolute; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; line-height: 1.05; opacity: 0; transform: scale(0.35); }
+    .intro-phrase-1 { font-size: clamp(36px, 9.5vw, 132px); color: #ffffff; text-shadow: 0 0 24px #f4d06f, 0 0 60px #e63946; }
+    .intro-phrase-2 { font-size: clamp(32px, 8.2vw, 116px); color: #f4d06f; text-shadow: 0 0 24px #e63946, 0 0 60px #f4d06f; }
+    .intro-phrase-3 { font-size: clamp(34px, 8.6vw, 120px); color: #ffffff; background: linear-gradient(135deg, rgba(230, 57, 70, 0.92), rgba(212, 163, 115, 0.92)); padding: 0.25em 0.6em; border-radius: 24px; border: 3px solid #f4d06f; box-shadow: 0 0 60px rgba(244, 208, 111, 0.7); }
 
-    .intro-phrase {
-      position: absolute;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      line-height: 1.05;
-      opacity: 0;
-      transform: scale(0.35);
-      filter: drop-shadow(0 0 28px rgba(244, 208, 111, 0.85));
-    }
-
-    .intro-phrase-1 {
-      font-size: clamp(36px, 9.5vw, 132px);
-      color: #ffffff;
-      text-shadow: 0 0 24px #f4d06f, 0 0 60px #e63946;
-    }
-
-    .intro-phrase-2 {
-      font-size: clamp(32px, 8.2vw, 116px);
-      color: #f4d06f;
-      text-shadow: 0 0 24px #e63946, 0 0 60px #f4d06f;
-    }
-
-    .intro-phrase-3 {
-      font-size: clamp(34px, 8.6vw, 120px);
-      color: #ffffff;
-      background: linear-gradient(135deg, rgba(230, 57, 70, 0.92), rgba(212, 163, 115, 0.92));
-      padding: 0.25em 0.6em;
-      border-radius: 24px;
-      border: 3px solid #f4d06f;
-      box-shadow: 0 0 60px rgba(244, 208, 111, 0.7);
-    }
-
-    body.intro-active .intro-phrase-1 {
-      animation: phraseSlam 1.25s cubic-bezier(0.18, 0.9, 0.25, 1.15) 0.05s forwards;
-    }
-
-    body.intro-active .intro-phrase-2 {
-      animation: phraseSlam 1.25s cubic-bezier(0.18, 0.9, 0.25, 1.15) 1.3s forwards;
-    }
-
-    body.intro-active .intro-phrase-3 {
-      animation: phraseSlam 1.2s cubic-bezier(0.18, 0.9, 0.25, 1.15) 2.55s forwards;
-    }
+    body.intro-active .intro-phrase-1 { animation: phraseSlam 1.25s cubic-bezier(0.18, 0.9, 0.25, 1.15) 0.05s forwards; }
+    body.intro-active .intro-phrase-2 { animation: phraseSlam 1.25s cubic-bezier(0.18, 0.9, 0.25, 1.15) 1.3s forwards; }
+    body.intro-active .intro-phrase-3 { animation: phraseSlam 1.2s cubic-bezier(0.18, 0.9, 0.25, 1.15) 2.55s forwards; }
 
     @keyframes phraseSlam {
-      0%   { opacity: 0; transform: scale(2.4); }
-      18%  { opacity: 1; transform: scale(0.95); }
-      32%  { opacity: 1; transform: scale(1.04); }
-      78%  { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(0.7); }
+      0% { opacity: 0; transform: scale(2.4); } 18% { opacity: 1; transform: scale(0.95); }
+      32% { opacity: 1; transform: scale(1.04); } 78% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.7); }
     }
 
-    /* TAM EKRAN KAMPANYA KATMANI — TV & TELEFON (YATAY/DİKEY) %100 SIĞAN YAPI */
-    .campaign-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 600;
-      width: 100%;
-      height: 100dvh;
-      align-items: center;
-      justify-content: center;
-      padding: 2vh 2.5vw;
-      background:
-        radial-gradient(circle at 50% 15%, rgba(244, 208, 111, 0.20), transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(214, 40, 40, 0.20), transparent 55%),
-        linear-gradient(160deg, rgba(36, 22, 16, 0.96) 0%, rgba(18, 13, 10, 0.99) 100%);
-      overflow: hidden;
-    }
+    .campaign-screen { display: none; position: fixed; inset: 0; z-index: 600; width: 100vw; height: 100dvh; align-items: center; justify-content: center; padding: clamp(8px, 1.8vmin, 28px); background: radial-gradient(circle at 50% 15%, rgba(244, 208, 111, 0.18), transparent 48%), linear-gradient(160deg, #241610 0%, #120d0a 100%); overflow: hidden; contain: layout style; }
+    body.campaign-active .campaign-screen,
+    body.campaign-preview .campaign-screen { display: flex; }
+    body.campaign-preview .campaign-screen { padding-top: clamp(128px, 18dvh, 170px); }
 
-    body.campaign-active .campaign-screen {
-      display: flex;
-    }
+    .campaign-card { width: 100%; height: 100%; max-width: 1920px; max-height: 97dvh; background: rgba(24, 17, 13, 0.98); border: clamp(1.5px, 0.25vmin, 3px) solid var(--accent-gold); border-radius: clamp(14px, 2.2vmin, 28px); padding: clamp(10px, 2.2vmin, 36px); text-align: center; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: clamp(10px, 2.4vmin, 38px); overflow: hidden; cursor: pointer; }
+    .campaign-left-col { flex: 1 1 66%; height: 100%; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: clamp(6px, 1.4vmin, 18px); }
+    .campaign-top-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+    .campaign-brand-pill { display: inline-flex; align-items: center; gap: 8px; padding: 0.5vh 1.2vw; border-radius: 999px; border: 1px solid rgba(244, 208, 111, 0.5); background: #18120f; }
+    .campaign-logo-img { height: clamp(20px, 4.2vh, 52px); width: auto; max-width: 120px; object-fit: contain; border-radius: 6px; display: block; }
+    .campaign-brand { font-family: 'Cormorant Garamond', serif; font-size: clamp(14px, 3vh, 36px); letter-spacing: 2px; text-transform: uppercase; color: var(--accent-copper); font-weight: 700; white-space: nowrap; }
+    .campaign-badge { display: inline-flex; align-items: center; gap: 6px; padding: 0.5vh 1.2vw; border-radius: 999px; background: rgba(214, 40, 40, 0.28); border: 1px solid rgba(244, 208, 111, 0.65); color: var(--accent-gold); font-size: clamp(10px, 1.8vh, 18px); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+    .campaign-stars { font-size: clamp(16px, 4.2vh, 48px); letter-spacing: 0.4vw; line-height: 1; flex-shrink: 0; }
+    .campaign-title-box { flex: 1 1 auto; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: clamp(2px, 0.8vmin, 12px); }
+    .campaign-title { width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; line-height: 1.16; color: var(--text-main); margin: 0 auto; white-space: pre-line; word-break: break-word; overflow-wrap: anywhere; text-align: center; }
+    .campaign-timer-box { padding: clamp(6px, 1.2vmin, 14px) clamp(14px, 3vmin, 36px); border-radius: clamp(10px, 2vmin, 20px); background: #130e0b; border: 1.5px solid var(--border-soft); display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; }
+    .campaign-timer-label { font-size: clamp(9px, 1.5vmin, 15px); color: var(--accent-copper); text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600; white-space: nowrap; }
+    .campaign-timer { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(22px, 6.2vmin, 76px); font-weight: 800; color: var(--accent-gold); font-variant-numeric: tabular-nums; line-height: 1; }
+    .campaign-qr-panel { flex: 0 1 30%; height: 100%; max-height: clamp(220px, 78dvh, 640px); min-width: 0; min-height: 0; background: #ffffff; color: #140f0c; border: clamp(2px, 0.35vmin, 4px) solid var(--accent-gold); border-radius: clamp(12px, 2.2vmin, 24px); padding: clamp(8px, 1.8vmin, 22px); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: clamp(4px, 1vmin, 12px); overflow: hidden; flex-shrink: 0; }
+    .campaign-qr-label { font-size: clamp(10px, 1.9vmin, 20px); font-weight: 800; text-transform: uppercase; color: #1d140f; line-height: 1.15; flex-shrink: 0; }
+    .campaign-qr-frame { flex: 1 1 auto; width: min(100%, 42vmin); max-height: 55dvh; aspect-ratio: 1 / 1; background: #ffffff; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 0; }
+    .campaign-qr-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .campaign-qr-url { width: 100%; padding: clamp(4px, 0.9vmin, 10px); border-radius: 8px; background: #140f0c; color: var(--accent-gold); font-size: clamp(8px, 1.2vmin, 14px); font-weight: 700; word-break: break-all; line-height: 1.2; flex-shrink: 0; }
+    .campaign-qr-hint { font-size: clamp(8.5px, 1.2vmin, 13px); font-weight: 600; color: #3b2b22; line-height: 1.1; flex-shrink: 0; }
 
-    .campaign-card {
-      width: 100%;
-      height: 100%;
-      max-width: 1560px;
-      max-height: 96dvh;
-      background: linear-gradient(155deg, rgba(38, 25, 19, 0.96), rgba(18, 13, 10, 0.99));
-      border: 2px solid var(--accent-gold);
-      border-radius: clamp(12px, 2vmin, 28px);
-      padding: 2vh 2.5vw;
-      text-align: center;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(244, 208, 111, 0.16);
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2.5vw;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .campaign-left-col {
-      flex: 1 1 58%;
-      height: 100%;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-evenly;
-      gap: 1vh;
-    }
-
-    .campaign-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-
-    .campaign-brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0.6vh 1.4vw;
-      border-radius: 999px;
-      border: 1px solid rgba(244, 208, 111, 0.5);
-      background: rgba(24, 18, 15, 0.92);
-    }
-
-    .campaign-logo-img {
-      height: clamp(20px, 4.2vh, 52px);
-      width: auto;
-      max-width: 120px;
-      object-fit: contain;
-      border-radius: 6px;
-      display: block;
-    }
-
-    .campaign-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(14px, 3vh, 36px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent-copper);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .campaign-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0.6vh 1.3vw;
-      border-radius: 999px;
-      background: rgba(214, 40, 40, 0.28);
-      border: 1px solid rgba(244, 208, 111, 0.65);
-      color: var(--accent-gold);
-      font-size: clamp(10px, 1.8vh, 18px);
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .campaign-stars {
-      font-size: clamp(16px, 4.4vh, 52px);
-      letter-spacing: 0.5vw;
-      line-height: 1;
-      filter: drop-shadow(0 0 16px rgba(244, 208, 111, 0.85));
-      flex-shrink: 0;
-    }
-
-    .campaign-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(15px, 4.2vh, 48px);
-      line-height: 1.15;
-      color: var(--text-main);
-      font-weight: 700;
-      max-width: 26ch;
-      margin: 0 auto;
-      white-space: pre-line;
-      word-break: break-word;
-      overflow: hidden;
-    }
-
-    .campaign-timer-box {
-      padding: 1vh 2.5vw;
-      border-radius: clamp(10px, 1.8vh, 22px);
-      background: rgba(20, 15, 12, 0.94);
-      border: 1.5px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .campaign-timer-label {
-      font-size: clamp(9px, 1.6vh, 16px);
-      color: var(--accent-copper);
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .campaign-timer {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(22px, 6.2vh, 72px);
-      font-weight: 700;
-      color: var(--accent-gold);
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .campaign-qr-panel {
-      flex: 0 1 36%;
-      height: 100%;
-      max-height: 100%;
-      min-width: 0;
-      min-height: 0;
-      background: #ffffff;
-      color: #140f0c;
-      border: 3px solid var(--accent-gold);
-      border-radius: clamp(12px, 2vh, 24px);
-      padding: 1.6vh 1.8vw;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-evenly;
-      gap: 0.8vh;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    .campaign-qr-label {
-      font-size: clamp(10px, 2vh, 20px);
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: #1d140f;
-      line-height: 1.15;
-      flex-shrink: 0;
-    }
-
-    .campaign-qr-frame {
-      flex: 1 1 auto;
-      width: auto;
-      height: 100%;
-      max-width: 100%;
-      max-height: 56vh;
-      aspect-ratio: 1 / 1;
-      background: #ffffff;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      min-height: 0;
-    }
-
-    .campaign-qr-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      image-rendering: pixelated;
-    }
-
-    .campaign-qr-url {
-      width: 100%;
-      padding: 0.6vh 0.8vw;
-      border-radius: 8px;
-      background: #140f0c;
-      color: var(--accent-gold);
-      font-size: clamp(8.5px, 1.5vh, 16px);
-      font-weight: 700;
-      word-break: break-all;
-      border: 1px solid rgba(212, 163, 115, 0.45);
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-
-    .campaign-qr-hint {
-      font-size: clamp(8.5px, 1.4vh, 14px);
-      font-weight: 600;
-      color: #3b2b22;
-      line-height: 1.1;
-      flex-shrink: 0;
-    }
-
-    /* DİKEY EKRAN (CEP TELEFONU & 9:16) — UZUN METİNDE BİLE SAYAÇ VE QR ASLA KESİLMEZ */
-    body.portrait-mode .campaign-screen { padding: 1.2dvh 2.5vw; }
-    body.portrait-mode .campaign-card { flex-direction: column; justify-content: space-between; gap: 0.9dvh; padding: 1.4dvh 3vw; }
-    body.portrait-mode .campaign-left-col { flex: 1 1 auto; height: auto; min-height: 0; width: 100%; justify-content: space-evenly; gap: 0.6dvh; overflow: hidden; }
-    body.portrait-mode .campaign-logo-img { height: clamp(18px, 3dvh, 30px); }
-    body.portrait-mode .campaign-brand { font-size: clamp(14px, 2.2dvh, 22px); }
-    body.portrait-mode .campaign-badge { font-size: clamp(9px, 1.35dvh, 13px); padding: 0.4dvh 2.6vw; }
-    body.portrait-mode .campaign-stars { font-size: clamp(14px, 2.4dvh, 24px); }
-    body.portrait-mode .campaign-title { font-size: clamp(13px, 2.1dvh, 20px); line-height: 1.18; max-width: 100%; overflow-y: auto; }
-    body.portrait-mode .campaign-timer-box { padding: 0.6dvh 5vw; }
-    body.portrait-mode .campaign-timer-label { font-size: clamp(8.5px, 1.2dvh, 12px); }
-    body.portrait-mode .campaign-timer { font-size: clamp(20px, 3.6dvh, 34px); }
-    body.portrait-mode .campaign-qr-panel { flex: 0 0 auto; width: min(88vw, 340px); height: auto; max-height: 39dvh; padding: 1dvh 3vw; gap: 0.5dvh; }
-    body.portrait-mode .campaign-qr-label { font-size: clamp(9.5px, 1.45dvh, 13px); }
-    body.portrait-mode .campaign-qr-frame { flex: 0 0 auto; height: auto; width: min(46vw, 23dvh, 200px); max-height: 23dvh; }
-    body.portrait-mode .campaign-qr-url { font-size: clamp(8px, 1.15dvh, 11px); padding: 0.45dvh 2vw; }
-    body.portrait-mode .campaign-qr-hint { font-size: clamp(8px, 1.1dvh, 11px); }
+    body.portrait-mode .campaign-card { flex-direction: column; justify-content: space-between; gap: clamp(6px, 1.2dvh, 14px); }
+    body.portrait-mode .campaign-left-col { flex: 1 1 auto; width: 100%; }
+    body.portrait-mode .campaign-qr-panel { width: min(90vw, 350px); height: auto; max-height: 33dvh; padding: 8px; gap: 4px; }
+    body.portrait-mode .campaign-qr-frame { width: min(44vw, 19dvh, 190px); max-height: 19dvh; }
 
     @media (orientation: portrait) {
-      body:not(.force-landscape) .campaign-screen { padding: 1.2dvh 2.5vw; }
-      body:not(.force-landscape) .campaign-card { flex-direction: column; justify-content: space-between; gap: 0.9dvh; padding: 1.4dvh 3vw; }
-      body:not(.force-landscape) .campaign-left-col { flex: 1 1 auto; height: auto; min-height: 0; width: 100%; justify-content: space-evenly; gap: 0.6dvh; overflow: hidden; }
-      body:not(.force-landscape) .campaign-logo-img { height: clamp(18px, 3dvh, 30px); }
-      body:not(.force-landscape) .campaign-brand { font-size: clamp(14px, 2.2dvh, 22px); }
-      body:not(.force-landscape) .campaign-badge { font-size: clamp(9px, 1.35dvh, 13px); padding: 0.4dvh 2.6vw; }
-      body:not(.force-landscape) .campaign-stars { font-size: clamp(14px, 2.4dvh, 24px); }
-      body:not(.force-landscape) .campaign-title { font-size: clamp(13px, 2.1dvh, 20px); line-height: 1.18; max-width: 100%; overflow-y: auto; }
-      body:not(.force-landscape) .campaign-timer-box { padding: 0.6dvh 5vw; }
-      body:not(.force-landscape) .campaign-timer-label { font-size: clamp(8.5px, 1.2dvh, 12px); }
-      body:not(.force-landscape) .campaign-timer { font-size: clamp(20px, 3.6dvh, 34px); }
-      body:not(.force-landscape) .campaign-qr-panel { flex: 0 0 auto; width: min(88vw, 340px); height: auto; max-height: 39dvh; padding: 1dvh 3vw; gap: 0.5dvh; }
-      body:not(.force-landscape) .campaign-qr-label { font-size: clamp(9.5px, 1.45dvh, 13px); }
-      body:not(.force-landscape) .campaign-qr-frame { flex: 0 0 auto; height: auto; width: min(46vw, 23dvh, 200px); max-height: 23dvh; }
-      body:not(.force-landscape) .campaign-qr-url { font-size: clamp(8px, 1.15dvh, 11px); padding: 0.45dvh 2vw; }
-      body:not(.force-landscape) .campaign-qr-hint { font-size: clamp(8px, 1.1dvh, 11px); }
+      body:not(.force-landscape) .campaign-card { flex-direction: column; justify-content: space-between; gap: clamp(6px, 1.2dvh, 14px); }
+      body:not(.force-landscape) .campaign-left-col { flex: 1 1 auto; width: 100%; }
+      body:not(.force-landscape) .campaign-qr-panel { width: min(90vw, 350px); height: auto; max-height: 33dvh; padding: 8px; gap: 4px; }
+      body:not(.force-landscape) .campaign-qr-frame { width: min(44vw, 19dvh, 190px); max-height: 19dvh; }
+      body:not(.force-landscape) .screen-wrapper { padding: 38px 2.2vw 48px; }
+      body:not(.force-landscape) .header { grid-template-columns: auto 1fr auto; }
+      body:not(.force-landscape) .tagline { display: none; }
+      body:not(.force-landscape) .brand-center h1 { font-size: clamp(22px, 3.2vw, 40px); }
+      body:not(.force-landscape) .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.8vh 1.8vw; }
+      body:not(.force-landscape) .category-card { padding: 0.65vh 1.3vw; }
+      body:not(.force-landscape) .category-title { font-size: clamp(14px, 1.85vw, 22px); }
+      body:not(.force-landscape) .menu-item { font-size: clamp(10.5px, 1.32vw, 16px); line-height: 1.16; }
+      body:not(.force-landscape) .menu-campaign-ticker { max-width: calc(100vw - 40px); }
     }
 
     body.portrait-mode .screen-wrapper { padding: 38px 2.2vw 48px; }
@@ -930,284 +753,50 @@
     body.portrait-mode .category-card { padding: 0.65vh 1.3vw; }
     body.portrait-mode .category-title { font-size: clamp(14px, 1.85vw, 22px); }
     body.portrait-mode .menu-item { font-size: clamp(10.5px, 1.32vw, 16px); line-height: 1.16; }
+    body.portrait-mode .menu-campaign-ticker { max-width: calc(100vw - 40px); }
 
-    @media (orientation: portrait) {
-      body:not(.force-landscape) .screen-wrapper { padding: 38px 2.2vw 48px; }
-      body:not(.force-landscape) .header { grid-template-columns: auto 1fr auto; }
-      body:not(.force-landscape) .tagline { display: none; }
-      body:not(.force-landscape) .brand-center h1 { font-size: clamp(22px, 3.2vw, 40px); }
-      body:not(.force-landscape) .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.8vh 1.8vw; }
-      body:not(.force-landscape) .category-card { padding: 0.65vh 1.3vw; }
-      body:not(.force-landscape) .category-title { font-size: clamp(14px, 1.85vw, 22px); }
-      body:not(.force-landscape) .menu-item { font-size: clamp(10.5px, 1.32vw, 16px); line-height: 1.16; }
-    }
-
-    .admin-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(10, 8, 6, 0.88);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
+    .admin-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 8, 6, 0.92); display: none; align-items: center; justify-content: center; padding: 20px; }
     .admin-overlay.open { display: flex; }
-
-    .admin-panel {
-      background: #1c1511;
-      border: 1px solid var(--accent-copper);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 980px;
-      height: 88vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
-    }
-
-    .admin-header {
-      padding: 16px 24px;
-      background: #241b16;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .admin-header h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      color: var(--accent-copper);
-    }
-
+    body.campaign-preview .admin-overlay { display: none !important; }
+    .admin-panel { background: #1c1511; border: 1px solid var(--accent-copper); border-radius: 16px; width: 100%; max-width: 980px; height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+    .admin-header { padding: 16px 24px; background: #241b16; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .admin-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--accent-copper); }
     .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .btn:hover { opacity: 0.88; }
+    .btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--accent-copper); color: #140f0c; }
     .btn-gold { background: var(--accent-gold); color: #140f0c; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-ghost { background: rgba(255,255,255,0.08); color: var(--text-main); border: 1px solid var(--border-soft); }
-
-    .admin-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .campaign-composer {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      background: #241b16;
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid var(--accent-gold);
-    }
-
+    .admin-body { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .theme-selector-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #241b16; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-soft); }
+    .theme-selector-label { font-size: 13px; font-weight: 700; color: var(--accent-gold); }
+    .theme-selector-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .campaign-composer { display: none; flex-direction: column; gap: 12px; background: #241b16; padding: 16px; border-radius: 12px; border: 1px solid var(--accent-gold); }
     .campaign-composer.open { display: flex; }
-
-    .campaign-composer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent-gold);
-    }
-
-    .campaign-duration-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .campaign-duration-input {
-      width: 96px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .campaign-textarea {
-      width: 100%;
-      min-height: 92px;
-      resize: vertical;
-      line-height: 1.45;
-    }
-
-    .campaign-composer-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .auto-campaign-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 14px;
-      border-radius: 10px;
-      background: rgba(20, 15, 12, 0.78);
-      border: 1px solid rgba(244, 208, 111, 0.35);
-    }
-
-    .auto-campaign-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .auto-campaign-title {
-      font-weight: 700;
-      color: var(--accent-gold);
-      font-size: 14px;
-    }
-
-    .auto-campaign-status {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .auto-settings-grid {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .add-category-box {
-      display: flex;
-      gap: 10px;
-      background: #241b16;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px dashed var(--accent-copper);
-    }
-
-    .input-field {
-      background: #140f0c;
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .input-field:focus { border-color: var(--accent-copper); }
-
-    .drag-handle {
-      cursor: grab;
-      color: var(--accent-copper);
-      font-size: 16px;
-      padding: 4px 6px;
-      user-select: none;
-      border-radius: 6px;
-      background: rgba(212, 163, 115, 0.1);
-    }
-
+    .campaign-composer-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700; color: var(--accent-gold); }
+    .campaign-duration-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--text-muted); }
+    .campaign-duration-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .campaign-font-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .campaign-duration-input { width: 96px; text-align: center; font-weight: 700; }
+    .campaign-textarea { width: 100%; min-height: 92px; resize: vertical; line-height: 1.45; }
+    .campaign-composer-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .auto-campaign-box { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 10px; background: rgba(20, 15, 12, 0.78); border: 1px solid rgba(244, 208, 111, 0.35); }
+    .auto-campaign-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .auto-campaign-title { font-weight: 700; color: var(--accent-gold); font-size: 14px; }
+    .auto-campaign-status { font-size: 12px; color: var(--text-muted); }
+    .auto-settings-grid { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-muted); }
+    .add-category-box { display: flex; gap: 10px; background: #241b16; padding: 14px; border-radius: 10px; border: 1px dashed var(--accent-copper); }
+    .input-field { background: #140f0c; border: 1px solid var(--border-soft); color: var(--text-main); padding: 8px 12px; border-radius: 8px; font-size: 14px; outline: none; }
+    .drag-handle { cursor: grab; color: var(--accent-copper); font-size: 16px; padding: 4px 6px; user-select: none; border-radius: 6px; background: rgba(212, 163, 115, 0.1); touch-action: none; }
     .drag-handle:active { cursor: grabbing; }
-    .dragging { opacity: 0.45; border-style: dashed !important; border-color: var(--accent-gold) !important; }
-    .drag-over { border-top: 2px solid var(--accent-gold) !important; background: rgba(244, 208, 111, 0.08); }
-
-    .admin-cat-card {
-      background: #231a15;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .admin-cat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-soft);
-      gap: 10px;
-    }
-
-    .admin-cat-title-input {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--accent-copper);
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 4px 8px;
-      border-radius: 6px;
-      flex: 1;
-    }
-
-    .admin-cat-title-input:focus {
-      background: #140f0c;
-      border-color: var(--accent-copper);
-      outline: none;
-    }
-
-    .admin-item-row {
-      display: grid;
-      grid-template-columns: 28px 1fr 120px auto auto;
-      gap: 8px;
-      align-items: center;
-      padding: 6px 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      border-radius: 6px;
-    }
-
+    .admin-cat-card { background: #231a15; border: 1px solid var(--border-soft); border-radius: 12px; padding: 16px; }
+    .admin-cat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); gap: 8px; flex-wrap: wrap; }
+    .admin-cat-title-input { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--accent-copper); background: transparent; border: 1px solid transparent; padding: 4px 8px; border-radius: 6px; flex: 1; min-width: 180px; }
+    .admin-item-row { display: grid; grid-template-columns: 28px 1fr 120px auto auto; gap: 8px; align-items: center; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.04); border-radius: 6px; }
     .admin-item-row.is-hidden { opacity: 0.45; }
-
-    .admin-add-item {
-      display: grid;
-      grid-template-columns: 1fr 120px auto;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-soft);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--success);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      z-index: 2000;
-      display: none;
-    }
+    .admin-add-item { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-soft); }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--success); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; z-index: 2000; display: none; }
   </style>
 </head>
 <body>
@@ -1218,7 +807,6 @@
     <svg id="santaSleigh" class="santa-sleigh-roam" viewBox="0 0 600 175" fill="none" xmlns="http://www.w3.org/2000/svg">
       <line x1="168" y1="98" x2="235" y2="88" stroke="#f4d06f" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85" />
       <line x1="235" y1="88" x2="365" y2="82" stroke="#f4d06f" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85" />
-
       <g id="sleighGroup">
         <path d="M32 132 H160 C174 132 184 122 184 108" stroke="#f4d06f" stroke-width="4.5" stroke-linecap="round" />
         <line x1="58" y1="112" x2="58" y2="132" stroke="#d4a373" stroke-width="4" />
@@ -1231,7 +819,6 @@
         <rect x="74" y="52" width="24" height="26" rx="2" fill="#f4d06f" stroke="#b58d22" stroke-width="1.5" />
         <line x1="86" y1="52" x2="86" y2="78" stroke="#d62828" stroke-width="2" />
       </g>
-
       <g id="santaGroup" transform="translate(110, 32)">
         <ellipse cx="14" cy="36" rx="15" ry="14" fill="#d62828" />
         <rect x="0" y="36" width="28" height="5" fill="#1e1612" />
@@ -1245,7 +832,6 @@
         <rect x="5" y="7" width="21" height="4.5" rx="2" fill="#ffffff" />
         <circle cx="15" cy="-5" r="3.5" fill="#ffffff" />
       </g>
-
       <g id="deerRearTop" transform="translate(215, 58)">
         <line x1="12" y1="28" x2="8" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
         <line x1="34" y1="28" x2="38" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
@@ -1260,7 +846,6 @@
         <path d="M45 5 L42 -6 M42 -2 L37 -5 M42 -4 L45 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
         <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
       </g>
-
       <g id="deerRearBottom" transform="translate(230, 82)">
         <line x1="12" y1="28" x2="7" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
         <line x1="34" y1="28" x2="39" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
@@ -1275,7 +860,6 @@
         <path d="M45 5 L42 -6 M42 -2 L37 -5 M42 -4 L45 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
         <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
       </g>
-
       <g id="deerFrontTop" transform="translate(335, 50)">
         <line x1="12" y1="28" x2="8" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
         <line x1="34" y1="28" x2="38" y2="45" stroke="#6e3f23" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
@@ -1290,7 +874,6 @@
         <path d="M45 5 L42 -6 M42 -2 L37 -5 M42 -4 L45 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
         <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
       </g>
-
       <g id="deerFrontBottom" transform="translate(350, 74)">
         <line x1="12" y1="28" x2="7" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
         <line x1="34" y1="28" x2="39" y2="45" stroke="#5c331b" stroke-width="3.5" stroke-linecap="round" class="reindeer-leg-back" />
@@ -1306,51 +889,91 @@
         <path d="M49 5 L50 -6 M50 -2 L55 -5 M50 -4 L48 -9" stroke="#f4d06f" stroke-width="2.2" stroke-linecap="round" />
       </g>
     </svg>
+
+    <svg id="erosCharacter" class="eros-roam" viewBox="0 0 260 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="eros-wing-top" d="M98 76 C68 38 30 34 18 58 C38 66 56 80 86 92 Z" fill="#fff5f7" stroke="#ff758f" stroke-width="2.5" />
+      <path class="eros-wing-bottom" d="M96 92 C66 96 42 114 34 134 C58 128 76 116 98 102 Z" fill="#ffe5ec" stroke="#ff758f" stroke-width="2" />
+      <path d="M96 106 C64 114 48 136 22 146" stroke="#ff2e55" stroke-width="6" stroke-linecap="round" opacity="0.88" />
+      <path d="M102 108 L76 126" stroke="#ffd6ba" stroke-width="11" stroke-linecap="round" />
+      <path d="M114 112 L94 136" stroke="#ffd6ba" stroke-width="11" stroke-linecap="round" />
+      <ellipse cx="122" cy="96" rx="22" ry="18" transform="rotate(-12 122 96)" fill="#ffd6ba" />
+      <path d="M104 94 C112 104 128 108 140 100 L132 114 C118 118 104 112 98 102 Z" fill="#ff2e55" />
+      <circle cx="144" cy="64" r="19" fill="#ffd6ba" />
+      <path d="M126 60 C128 40 160 36 164 56 C154 50 142 52 132 62 Z" fill="#f4d06f" />
+      <circle cx="130" cy="48" r="6" fill="#f4d06f" />
+      <circle cx="142" cy="43" r="6.5" fill="#f4d06f" />
+      <circle cx="154" cy="48" r="5.5" fill="#f4d06f" />
+      <circle cx="151" cy="62" r="2.2" fill="#2b1b17" />
+      <circle cx="145" cy="70" r="3" fill="#ff758f" opacity="0.55" />
+      <path d="M149 71 Q154 75 158 70" stroke="#c9184a" stroke-width="2" stroke-linecap="round" fill="none" />
+      <path d="M138 88 L178 80" stroke="#ffd6ba" stroke-width="10" stroke-linecap="round" />
+      <path d="M132 94 L158 84" stroke="#ffd6ba" stroke-width="9" stroke-linecap="round" />
+      <path d="M174 36 C214 62 214 102 174 128" stroke="#f4d06f" stroke-width="5.5" stroke-linecap="round" fill="none" />
+      <line x1="174" y1="36" x2="174" y2="128" stroke="#ffffff" stroke-width="1.8" opacity="0.9" />
+      <line x1="154" y1="82" x2="218" y2="82" stroke="#d4a373" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M214 82 L226 74 C232 70 238 78 232 82 C238 86 232 94 226 90 Z" fill="#ff1e42" />
+    </svg>
   </div>
 
-  <div class="holiday-decor santa-badge" aria-hidden="true">🎅</div>
-  <div class="holiday-decor tree-left" aria-hidden="true">🎄</div>
-  <div class="holiday-decor tree-right" aria-hidden="true">🎄</div>
+  <div class="holiday-decor santa-badge" id="decorBadgeLeft" aria-hidden="true">🎅</div>
+  <div class="holiday-decor tree-left" id="decorLeft" aria-hidden="true">🎄</div>
+  <div class="holiday-decor tree-right" id="decorRight" aria-hidden="true">🎄</div>
+
+  <div class="menu-campaign-ticker" id="menuCampaignTicker" aria-live="polite">
+    <span>📣 Kampanya Sayfasına Geçmesine:</span>
+    <strong id="menuCampaignTimer">Kapalı</strong>
+  </div>
 
   <div class="control-bar" id="controlBar">
+    <button class="control-btn campaign-only-ctrl" id="btnFontMinus" onclick="changeFontScale(-0.1)" title="Kampanya Yazısını Küçült">A−</button>
+    <span class="ctrl-scale campaign-only-ctrl" id="fontScaleLabel">100%</span>
+    <button class="control-btn campaign-only-ctrl" id="btnFontPlus" onclick="changeFontScale(0.1)" title="Kampanya Yazısını Büyüt">A+</button>
+    <button class="control-btn campaign-only-ctrl" id="btnFontReset" onclick="resetFontScale()" title="Otomatik Boyuta Sıfırla">Sıfırla</button>
     <button class="control-btn active" id="btnAuto" onclick="setMode('auto')">Otomatik</button>
     <button class="control-btn" id="btnLandscape" onclick="setMode('landscape')">Yatay (16:9)</button>
     <button class="control-btn" id="btnPortrait" onclick="setMode('portrait')">Dikey (9:16)</button>
     <button class="control-btn" id="btnMusic" onclick="toggleJingleMusic()">🔇 Jingle Bells: Kapalı</button>
-    <button class="control-btn" onclick="toggleFullscreen()">Tam Ekran</button>
+    <button class="control-btn" id="btnFullscreen" onclick="toggleFullscreen()">Tam Ekran</button>
+  </div>
+
+  <div class="preview-dock" id="previewDock">
+    <div class="preview-dock-top">
+      <span>👁️ Gerçek Kampanya Sayfası Önizlemesi — Boyut: <span id="previewScaleLabel">100%</span></span>
+      <div class="preview-dock-controls">
+        <button type="button" class="btn btn-ghost" style="padding:4px 9px;" onclick="changeFontScale(-0.1)">−</button>
+        <button type="button" class="btn btn-ghost" style="padding:4px 9px;" onclick="changeFontScale(0.1)">+</button>
+        <button type="button" class="btn btn-ghost" style="padding:4px 9px;" onclick="resetFontScale()">Sıfırla</button>
+        <button type="button" class="btn btn-success" style="padding:4px 10px;" onclick="startCampaignFromPreview()">▶ Yayına Al</button>
+        <button type="button" class="btn btn-primary" style="padding:4px 10px;" onclick="closeCampaignPreview()">✖ Önizlemeyi Kapat</button>
+      </div>
+    </div>
+    <textarea id="previewTextInput" class="input-field preview-dock-input" placeholder="Kampanya metnini yazın..."></textarea>
   </div>
 
   <div id="liveEditBanner">
-    <span>✋ Düzenleme Modu Açık — Kategori (☰) ve ürünleri (⋮⋮) sürükleyip taşıyabilirsin</span>
+    <span>✋ Düzenleme Modu Açık — ↑ ↓ ← → okları veya sürükleme ile taşıyabilirsin</span>
     <button class="btn btn-primary" style="background:#140f0c; color:#f4d06f; padding:5px 12px;" onclick="lockLiveEdit()">✓ Bitir &amp; Kilitle</button>
   </div>
 
   <div class="screen-wrapper">
     <header class="header">
       <div class="header-left">
-        <span class="tagline">🎄 Mutlu Yıllar • Artisan Roastery &amp; Lounge</span>
+        <span class="tagline" id="headerTagline">🎄 Mutlu Yıllar • Artisan Roastery &amp; Lounge</span>
       </div>
       <div class="brand-center" id="brandLogo" title="Yönetici paneli için 5 kez tıklayın">
-        <span class="santa-hat-corner" aria-hidden="true">🎅</span>
-        <img
-          src="https://bratecoffee.github.io/logo.png"
-          alt="Brate Coffee Logo"
-          class="brand-logo-img"
-          id="logoImg"
-          onerror="this.style.display='none'; document.getElementById('fallbackMark').style.display='flex';"
-        />
+        <span class="santa-hat-corner" id="brandCornerIcon" aria-hidden="true">🎅</span>
+        <img src="https://bratecoffee.github.io/logo.png" alt="Brate Coffee Logo" class="brand-logo-img" id="logoImg" onerror="this.style.display='none'; document.getElementById('fallbackMark').style.display='flex';" />
         <div class="brand-mark" id="fallbackMark" style="display:none;">B</div>
         <h1>Brate Coffee</h1>
       </div>
       <div class="header-note">
-        <span>Fiyatlarımıza KDV dahildir • Mutlu yıllar dileriz ✨</span>
-        <span class="header-validity">09.09.2026 / 31.12.2026 arası geçerlidir</span>
+        <span id="headerGreeting">Fiyatlarımıza KDV dahildir • Mutlu yıllar dileriz ✨</span>
+        <span class="header-validity" id="headerValidity">09.09.2026 / 31.12.2026 arası geçerlidir</span>
       </div>
     </header>
     <main class="menu-grid" id="menuGrid"></main>
   </div>
 
-  <!-- 3,8 SANİYELİK FLAŞLI İNTRO EKRANI -->
   <div class="intro-overlay" id="introOverlay" aria-hidden="true">
     <div class="lens-sweep"></div>
     <div class="strobe-flash"></div>
@@ -1366,22 +989,18 @@
       <div class="campaign-left-col">
         <div class="campaign-top-row">
           <div class="campaign-brand-pill">
-            <img
-              src="https://bratecoffee.github.io/logo.png"
-              alt="Brate Coffee Logo"
-              class="campaign-logo-img"
-              id="campaignLogoImg"
-              onerror="this.style.display='none'; document.getElementById('campaignFallbackMark').style.display='flex';"
-            />
+            <img src="https://bratecoffee.github.io/logo.png" alt="Brate Coffee Logo" class="campaign-logo-img" id="campaignLogoImg" onerror="this.style.display='none'; document.getElementById('campaignFallbackMark').style.display='flex';" />
             <div class="brand-mark" id="campaignFallbackMark" style="display:none;">B</div>
             <div class="campaign-brand">Brate Coffee</div>
           </div>
           <div class="campaign-badge">📣 Anlık Kampanya</div>
         </div>
         <div class="campaign-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
-        <h2 class="campaign-title" id="campaignDisplayText"></h2>
+        <div class="campaign-title-box" id="campaignTitleBox">
+          <h2 class="campaign-title" id="campaignDisplayText"></h2>
+        </div>
         <div class="campaign-timer-box">
-          <span class="campaign-timer-label">Kampanya Sona Ermesine</span>
+          <span class="campaign-timer-label">MENÜ Sayfasına Geçmesine</span>
           <div class="campaign-timer" id="campaignTimer">00:00</div>
         </div>
       </div>
@@ -1389,19 +1008,8 @@
       <div class="campaign-qr-panel">
         <div class="campaign-qr-label">📱 Telefonla Tara &amp; Yorum Yap</div>
         <div class="campaign-qr-frame">
-          <img
-            src="./yorum.png"
-            alt="Brate Coffee Google Yorum QR Kodu"
-            class="campaign-qr-img"
-            id="campaignQrImg"
-            onerror="this.style.display='none'; document.getElementById('campaignQrFallback').style.display='block';"
-          />
-          <img
-            id="campaignQrFallback"
-            alt="Brate Coffee Google Yorum QR Kodu"
-            class="campaign-qr-img"
-            style="display:none;"
-          />
+          <img src="./yorum.png" alt="Brate Coffee Google Yorum QR Kodu" class="campaign-qr-img" id="campaignQrImg" onerror="this.style.display='none'; document.getElementById('campaignQrFallback').style.display='block';" />
+          <img id="campaignQrFallback" alt="Brate Coffee Google Yorum QR Kodu" class="campaign-qr-img" style="display:none;" />
         </div>
         <div class="campaign-qr-url">https://g.page/r/CfGciOZnbmxnEBM/review</div>
         <div class="campaign-qr-hint">Google Haritalar Yorum Adresi</div>
@@ -1419,40 +1027,40 @@
           <button class="btn btn-gold" onclick="enableLiveReorder()">✋ Ekranda Sürükle &amp; Düzenle</button>
           <button class="btn btn-ghost" onclick="sortAlphabeticallyNow()">🔤 İsim Sırasına Diz</button>
           <button class="btn btn-ghost" onclick="exportMenuJSON()">📋 Kodu Kopyala</button>
-          <button class="btn btn-danger" onclick="resetToDefault()">↺ İlk Hale Dön</button>
           <button class="btn btn-primary" onclick="closeAdmin()">✓ Kaydet &amp; Kapat</button>
         </div>
       </div>
 
       <div class="admin-body">
+        <div class="theme-selector-bar">
+          <span class="theme-selector-label">🎨 Ekran Teması (Yönetici Seçimi — Otomatik Tarih Yok):</span>
+          <div class="theme-selector-btns">
+            <button type="button" class="btn btn-gold" id="adminBtnThemeNewyear" onclick="setAdminTheme('newyear')">🎄 Yılbaşı</button>
+            <button type="button" class="btn btn-ghost" id="adminBtnThemeValentine" onclick="setAdminTheme('valentine')">💘 Sevgililer Günü (Eros)</button>
+          </div>
+        </div>
+
         <div class="campaign-composer" id="campaignComposer">
           <div class="campaign-composer-header">
             <span>📣 Tam Ekran Kampanya Metni &amp; Süresi</span>
             <span id="composerStatusBadge">Kapalı</span>
           </div>
           <div class="campaign-duration-row">
-            <label for="campaignMinutesInput">Süre (Dakika):</label>
-            <input
-              type="number"
-              id="campaignMinutesInput"
-              class="input-field campaign-duration-input"
-              min="1"
-              max="240"
-              value="15"
-            />
-            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(5)">5 dk</button>
-            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(10)">10 dk</button>
-            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(15)">15 dk</button>
-            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(30)">30 dk</button>
-            <button type="button" class="btn btn-ghost" onclick="setCampaignMinutes(60)">60 dk</button>
+            <div class="campaign-duration-left">
+              <label for="campaignSecondsInput">Süre (Saniye):</label>
+              <input type="number" id="campaignSecondsInput" class="input-field campaign-duration-input" min="1" max="86400" value="30" />
+            </div>
+            <div class="campaign-font-controls">
+              <span>Yazı Boyutu:</span>
+              <button type="button" class="btn btn-ghost" style="padding:5px 10px;" onclick="changeFontScale(-0.1)" title="Kampanya Yazısını Küçült">−</button>
+              <span class="ctrl-scale" id="adminFontScaleLabel">100%</span>
+              <button type="button" class="btn btn-ghost" style="padding:5px 10px;" onclick="changeFontScale(0.1)" title="Kampanya Yazısını Büyüt">+</button>
+              <button type="button" class="btn btn-ghost" style="padding:5px 10px;" onclick="resetFontScale()" title="Otomatik Boyuta Sıfırla">Sıfırla</button>
+            </div>
           </div>
-          <textarea
-            id="campaignTextInput"
-            class="input-field campaign-textarea"
-            placeholder="Kampanya metnini yazın..."
-          ></textarea>
+          <textarea id="campaignTextInput" class="input-field campaign-textarea" placeholder="Kampanya metnini yazın..."></textarea>
           <div class="campaign-composer-actions">
-            <button type="button" class="btn btn-ghost" onclick="fillDefaultCampaignText()">Varsayılan Metni Yaz</button>
+            <button type="button" class="btn btn-ghost" onclick="openCampaignPreview()">👁️ Sayfa Önizlemesini Aç</button>
             <button type="button" class="btn btn-danger" id="btnStopCampaignComposer" style="display:none;" onclick="stopCampaign()">✖ Kampanyayı Kapat</button>
             <button type="button" class="btn btn-success" onclick="startCampaign()">▶ Kampanyayı Başlat</button>
           </div>
@@ -1470,27 +1078,9 @@
             </div>
             <div class="auto-settings-grid">
               <label for="autoIntervalSecInput">Kaç saniyede bir:</label>
-              <input
-                type="number"
-                id="autoIntervalSecInput"
-                class="input-field campaign-duration-input"
-                min="5"
-                max="86400"
-                value="600"
-              />
+              <input type="number" id="autoIntervalSecInput" class="input-field campaign-duration-input" min="5" max="86400" value="600" />
               <label for="autoDurationSecInput">Kaç saniye göster:</label>
-              <input
-                type="number"
-                id="autoDurationSecInput"
-                class="input-field campaign-duration-input"
-                min="5"
-                max="3600"
-                value="30"
-              />
-              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(600, 30)">10 dk / 30 sn</button>
-              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(300, 20)">5 dk / 20 sn</button>
-              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(60, 15)">1 dk / 15 sn</button>
-              <button type="button" class="btn btn-ghost" onclick="applyAutoPreset(30, 10)">30 sn / 10 sn</button>
+              <input type="number" id="autoDurationSecInput" class="input-field campaign-duration-input" min="5" max="3600" value="30" />
             </div>
           </div>
         </div>
@@ -1510,6 +1100,177 @@
   <script>
     const REVIEW_URL = "https://g.page/r/CfGciOZnbmxnEBM/review";
     const INTRO_DURATION_MS = 3800;
+    const FONT_SCALE_KEY = "brate_campaign_font_scale_v1";
+    const THEME_KEY = "brate_theme_selected_v1";
+    let userFontScale = Math.max(0.5, Math.min(2.0, Number(localStorage.getItem(FONT_SCALE_KEY)) || 1));
+    let activeTheme = localStorage.getItem(THEME_KEY) === "valentine" ? "valentine" : "newyear";
+    let isPageHidden = document.hidden;
+    let isCampaignPreviewOpen = false;
+    let serverClockOffsetMs = 0;
+
+    function nowSynced() { return Date.now() + serverClockOffsetMs; }
+
+    function updateMusicButtonLabel() {
+      const btn = document.getElementById("btnMusic");
+      if (!btn) return;
+      const trackName = activeTheme === "valentine" ? "My Heart Will Go On" : "Jingle Bells";
+      btn.textContent = musicEnabled ? `🎵 ${trackName}: Açık` : `🔇 ${trackName}: Kapalı`;
+      btn.classList.toggle("active", musicEnabled);
+    }
+
+    function updateAdminThemeButtons() {
+      const btnNew = document.getElementById("adminBtnThemeNewyear");
+      const btnVal = document.getElementById("adminBtnThemeValentine");
+      if (btnNew) btnNew.className = activeTheme === "newyear" ? "btn btn-gold" : "btn btn-ghost";
+      if (btnVal) btnVal.className = activeTheme === "valentine" ? "btn btn-gold" : "btn btn-ghost";
+    }
+
+    function applySeasonalTheme(forceRefreshEffects = false) {
+      document.body.classList.toggle("theme-valentine", activeTheme === "valentine");
+      document.body.classList.toggle("theme-newyear", activeTheme !== "valentine");
+
+      const tagline = document.getElementById("headerTagline");
+      const cornerIcon = document.getElementById("brandCornerIcon");
+      const greeting = document.getElementById("headerGreeting");
+      const validity = document.getElementById("headerValidity");
+      const dBadge = document.getElementById("decorBadgeLeft");
+      const dLeft = document.getElementById("decorLeft");
+      const dRight = document.getElementById("decorRight");
+
+      if (activeTheme === "valentine") {
+        if (tagline) tagline.textContent = "💘 Sevgililer Günü • Artisan Roastery & Lounge";
+        if (cornerIcon) cornerIcon.textContent = "💘";
+        if (greeting) greeting.textContent = "Fiyatlarımıza KDV dahildir • Sevgi dolu günler dileriz ❤️";
+        if (validity) validity.textContent = "Sevgililer Günü Özel • 14 Şubat";
+        if (dBadge) dBadge.textContent = "💘";
+        if (dLeft) dLeft.textContent = "🌹";
+        if (dRight) dRight.textContent = "💖";
+      } else {
+        if (tagline) tagline.textContent = "🎄 Mutlu Yıllar • Artisan Roastery & Lounge";
+        if (cornerIcon) cornerIcon.textContent = "🎅";
+        if (greeting) greeting.textContent = "Fiyatlarımıza KDV dahildir • Mutlu yıllar dileriz ✨";
+        if (validity) validity.textContent = "09.09.2026 / 31.12.2026 arası geçerlidir";
+        if (dBadge) dBadge.textContent = "🎅";
+        if (dLeft) dLeft.textContent = "🎄";
+        if (dRight) dRight.textContent = "🎄";
+      }
+
+      updateAdminThemeButtons();
+      updateMusicButtonLabel();
+      if (forceRefreshEffects) {
+        clearRoamEntities();
+        createSnowflakes(document.body.classList.contains("campaign-active") || document.body.classList.contains("campaign-preview"));
+        scheduleNextSleigh(500);
+        if (musicEnabled) {
+          stopJingleMusic();
+          startJingleMusic();
+        }
+      }
+    }
+
+    function setAdminTheme(theme) {
+      if (!isAdminAuthorized) return;
+      activeTheme = theme === "valentine" ? "valentine" : "newyear";
+      localStorage.setItem(THEME_KEY, activeTheme);
+      applySeasonalTheme(true);
+      if (syncChannel) syncChannel.postMessage({ type: "THEME_UPDATED", theme: activeTheme });
+      showToast(activeTheme === "valentine" ? "Sevgililer Günü teması seçildi 💘" : "Yılbaşı teması seçildi 🎄");
+    }
+
+    function updateFontScaleLabel() {
+      const pct = Math.round(userFontScale * 100) + "%";
+      const el = document.getElementById("fontScaleLabel");
+      const adminEl = document.getElementById("adminFontScaleLabel");
+      const prevEl = document.getElementById("previewScaleLabel");
+      if (el) el.textContent = pct;
+      if (adminEl) adminEl.textContent = pct;
+      if (prevEl) prevEl.textContent = pct;
+    }
+
+    function fitCampaignText() {
+      const box = document.getElementById("campaignTitleBox");
+      const el = document.getElementById("campaignDisplayText");
+      if (!box || !el) return;
+      const maxW = Math.max(120, box.clientWidth - 10);
+      const maxH = Math.max(56, box.clientHeight - 8);
+      const charCount = (el.textContent || "").trim().length;
+      const isPortrait = document.body.classList.contains("portrait-mode") ||
+        (!document.body.classList.contains("force-landscape") && window.innerHeight > window.innerWidth);
+      const baseMax = Math.min(
+        Math.floor(maxH * 0.88),
+        isPortrait ? Math.floor(maxW * 0.22) : Math.floor(maxW * 0.16),
+        charCount <= 160 ? 150 : charCount <= 400 ? 96 : 64
+      );
+      const minFitFont = 12;
+      let low = minFitFont;
+      let high = Math.max(low, baseMax);
+      let fitSize = low;
+      while (low <= high) {
+        const mid = (low + high) >> 1;
+        el.style.fontSize = mid + "px";
+        if (el.scrollHeight <= maxH && el.scrollWidth <= maxW) { fitSize = mid; low = mid + 1; }
+        else { high = mid - 1; }
+      }
+      const scaledSize = Math.max(12, Math.min(260, Math.round(fitSize * userFontScale)));
+      el.style.fontSize = scaledSize + "px";
+    }
+
+    function changeFontScale(delta) {
+      userFontScale = Math.max(0.5, Math.min(2.0, Number((userFontScale + delta).toFixed(2))));
+      localStorage.setItem(FONT_SCALE_KEY, String(userFontScale));
+      updateFontScaleLabel();
+      fitCampaignText();
+      resetHideTimer();
+      showToast("Kampanya yazı boyutu: %" + Math.round(userFontScale * 100));
+    }
+
+    function resetFontScale() {
+      userFontScale = 1;
+      localStorage.setItem(FONT_SCALE_KEY, "1");
+      updateFontScaleLabel();
+      fitCampaignText();
+      resetHideTimer();
+      showToast("Kampanya yazı boyutu otomatik (%100) yapıldı.");
+    }
+
+    function openCampaignPreview() {
+      if (!isAdminAuthorized) return;
+      isCampaignPreviewOpen = true;
+      const composerText = document.getElementById("campaignTextInput").value || "";
+      const previewInput = document.getElementById("previewTextInput");
+      const displayEl = document.getElementById("campaignDisplayText");
+      const timerEl = document.getElementById("campaignTimer");
+      if (previewInput) previewInput.value = composerText;
+      if (displayEl) displayEl.textContent = composerText;
+      if (timerEl && !campaignState.active) timerEl.textContent = formatCountdown(getSelectedCampaignSeconds() * 1000);
+      updateFontScaleLabel();
+      document.body.classList.add("campaign-preview");
+      createSnowflakes(true);
+      requestAnimationFrame(() => requestAnimationFrame(fitCampaignText));
+    }
+
+    function closeCampaignPreview() {
+      isCampaignPreviewOpen = false;
+      const previewInput = document.getElementById("previewTextInput");
+      const composerInput = document.getElementById("campaignTextInput");
+      if (previewInput && composerInput) composerInput.value = previewInput.value;
+      document.body.classList.remove("campaign-preview");
+      if (!campaignState.active || campaignState.endsAt <= nowSynced()) {
+        createSnowflakes(false);
+        updateCampaignUI();
+      } else {
+        requestAnimationFrame(() => requestAnimationFrame(fitCampaignText));
+      }
+    }
+
+    async function startCampaignFromPreview() {
+      const previewInput = document.getElementById("previewTextInput");
+      const composerInput = document.getElementById("campaignTextInput");
+      if (previewInput && composerInput) composerInput.value = previewInput.value;
+      isCampaignPreviewOpen = false;
+      document.body.classList.remove("campaign-preview");
+      await startCampaign();
+    }
 
     function initCampaignQrFallback() {
       const fb = document.getElementById("campaignQrFallback");
@@ -1518,32 +1279,58 @@
     }
     initCampaignQrFallback();
 
-    function createSnowflakes() {
+    function createSnowflakes(lowPower = false) {
       const layer = document.getElementById("snowLayer");
       if (!layer) return;
       layer.innerHTML = "";
-      const count = 63;
-      const chars = ["❄", "❅", "✦"];
+      const count = lowPower ? 14 : 30;
+      const isValentine = activeTheme === "valentine";
+      const heartChars = ["❤", "♥", "💕"];
+      const starChars = ["✦", "★"];
+      const snowChars = ["❄", "❅", "✦"];
+      const frag = document.createDocumentFragment();
 
       for (let i = 0; i < count; i++) {
         const flake = document.createElement("span");
-        flake.className = "snowflake";
-        flake.textContent = chars[i % chars.length];
+        if (isValentine) {
+          const isStar = i % 4 === 0;
+          flake.className = "snowflake " + (isStar ? "valentine-star" : "valentine-heart");
+          flake.textContent = isStar ? starChars[i % starChars.length] : heartChars[i % heartChars.length];
+          flake.style.fontSize = (isStar ? (11 + Math.random() * 12) : (10 + Math.random() * 12)) + "px";
+          flake.style.opacity = (isStar ? (0.78 + Math.random() * 0.22) : (0.55 + Math.random() * 0.45)).toFixed(2);
+        } else {
+          flake.className = "snowflake";
+          flake.textContent = snowChars[i % snowChars.length];
+          flake.style.fontSize = (9 + Math.random() * 14) + "px";
+          flake.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+        }
         flake.style.left = (Math.random() * 100) + "%";
-        flake.style.fontSize = (9 + Math.random() * 14) + "px";
-        flake.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
-        const duration = 6.5 + Math.random() * 8.5;
+        const duration = 7.5 + Math.random() * 8.5;
         flake.style.animationDuration = duration + "s";
         flake.style.animationDelay = (-Math.random() * duration) + "s";
-        layer.appendChild(flake);
+        frag.appendChild(flake);
       }
+      layer.appendChild(frag);
     }
 
-    const MAX_ROAM_OPACITY = 0.72;
+    const MAX_ROAM_OPACITY = 0.92;
     let sleighAnimFrame = null;
+    let sleighRestartTimer = null;
+    let activeSleighRunId = 0;
+
+    function clearRoamEntities() {
+      activeSleighRunId++;
+      if (sleighAnimFrame) { cancelAnimationFrame(sleighAnimFrame); sleighAnimFrame = null; }
+      clearTimeout(sleighRestartTimer);
+      const sleigh = document.getElementById("santaSleigh");
+      const eros = document.getElementById("erosCharacter");
+      if (sleigh) sleigh.style.opacity = "0";
+      if (eros) eros.style.opacity = "0";
+      document.querySelectorAll(".coffee-gift, .valentine-target-cup, .eros-arrow-shot, .cup-hit-heart").forEach(el => el.remove());
+    }
 
     function dropCoffeeGift(x, y) {
-      if (document.body.classList.contains("campaign-active") || document.body.classList.contains("intro-active")) return;
+      if (document.body.classList.contains("campaign-active") || document.body.classList.contains("campaign-preview") || document.body.classList.contains("intro-active") || isPageHidden) return;
       const layer = document.getElementById("sleighLayer");
       if (!layer) return;
       const safeX = Math.max(60, Math.min(window.innerWidth - 60, x));
@@ -1557,120 +1344,254 @@
       setTimeout(() => gift.remove(), 3300);
     }
 
+    function spawnHeartBurst(x, y) {
+      const layer = document.getElementById("sleighLayer");
+      if (!layer) return;
+      const symbols = ["❤", "💖", "✦", "♥", "💕"];
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement("div");
+        p.className = "cup-hit-heart";
+        p.textContent = symbols[i % symbols.length];
+        const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
+        const dist = 42 + Math.random() * 44;
+        p.style.left = x.toFixed(1) + "px";
+        p.style.top = y.toFixed(1) + "px";
+        p.style.color = i % 2 === 0 ? "#ff1e42" : "#ff85a1";
+        p.style.setProperty("--bx", (Math.cos(ang) * dist).toFixed(1) + "px");
+        p.style.setProperty("--by", (Math.sin(ang) * dist).toFixed(1) + "px");
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), 950);
+      }
+    }
+
+    function fireErosArrowAtCup(fromX, fromY) {
+      if (document.body.classList.contains("campaign-active") || document.body.classList.contains("campaign-preview") || document.body.classList.contains("intro-active") || isPageHidden) return;
+      const layer = document.getElementById("sleighLayer");
+      if (!layer) return;
+
+      const w = Math.max(320, window.innerWidth);
+      const h = Math.max(240, window.innerHeight);
+      let tx = fromX + (Math.random() > 0.5 ? 1 : -1) * (150 + Math.random() * 190);
+      let ty = fromY + (Math.random() - 0.35) * 200;
+      tx = Math.max(90, Math.min(w - 90, tx));
+      ty = Math.max(105, Math.min(h - 135, ty));
+
+      const cup = document.createElement("div");
+      cup.className = "valentine-target-cup";
+      cup.style.left = tx.toFixed(1) + "px";
+      cup.style.top = ty.toFixed(1) + "px";
+      cup.innerHTML = `
+        <svg viewBox="0 0 110 130" width="92" height="112" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 22 Q32 12 38 6" stroke="#ffccd5" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+          <path d="M55 20 Q51 9 57 3" stroke="#ffccd5" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <path d="M74 22 Q70 12 76 6" stroke="#ffccd5" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+          <rect x="18" y="28" width="74" height="11" rx="5" fill="#fff5f7" stroke="#d4a373" stroke-width="2"/>
+          <rect x="24" y="22" width="62" height="8" rx="4" fill="#d4a373"/>
+          <path d="M23 39 L30 116 C30.6 121 34 124 39 124 H71 C76 124 79.4 121 80 116 L87 39 Z" fill="#fff8f0" stroke="#c9184a" stroke-width="2.5"/>
+          <path d="M26 60 H84 L81.5 92 H28.5 Z" fill="#ff2e55"/>
+          <text x="55" y="74" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="900" letter-spacing="0.6">BRATE</text>
+          <text x="55" y="87" text-anchor="middle" fill="#ffe5ec" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.8">COFFEE</text>
+          <text x="55" y="109" text-anchor="middle" fill="#ff1e42" font-size="14">❤</text>
+        </svg>
+      `;
+      layer.appendChild(cup);
+
+      const dx = tx - fromX;
+      const dy = ty - fromY;
+      const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+      const arrow = document.createElement("div");
+      arrow.className = "eros-arrow-shot";
+      arrow.innerHTML = `
+        <svg viewBox="0 0 80 22" width="78" height="22" xmlns="http://www.w3.org/2000/svg">
+          <line x1="6" y1="11" x2="62" y2="11" stroke="#f4d06f" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M12 11 L2 5 L7 11 L2 17 Z" fill="#ff758f"/>
+          <path d="M58 11 L69 3 C74 0 79 6 74 11 C79 16 74 22 69 19 Z" fill="#ff1e42"/>
+        </svg>
+      `;
+      layer.appendChild(arrow);
+
+      const start = performance.now();
+      const flightMs = 460;
+
+      function animateArrow(now) {
+        const p = Math.min(1, (now - start) / flightMs);
+        const ax = fromX + dx * p;
+        const ay = fromY + dy * p;
+        arrow.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angleDeg.toFixed(1)}deg)`;
+        if (p < 1) {
+          requestAnimationFrame(animateArrow);
+        } else {
+          arrow.remove();
+          cup.classList.add("cup-hit");
+          spawnHeartBurst(tx, ty);
+          setTimeout(() => cup.remove(), 550);
+        }
+      }
+      requestAnimationFrame(animateArrow);
+    }
+
     function pickRandomSleighRoute() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const pad = 300;
+      const w = Math.max(320, window.innerWidth);
+      const h = Math.max(240, window.innerHeight);
+      const pad = Math.max(110, Math.min(200, w * 0.12));
       const rand = (min, max) => min + Math.random() * (max - min);
       const routes = [
-        () => ({ sx: -pad, sy: rand(h * 0.15, h * 0.8), ex: w + pad, ey: rand(h * 0.15, h * 0.8) }),
-        () => ({ sx: w + pad, sy: rand(h * 0.15, h * 0.8), ex: -pad, ey: rand(h * 0.15, h * 0.8) }),
-        () => ({ sx: -pad, sy: rand(-40, h * 0.45), ex: w + pad, ey: rand(h * 0.5, h + 40) }),
-        () => ({ sx: w + pad, sy: rand(-40, h * 0.45), ex: -pad, ey: rand(h * 0.5, h + 40) })
+        () => ({ sx: -pad, sy: rand(h * 0.2, h * 0.68), ex: w + pad, ey: rand(h * 0.2, h * 0.68) }),
+        () => ({ sx: w + pad, sy: rand(h * 0.2, h * 0.68), ex: -pad, ey: rand(h * 0.2, h * 0.68) }),
+        () => ({ sx: -pad, sy: rand(h * 0.16, h * 0.42), ex: w + pad, ey: rand(h * 0.52, h * 0.76) }),
+        () => ({ sx: w + pad, sy: rand(h * 0.16, h * 0.42), ex: -pad, ey: rand(h * 0.52, h * 0.76) })
       ];
       const chosen = routes[Math.floor(Math.random() * routes.length)]();
-      chosen.waveAmp = rand(25, 65);
-      chosen.waveFreq = rand(2, 3.5);
+      chosen.waveAmp = rand(14, 34);
+      chosen.waveFreq = rand(1.6, 2.4);
       chosen.wavePhase = rand(0, Math.PI * 2);
       return chosen;
     }
 
+    function scheduleNextSleigh(delayMs = 2200) {
+      clearTimeout(sleighRestartTimer);
+      sleighRestartTimer = setTimeout(() => { launchSantaSleigh(); }, delayMs);
+    }
+
     function launchSantaSleigh() {
-      if (document.body.classList.contains("campaign-active") || document.body.classList.contains("intro-active")) return;
+      clearTimeout(sleighRestartTimer);
+      if (isPageHidden || document.body.classList.contains("campaign-active") || document.body.classList.contains("campaign-preview") || document.body.classList.contains("intro-active")) {
+        scheduleNextSleigh(3000);
+        return;
+      }
+
+      if (activeTheme === "valentine") {
+        launchEros();
+        return;
+      }
+
       const sleigh = document.getElementById("santaSleigh");
       if (!sleigh) return;
-      if (sleighAnimFrame) cancelAnimationFrame(sleighAnimFrame);
+      if (sleighAnimFrame) { cancelAnimationFrame(sleighAnimFrame); sleighAnimFrame = null; }
 
+      const runId = ++activeSleighRunId;
       const route = pickRandomSleighRoute();
       const dx = route.ex - route.sx;
       const dy = route.ey - route.sy;
-      const durationMs = 10000;
+      const durationMs = 10500;
       const startTime = performance.now();
 
       const movesLeft = dx < -15;
       const scaleX = movesLeft ? -1 : 1;
 
       const sleighText = document.getElementById("sleighText");
-      if (sleighText) {
-        sleighText.setAttribute("transform", movesLeft ? "translate(200, 0) scale(-1, 1)" : "");
-      }
+      if (sleighText) sleighText.setAttribute("transform", movesLeft ? "translate(200, 0) scale(-1, 1)" : "");
 
       let angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
       if (movesLeft) angleDeg = angleDeg > 0 ? angleDeg - 180 : angleDeg + 180;
-      angleDeg = Math.max(-25, Math.min(25, angleDeg));
+      angleDeg = Math.max(-20, Math.min(20, angleDeg));
       const angleRad = (angleDeg * Math.PI) / 180;
 
       const len = Math.hypot(dx, dy) || 1;
       const perpX = -dy / len;
       const perpY = dx / len;
 
-      let dropped25 = false;
-      let dropped50 = false;
-      let dropped75 = false;
+      const isPortrait = document.body.classList.contains("portrait-mode") ||
+        (!document.body.classList.contains("force-landscape") && window.innerHeight > window.innerWidth);
+      const sleighWidth = Math.min(isPortrait ? 1200 : 760, Math.max(440, window.innerWidth * (isPortrait ? 0.8 : 0.48)));
+      const currentScale = sleighWidth / 600;
 
-      function getSantaScreenPos(centerX, centerY, currentScale) {
+      let dropped25 = false, dropped50 = false, dropped75 = false;
+
+      function getSantaScreenPos(centerX, centerY) {
         const localX = (124 - 300) * scaleX * currentScale;
         const localY = (72 - 87.5) * currentScale;
-        const rotX = localX * Math.cos(angleRad) - localY * Math.sin(angleRad);
-        const rotY = localX * Math.sin(angleRad) + localY * Math.cos(angleRad);
-        return { x: centerX + rotX, y: centerY + rotY };
+        return {
+          x: centerX + (localX * Math.cos(angleRad) - localY * Math.sin(angleRad)),
+          y: centerY + (localX * Math.sin(angleRad) + localY * Math.cos(angleRad))
+        };
       }
 
       function step(now) {
-        if (document.body.classList.contains("campaign-active") || document.body.classList.contains("intro-active")) {
-          sleigh.style.opacity = "0";
-          sleighAnimFrame = null;
-          return;
+        if (runId !== activeSleighRunId || activeTheme !== "newyear") return;
+        if (isPageHidden || document.body.classList.contains("campaign-active") || document.body.classList.contains("campaign-preview") || document.body.classList.contains("intro-active")) {
+          sleigh.style.opacity = "0"; sleighAnimFrame = null; scheduleNextSleigh(3000); return;
         }
-        const t = Math.min(1, (now - startTime) / durationMs);
+        const elapsed = Math.max(0, now - startTime);
+        const t = Math.min(1, elapsed / durationMs);
         const wave = Math.sin(t * Math.PI * route.waveFreq + route.wavePhase) * route.waveAmp;
         const x = route.sx + dx * t + perpX * wave;
         const y = route.sy + dy * t + perpY * wave;
 
-        const renderedWidth = sleigh.getBoundingClientRect().width || 600;
-        const currentScale = renderedWidth / 600;
-
-        if (!dropped25 && t >= 0.25) {
-          dropped25 = true;
-          const santaPos = getSantaScreenPos(x, y, currentScale);
-          dropCoffeeGift(santaPos.x, santaPos.y);
-        }
-        if (!dropped50 && t >= 0.50) {
-          dropped50 = true;
-          const santaPos = getSantaScreenPos(x, y, currentScale);
-          dropCoffeeGift(santaPos.x, santaPos.y);
-        }
-        if (!dropped75 && t >= 0.75) {
-          dropped75 = true;
-          const santaPos = getSantaScreenPos(x, y, currentScale);
-          dropCoffeeGift(santaPos.x, santaPos.y);
-        }
+        if (!dropped25 && t >= 0.25) { dropped25 = true; const p = getSantaScreenPos(x, y); dropCoffeeGift(p.x, p.y); }
+        if (!dropped50 && t >= 0.50) { dropped50 = true; const p = getSantaScreenPos(x, y); dropCoffeeGift(p.x, p.y); }
+        if (!dropped75 && t >= 0.75) { dropped75 = true; const p = getSantaScreenPos(x, y); dropCoffeeGift(p.x, p.y); }
 
         let factor = 1;
-        if (t < 0.06) factor = t / 0.06;
-        else if (t > 0.94) factor = (1 - t) / 0.06;
+        if (t < 0.05) factor = Math.max(0.25, t / 0.05);
+        else if (t > 0.96) factor = Math.max(0, (1 - t) / 0.04);
 
         sleigh.style.opacity = (MAX_ROAM_OPACITY * factor).toFixed(2);
         sleigh.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angleDeg.toFixed(1)}deg) scaleX(${scaleX})`;
 
-        if (t < 1) {
-          sleighAnimFrame = requestAnimationFrame(step);
-        } else {
-          sleigh.style.opacity = "0";
-          sleighAnimFrame = null;
-        }
+        if (t < 1) sleighAnimFrame = requestAnimationFrame(step);
+        else { sleigh.style.opacity = "0"; sleighAnimFrame = null; scheduleNextSleigh(2200); }
       }
 
       sleighAnimFrame = requestAnimationFrame(step);
     }
 
-    setTimeout(launchSantaSleigh, 1200);
-    setInterval(launchSantaSleigh, 10000);
+    function launchEros() {
+      const eros = document.getElementById("erosCharacter");
+      if (!eros) return;
+      if (sleighAnimFrame) { cancelAnimationFrame(sleighAnimFrame); sleighAnimFrame = null; }
 
-    let audioCtx = null;
-    let jingleTimer = null;
-    let musicEnabled = false;
+      const runId = ++activeSleighRunId;
+      const route = pickRandomSleighRoute();
+      const dx = route.ex - route.sx;
+      const dy = route.ey - route.sy;
+      const durationMs = 9500;
+      const startTime = performance.now();
 
+      const movesLeft = dx < -15;
+      const scaleX = movesLeft ? -1 : 1;
+
+      let angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      if (movesLeft) angleDeg = angleDeg > 0 ? angleDeg - 180 : angleDeg + 180;
+      angleDeg = Math.max(-18, Math.min(18, angleDeg));
+
+      const len = Math.hypot(dx, dy) || 1;
+      const perpX = -dy / len;
+      const perpY = dx / len;
+
+      let shot25 = false, shot50 = false, shot75 = false;
+
+      function step(now) {
+        if (runId !== activeSleighRunId || activeTheme !== "valentine") return;
+        if (isPageHidden || document.body.classList.contains("campaign-active") || document.body.classList.contains("campaign-preview") || document.body.classList.contains("intro-active")) {
+          eros.style.opacity = "0"; sleighAnimFrame = null; scheduleNextSleigh(3000); return;
+        }
+        const elapsed = Math.max(0, now - startTime);
+        const t = Math.min(1, elapsed / durationMs);
+        const wave = Math.sin(t * Math.PI * route.waveFreq + route.wavePhase) * route.waveAmp;
+        const x = route.sx + dx * t + perpX * wave;
+        const y = route.sy + dy * t + perpY * wave;
+
+        if (!shot25 && t >= 0.25) { shot25 = true; fireErosArrowAtCup(x, y); }
+        if (!shot50 && t >= 0.50) { shot50 = true; fireErosArrowAtCup(x, y); }
+        if (!shot75 && t >= 0.75) { shot75 = true; fireErosArrowAtCup(x, y); }
+
+        let factor = 1;
+        if (t < 0.06) factor = Math.max(0.25, t / 0.06);
+        else if (t > 0.95) factor = Math.max(0, (1 - t) / 0.05);
+
+        eros.style.opacity = (MAX_ROAM_OPACITY * factor).toFixed(2);
+        eros.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angleDeg.toFixed(1)}deg) scaleX(${scaleX})`;
+
+        if (t < 1) sleighAnimFrame = requestAnimationFrame(step);
+        else { eros.style.opacity = "0"; sleighAnimFrame = null; scheduleNextSleigh(2000); }
+      }
+
+      sleighAnimFrame = requestAnimationFrame(step);
+    }
+
+    let audioCtx = null, jingleTimer = null, jingleNoteTimers = [], musicEnabled = false;
     const JINGLE_BELLS_NOTES = [
       { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.48 },
       { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.24 }, { f: 659.25, d: 0.48 },
@@ -1683,52 +1604,56 @@
       { f: 587.33, d: 0.24 }, { f: 523.25, d: 0.75 }
     ];
 
+    const MY_HEART_WILL_GO_ON_NOTES = [
+      { f: 659.25, d: 0.48 }, { f: 659.25, d: 0.48 }, { f: 659.25, d: 0.48 }, { f: 659.25, d: 0.48 },
+      { f: 587.33, d: 0.44 }, { f: 659.25, d: 0.85 },
+      { f: 659.25, d: 0.44 }, { f: 587.33, d: 0.44 }, { f: 659.25, d: 0.62 },
+      { f: 783.99, d: 0.56 }, { f: 880.00, d: 0.82 }, { f: 783.99, d: 0.86 },
+      { f: 659.25, d: 0.52 }, { f: 659.25, d: 0.52 }, { f: 659.25, d: 0.52 }, { f: 659.25, d: 0.52 },
+      { f: 587.33, d: 0.46 }, { f: 659.25, d: 0.90 },
+      { f: 659.25, d: 0.48 }, { f: 587.33, d: 0.44 }, { f: 493.88, d: 1.05 }
+    ];
+
     function playBellTone(freq, duration) {
       if (!audioCtx || !musicEnabled) return;
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const overtone = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = "triangle";
+      const osc = audioCtx.createOscillator(), overtone = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      const isValentine = activeTheme === "valentine";
+      osc.type = isValentine ? "sine" : "triangle";
       osc.frequency.setValueAtTime(freq, now);
-
       overtone.type = "sine";
-      overtone.frequency.setValueAtTime(freq * 2, now);
-
+      overtone.frequency.setValueAtTime(isValentine ? freq * 1.5 : freq * 2, now);
       const overtoneGain = audioCtx.createGain();
-      overtoneGain.gain.setValueAtTime(0.015, now);
-
+      overtoneGain.gain.setValueAtTime(isValentine ? 0.012 : 0.015, now);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(isValentine ? 0.065 : 0.06, now + (isValentine ? 0.04 : 0.015));
       gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain); overtone.connect(overtoneGain); overtoneGain.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); overtone.start(now); osc.stop(now + duration + 0.04); overtone.stop(now + duration + 0.04);
+    }
 
-      osc.connect(gain);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      overtone.start(now);
-      osc.stop(now + duration + 0.02);
-      overtone.stop(now + duration + 0.02);
+    function clearScheduledNotes() {
+      clearTimeout(jingleTimer);
+      jingleNoteTimers.forEach(t => clearTimeout(t));
+      jingleNoteTimers = [];
     }
 
     function scheduleJingleSequence() {
-      clearTimeout(jingleTimer);
-      if (!musicEnabled) return;
-
+      clearScheduledNotes();
+      if (!musicEnabled || isPageHidden) return;
+      const isValentine = activeTheme === "valentine";
+      const notes = isValentine ? MY_HEART_WILL_GO_ON_NOTES : JINGLE_BELLS_NOTES;
       let offset = 0;
-      JINGLE_BELLS_NOTES.forEach((n) => {
-        setTimeout(() => {
-          if (musicEnabled) playBellTone(n.f, n.d);
+      notes.forEach((n) => {
+        const tid = setTimeout(() => {
+          if (musicEnabled && !isPageHidden) playBellTone(n.f, isValentine ? n.d * 1.12 : n.d);
         }, offset * 1000);
-        offset += n.d + 0.03;
+        jingleNoteTimers.push(tid);
+        offset += n.d + (isValentine ? 0.06 : 0.03);
       });
-
       jingleTimer = setTimeout(() => {
-        if (musicEnabled) scheduleJingleSequence();
-      }, (offset + 1.8) * 1000);
+        if (musicEnabled && !isPageHidden) scheduleJingleSequence();
+      }, (offset + (isValentine ? 1.2 : 1.8)) * 1000);
     }
 
     function startJingleMusic() {
@@ -1736,28 +1661,17 @@
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
       if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(function () {});
-      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
       scheduleJingleSequence();
     }
 
-    function stopJingleMusic() {
-      clearTimeout(jingleTimer);
-    }
+    function stopJingleMusic() { clearScheduledNotes(); }
 
     function toggleJingleMusic() {
       musicEnabled = !musicEnabled;
-      const btn = document.getElementById("btnMusic");
-      if (musicEnabled) {
-        btn.textContent = "🎵 Jingle Bells: Açık";
-        btn.classList.add("active");
-        startJingleMusic();
-      } else {
-        btn.textContent = "🔇 Jingle Bells: Kapalı";
-        btn.classList.remove("active");
-        stopJingleMusic();
-      }
+      updateMusicButtonLabel();
+      if (musicEnabled) startJingleMusic();
+      else stopJingleMusic();
     }
 
     const API_BASE = "https://brate-menu-api.bratecoffee35.workers.dev";
@@ -1768,163 +1682,76 @@
     const CAMPAIGN_STORAGE_KEY = "brate_coffee_campaign_v1";
     const AUTO_CAMPAIGN_STORAGE_KEY = "brate_coffee_auto_campaign_v1";
     const RELOAD_STORAGE_KEY = "brate_coffee_menu_reload_v1";
-    const DEFAULT_CAMPAIGN_MINUTES = 15;
-    const DEFAULT_CAMPAIGN_TEXT = "Google Maps (Haritalar) üzerinden BRATE COFFEE'ye 5 yıldız puan verip güzel yorum yapan değerli müşterilerimize AMERICANO ikram edilecektir.";
+    const DEFAULT_CAMPAIGN_SECONDS = 30;
 
     const VARSAYILAN_MENU = [
-      {
-        id: "espresso",
-        baslik: "Espresso Bazlı Kahveler",
-        urunler: [
-          { ad: "Espresso", fiyat: "120 ₺", aktif: true },
-          { ad: "Double Espresso", fiyat: "120 ₺", aktif: true },
-          { ad: "Americano", fiyat: "170 ₺", aktif: true },
-          { ad: "Latte", fiyat: "185 ₺", aktif: true },
-          { ad: "Flat White", fiyat: "200 ₺", aktif: true },
-          { ad: "Cappuccino", fiyat: "200 ₺", aktif: true },
-          { ad: "Caffe Mocha", fiyat: "200 ₺", aktif: true },
-          { ad: "White Chocolate Mocha", fiyat: "200 ₺", aktif: true },
-          { ad: "Salted Caramel Latte", fiyat: "200 ₺", aktif: true },
-          { ad: "Caramel Latte", fiyat: "200 ₺", aktif: true },
-          { ad: "Vanilyalı Latte", fiyat: "200 ₺", aktif: true },
-          { ad: "Lotus Latte", fiyat: "200 ₺", aktif: true },
-          { ad: "Creme Brulee Latte", fiyat: "200 ₺", aktif: true },
-          { ad: "Caramel Macchiato", fiyat: "200 ₺", aktif: true },
-          { ad: "Cookie Latte", fiyat: "200 ₺", aktif: true },
-          { ad: "Hazelnut Latte", fiyat: "200 ₺", aktif: true },
-          { ad: "Raspberry Latte", fiyat: "200 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "filtre",
-        baslik: "Brew Bar / Filtre Kahveler",
-        urunler: [
-          { ad: "Filtre Kahve", fiyat: "170 ₺", aktif: true },
-          { ad: "Sütlü Filtre Kahve", fiyat: "180 ₺", aktif: true },
-          { ad: "Ice Filtre", fiyat: "170 ₺", aktif: true },
-          { ad: "Ice Sütlü Filtre", fiyat: "200 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "sicak",
-        baslik: "Sıcak İçecekler",
-        urunler: [
-          { ad: "Sıcak Çikolata", fiyat: "170 ₺", aktif: true },
-          { ad: "Sahlep", fiyat: "170 ₺", aktif: true },
-          { ad: "Chai Tea Latte", fiyat: "180 ₺", aktif: true },
-          { ad: "Toffee Nut Latte", fiyat: "180 ₺", aktif: true },
-          { ad: "Çay", fiyat: "90 ₺", aktif: true },
-          { ad: "Türk Kahvesi", fiyat: "140 ₺", aktif: true },
-          { ad: "Türk Kahvesi Duble", fiyat: "170 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "bitki",
-        baslik: "Bitki Çayları",
-        urunler: [
-          { ad: "Kış Çayı", fiyat: "150 ₺", aktif: true },
-          { ad: "Ihlamur", fiyat: "150 ₺", aktif: true },
-          { ad: "Melisa", fiyat: "150 ₺", aktif: true },
-          { ad: "Papatya", fiyat: "150 ₺", aktif: true },
-          { ad: "Hibiscus", fiyat: "150 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "matcha",
-        baslik: "Matcha",
-        urunler: [
-          { ad: "Matcha", fiyat: "200 ₺", aktif: true },
-          { ad: "Aromalı Matcha", fiyat: "230 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "mocktail",
-        baslik: "Mocktail",
-        urunler: [
-          { ad: "Orange Sunset Mocktail", fiyat: "200 ₺", aktif: true },
-          { ad: "Berry Hibiscus Mocktail", fiyat: "200 ₺", aktif: true },
-          { ad: "Green Apple Kiwi Mocktail", fiyat: "200 ₺", aktif: true },
-          { ad: "Berry Hibiscus Special", fiyat: "200 ₺", aktif: true },
-          { ad: "Cool Lime Special", fiyat: "200 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "limonata",
-        baslik: "Limonata Çeşitleri",
-        urunler: [
-          { ad: "Sade Limonata", fiyat: "180 ₺", aktif: true },
-          { ad: "Yeşil Elmalı Limonata", fiyat: "200 ₺", aktif: true },
-          { ad: "Çilekli Limonata", fiyat: "200 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "smoothie",
-        baslik: "Smoothie",
-        urunler: [
-          { ad: "Çilekli Smoothie", fiyat: "250 ₺", aktif: true },
-          { ad: "Muzlu Smoothie", fiyat: "250 ₺", aktif: true },
-          { ad: "Mangolu Smoothie", fiyat: "250 ₺", aktif: true },
-          { ad: "Elmalı Smoothie", fiyat: "250 ₺", aktif: true },
-          { ad: "Kiwili Smoothie", fiyat: "250 ₺", aktif: true },
-          { ad: "Karadutlu Smoothie", fiyat: "250 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "milkshake",
-        baslik: "Milkshake",
-        urunler: [
-          { ad: "Çikolatalı Milkshake", fiyat: "250 ₺", aktif: true },
-          { ad: "Vanilyalı Milkshake", fiyat: "250 ₺", aktif: true },
-          { ad: "Karamelli Milkshake", fiyat: "250 ₺", aktif: true },
-          { ad: "Oreo Milkshake", fiyat: "250 ₺", aktif: true },
-          { ad: "Çilekli Milkshake", fiyat: "250 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "sise",
-        baslik: "Şişe İçecekler",
-        urunler: [
-          { ad: "Su", fiyat: "50 ₺", aktif: true },
-          { ad: "Soda", fiyat: "70 ₺", aktif: true },
-          { ad: "Churcill", fiyat: "180 ₺", aktif: true }
-        ]
-      },
-      {
-        id: "tatli",
-        baslik: "Tatlılar",
-        urunler: [
-          { ad: "San Sebastian", fiyat: "250 ₺", aktif: true },
-          { ad: "Antep Rüyası", fiyat: "250 ₺", aktif: true },
-          { ad: "Limonlu Cheesecake", fiyat: "250 ₺", aktif: true },
-          { ad: "Devil's Pasta", fiyat: "250 ₺", aktif: true },
-          { ad: "Mozaik Pasta", fiyat: "250 ₺", aktif: true },
-          { ad: "Tiramisu", fiyat: "250 ₺", aktif: true },
-          { ad: "Soğuk Baklava (4 Adet)", fiyat: "250 ₺", aktif: true },
-          { ad: "Çikolatalı Profiterollü Pasta Mono", fiyat: "250 ₺", aktif: true },
-          { ad: "Fıstıklı Cupbalo", fiyat: "250 ₺", aktif: true }
-        ]
-      }
+      { id: "espresso", baslik: "Espresso Bazlı Kahveler", urunler: [
+        { ad: "Espresso", fiyat: "120 ₺", aktif: true }, { ad: "Double Espresso", fiyat: "120 ₺", aktif: true },
+        { ad: "Americano", fiyat: "170 ₺", aktif: true }, { ad: "Latte", fiyat: "185 ₺", aktif: true },
+        { ad: "Flat White", fiyat: "200 ₺", aktif: true }, { ad: "Cappuccino", fiyat: "200 ₺", aktif: true },
+        { ad: "Caffe Mocha", fiyat: "200 ₺", aktif: true }, { ad: "White Chocolate Mocha", fiyat: "200 ₺", aktif: true },
+        { ad: "Salted Caramel Latte", fiyat: "200 ₺", aktif: true }, { ad: "Caramel Latte", fiyat: "200 ₺", aktif: true },
+        { ad: "Vanilyalı Latte", fiyat: "200 ₺", aktif: true }, { ad: "Lotus Latte", fiyat: "200 ₺", aktif: true },
+        { ad: "Creme Brulee Latte", fiyat: "200 ₺", aktif: true }, { ad: "Caramel Macchiato", fiyat: "200 ₺", aktif: true },
+        { ad: "Cookie Latte", fiyat: "200 ₺", aktif: true }, { ad: "Hazelnut Latte", fiyat: "200 ₺", aktif: true },
+        { ad: "Raspberry Latte", fiyat: "200 ₺", aktif: true }
+      ]},
+      { id: "filtre", baslik: "Brew Bar / Filtre Kahveler", urunler: [
+        { ad: "Filtre Kahve", fiyat: "170 ₺", aktif: true }, { ad: "Sütlü Filtre Kahve", fiyat: "180 ₺", aktif: true },
+        { ad: "Ice Filtre", fiyat: "170 ₺", aktif: true }, { ad: "Ice Sütlü Filtre", fiyat: "200 ₺", aktif: true }
+      ]},
+      { id: "sicak", baslik: "Sıcak İçecekler", urunler: [
+        { ad: "Sıcak Çikolata", fiyat: "170 ₺", aktif: true }, { ad: "Sahlep", fiyat: "170 ₺", aktif: true },
+        { ad: "Chai Tea Latte", fiyat: "180 ₺", aktif: true }, { ad: "Toffee Nut Latte", fiyat: "180 ₺", aktif: true },
+        { ad: "Çay", fiyat: "90 ₺", aktif: true }, { ad: "Türk Kahvesi", fiyat: "140 ₺", aktif: true },
+        { ad: "Türk Kahvesi Duble", fiyat: "170 ₺", aktif: true }
+      ]},
+      { id: "bitki", baslik: "Bitki Çayları", urunler: [
+        { ad: "Kış Çayı", fiyat: "150 ₺", aktif: true }, { ad: "Ihlamur", fiyat: "150 ₺", aktif: true },
+        { ad: "Melisa", fiyat: "150 ₺", aktif: true }, { ad: "Papatya", fiyat: "150 ₺", aktif: true },
+        { ad: "Hibiscus", fiyat: "150 ₺", aktif: true }
+      ]},
+      { id: "matcha", baslik: "Matcha", urunler: [
+        { ad: "Matcha", fiyat: "200 ₺", aktif: true }, { ad: "Aromalı Matcha", fiyat: "230 ₺", aktif: true }
+      ]},
+      { id: "mocktail", baslik: "Mocktail", urunler: [
+        { ad: "Orange Sunset Mocktail", fiyat: "200 ₺", aktif: true }, { ad: "Berry Hibiscus Mocktail", fiyat: "200 ₺", aktif: true },
+        { ad: "Green Apple Kiwi Mocktail", fiyat: "200 ₺", aktif: true }, { ad: "Berry Hibiscus Special", fiyat: "200 ₺", aktif: true },
+        { ad: "Cool Lime Special", fiyat: "200 ₺", aktif: true }
+      ]},
+      { id: "limonata", baslik: "Limonata Çeşitleri", urunler: [
+        { ad: "Sade Limonata", fiyat: "180 ₺", aktif: true }, { ad: "Yeşil Elmalı Limonata", fiyat: "200 ₺", aktif: true },
+        { ad: "Çilekli Limonata", fiyat: "200 ₺", aktif: true }
+      ]},
+      { id: "smoothie", baslik: "Smoothie", urunler: [
+        { ad: "Çilekli Smoothie", fiyat: "250 ₺", aktif: true }, { ad: "Muzlu Smoothie", fiyat: "250 ₺", aktif: true },
+        { ad: "Mangolu Smoothie", fiyat: "250 ₺", aktif: true }, { ad: "Elmalı Smoothie", fiyat: "250 ₺", aktif: true },
+        { ad: "Kiwili Smoothie", fiyat: "250 ₺", aktif: true }, { ad: "Karadutlu Smoothie", fiyat: "250 ₺", aktif: true }
+      ]},
+      { id: "milkshake", baslik: "Milkshake", urunler: [
+        { ad: "Çikolatalı Milkshake", fiyat: "250 ₺", aktif: true }, { ad: "Vanilyalı Milkshake", fiyat: "250 ₺", aktif: true },
+        { ad: "Karamelli Milkshake", fiyat: "250 ₺", aktif: true }, { ad: "Oreo Milkshake", fiyat: "250 ₺", aktif: true },
+        { ad: "Çilekli Milkshake", fiyat: "250 ₺", aktif: true }
+      ]},
+      { id: "sise", baslik: "Şişe İçecekler", urunler: [
+        { ad: "Su", fiyat: "50 ₺", aktif: true }, { ad: "Soda", fiyat: "70 ₺", aktif: true }, { ad: "Churcill", fiyat: "180 ₺", aktif: true }
+      ]},
+      { id: "tatli", baslik: "Tatlılar", urunler: [
+        { ad: "San Sebastian", fiyat: "250 ₺", aktif: true }, { ad: "Antep Rüyası", fiyat: "250 ₺", aktif: true },
+        { ad: "Limonlu Cheesecake", fiyat: "250 ₺", aktif: true }, { ad: "Devil's Pasta", fiyat: "250 ₺", aktif: true },
+        { ad: "Mozaik Pasta", fiyat: "250 ₺", aktif: true }, { ad: "Tiramisu", fiyat: "250 ₺", aktif: true },
+        { ad: "Soğuk Baklava (4 Adet)", fiyat: "250 ₺", aktif: true }, { ad: "Çikolatalı Profiterollü Pasta Mono", fiyat: "250 ₺", aktif: true },
+        { ad: "Fıstıklı Cupbalo", fiyat: "250 ₺", aktif: true }
+      ]}
     ];
 
-    function sortMenuAlphabetically(data) {
-      return data
-        .slice()
-        .sort((a, b) => (a.baslik || "").localeCompare(b.baslik || "", "tr", { sensitivity: "base" }))
-        .map(cat => ({
-          ...cat,
-          urunler: (cat.urunler || [])
-            .slice()
-            .sort((u1, u2) => (u1.ad || "").localeCompare(u2.ad || "", "tr", { sensitivity: "base" }))
-        }));
-    }
+    function compareTr(a, b) { return String(a || "").localeCompare(String(b || ""), "tr", { sensitivity: "base" }); }
+    function sortItemListAlphabetically(list) { return Array.isArray(list) ? list.slice().sort((u1, u2) => compareTr(u1?.ad, u2?.ad)) : []; }
+    function sortMenuAlphabetically(data) { return data.slice().sort((a, b) => compareTr(a?.baslik, b?.baslik)).map(cat => ({ ...cat, urunler: sortItemListAlphabetically(cat?.urunler) })); }
 
     function loadInitialMenu() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch (err) {}
-      return sortMenuAlphabetically(JSON.parse(JSON.stringify(VARSAYILAN_MENU)));
+      try { const raw = localStorage.getItem(STORAGE_KEY); const parsed = raw ? JSON.parse(raw) : null; if (Array.isArray(parsed) && parsed.length > 0) return parsed; } catch (err) {}
+      return JSON.parse(JSON.stringify(VARSAYILAN_MENU));
     }
 
     let menuData = loadInitialMenu();
@@ -1932,246 +1759,207 @@
     let lastSeenReloadId = localStorage.getItem(RELOAD_STORAGE_KEY) || "";
     let isAdminAuthorized = false;
     let isSavingAndReloading = false;
-    let serverClockOffsetMs = 0;
+    let dragState = null;
 
     const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("brate_menu_index2_sync") : null;
 
-    let campaignState = { active: false, endsAt: 0, text: DEFAULT_CAMPAIGN_TEXT, durationMinutes: DEFAULT_CAMPAIGN_MINUTES };
+    let campaignState = { active: false, endsAt: 0, text: "", durationSeconds: DEFAULT_CAMPAIGN_SECONDS };
     let campaignInterval = null;
     let introTimeout = null;
     let wasCampaignActive = false;
+    let isCampaignScreenVisible = false;
 
-    let autoCampaignState = {
-      enabled: false,
-      intervalSec: 600,
-      durationSec: 30,
-      nextRunAt: 0,
-      text: DEFAULT_CAMPAIGN_TEXT
-    };
+    let autoCampaignState = { enabled: false, intervalSec: 600, durationSec: 30, nextRunAt: 0, text: "" };
     let autoCampaignTickInterval = null;
     let autoCampaignRunCounter = 0;
-
-    function nowSynced() {
-      return Date.now() + serverClockOffsetMs;
-    }
+    let autoCampaignTriggering = false;
 
     function formatCountdown(remainingMs) {
       const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
-      const hours = Math.floor(totalSec / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      if (hours > 0) {
-        return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-      }
-      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const hours = Math.floor(totalSec / 3600), mins = Math.floor((totalSec % 3600) / 60), secs = totalSec % 60;
+      return hours > 0 ? `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}` : `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
-    function getSelectedCampaignMinutes() {
-      const el = document.getElementById("campaignMinutesInput");
-      const raw = Number(el && el.value);
-      if (!Number.isFinite(raw) || raw < 1) return DEFAULT_CAMPAIGN_MINUTES;
-      return Math.min(240, Math.round(raw));
+    function getSelectedCampaignSeconds() {
+      const raw = Number(document.getElementById("campaignSecondsInput")?.value);
+      return (!Number.isFinite(raw) || raw < 1) ? DEFAULT_CAMPAIGN_SECONDS : Math.min(86400, Math.round(raw));
     }
-
-    function setCampaignMinutes(mins) {
-      const el = document.getElementById("campaignMinutesInput");
-      if (el) el.value = String(mins);
-    }
-
-    function applyAutoPreset(intervalSec, durationSec) {
-      const iEl = document.getElementById("autoIntervalSecInput");
-      const dEl = document.getElementById("autoDurationSecInput");
-      if (iEl) iEl.value = String(intervalSec);
-      if (dEl) dEl.value = String(durationSec);
-    }
-
     function readAutoSettings() {
       const iRaw = Number(document.getElementById("autoIntervalSecInput")?.value);
       const dRaw = Number(document.getElementById("autoDurationSecInput")?.value);
-      const intervalSec = Number.isFinite(iRaw) ? Math.max(5, Math.min(86400, Math.round(iRaw))) : 600;
-      const durationSec = Number.isFinite(dRaw) ? Math.max(5, Math.min(3600, Math.round(dRaw))) : 30;
-      return { intervalSec, durationSec };
+      return { intervalSec: Number.isFinite(iRaw) ? Math.max(5, Math.min(86400, Math.round(iRaw))) : 600, durationSec: Number.isFinite(dRaw) ? Math.max(5, Math.min(3600, Math.round(dRaw))) : 30 };
     }
 
-    function triggerRemoteReload(reloadId) {
-      if (!reloadId || reloadId === lastSeenReloadId || isSavingAndReloading) return;
-      lastSeenReloadId = reloadId;
-      localStorage.setItem(RELOAD_STORAGE_KEY, reloadId);
-      location.reload();
-    }
+    function triggerRemoteReload(reloadId) { if (!reloadId || reloadId === lastSeenReloadId || isSavingAndReloading) return; lastSeenReloadId = reloadId; localStorage.setItem(RELOAD_STORAGE_KEY, reloadId); location.reload(); }
 
     function toggleCampaignComposer(forceOpen = null) {
       if (!isAdminAuthorized) return;
       const box = document.getElementById("campaignComposer");
       const input = document.getElementById("campaignTextInput");
-      const minsInput = document.getElementById("campaignMinutesInput");
+      const secInput = document.getElementById("campaignSecondsInput");
       const open = forceOpen !== null ? forceOpen : !box.classList.contains("open");
       box.classList.toggle("open", open);
-      if (open && !input.value.trim()) {
-        input.value = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
-      }
-      if (open && minsInput) {
-        minsInput.value = String(campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
-      }
+      if (open && input.value === "" && campaignState.text) input.value = campaignState.text;
+      if (open && secInput) secInput.value = String(campaignState.durationSeconds || DEFAULT_CAMPAIGN_SECONDS);
+      updateFontScaleLabel();
       updateAutoCampaignUI();
       if (open) input.focus();
-    }
-
-    function fillDefaultCampaignText() {
-      document.getElementById("campaignTextInput").value = DEFAULT_CAMPAIGN_TEXT;
     }
 
     function updateCampaignUI() {
       const isActive = Boolean(campaignState.active && campaignState.endsAt > nowSynced());
       const textEl = document.getElementById("campaignDisplayText");
-      if (textEl) textEl.textContent = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
-
-      const stopHeaderBtn = document.getElementById("btnStopCampaignHeader");
-      const stopComposerBtn = document.getElementById("btnStopCampaignComposer");
+      if (textEl && !isCampaignPreviewOpen) { textEl.textContent = campaignState.text || ""; requestAnimationFrame(() => requestAnimationFrame(fitCampaignText)); }
+      document.getElementById("btnStopCampaignHeader").style.display = isActive ? "inline-block" : "none";
+      document.getElementById("btnStopCampaignComposer").style.display = isActive ? "inline-block" : "none";
       const badgeEl = document.getElementById("composerStatusBadge");
-      if (stopHeaderBtn) stopHeaderBtn.style.display = isActive ? "inline-block" : "none";
-      if (stopComposerBtn) stopComposerBtn.style.display = isActive ? "inline-block" : "none";
-      if (badgeEl) {
-        badgeEl.textContent = isActive ? "Aktif (Yayında)" : "Kapalı";
-        badgeEl.style.color = isActive ? "var(--success)" : "var(--text-muted)";
-      }
+      if (badgeEl) { badgeEl.textContent = isActive ? "Aktif (Yayında)" : "Kapalı"; badgeEl.style.color = isActive ? "var(--success)" : "var(--text-muted)"; }
+    }
+
+    function isMenuTransitionComplete() {
+      return !isCampaignScreenVisible && !isCampaignPreviewOpen && !document.body.classList.contains("campaign-active") && !document.body.classList.contains("intro-active");
+    }
+
+    function updateMenuCampaignTicker() {
+      const timerEl = document.getElementById("menuCampaignTimer");
+      if (!timerEl) return;
+      if (!autoCampaignState.enabled) { timerEl.textContent = "Kapalı"; return; }
+      if (!isMenuTransitionComplete()) { timerEl.textContent = "Geçişte"; return; }
+      if (!autoCampaignState.nextRunAt) { timerEl.textContent = formatCountdown(autoCampaignState.intervalSec * 1000); return; }
+      timerEl.textContent = formatCountdown(Math.max(0, autoCampaignState.nextRunAt - nowSynced()));
     }
 
     function updateAutoCampaignUI() {
-      const startBtn = document.getElementById("btnStartAutoCampaign");
-      const stopBtn = document.getElementById("btnStopAutoCampaign");
-      const statusEl = document.getElementById("autoCampaignStatus");
+      const startBtn = document.getElementById("btnStartAutoCampaign"), stopBtn = document.getElementById("btnStopAutoCampaign"), statusEl = document.getElementById("autoCampaignStatus");
       if (!startBtn || !stopBtn || !statusEl) return;
-
       if (!autoCampaignState.enabled) {
-        startBtn.style.display = "inline-block";
-        stopBtn.style.display = "none";
+        startBtn.style.display = "inline-block"; stopBtn.style.display = "none";
         statusEl.textContent = `Kapalı (Ayar: ${autoCampaignState.intervalSec} sn'de bir • ${autoCampaignState.durationSec} sn)`;
         statusEl.style.color = "var(--text-muted)";
+      } else if (!isMenuTransitionComplete()) {
+        startBtn.style.display = "none"; stopBtn.style.display = "inline-block";
+        statusEl.textContent = `Aktif (${autoCampaignState.intervalSec} sn'de bir • ${autoCampaignState.durationSec} sn) — Menüye geçince sayım başlayacak`;
+        statusEl.style.color = "var(--accent-gold)";
       } else {
-        startBtn.style.display = "none";
-        stopBtn.style.display = "inline-block";
-        const rem = Math.max(0, autoCampaignState.nextRunAt - nowSynced());
-        statusEl.textContent = `Aktif (${autoCampaignState.intervalSec} sn'de bir • ${autoCampaignState.durationSec} sn) — Sonrakine: ${formatCountdown(rem)}`;
+        const rem = Math.max(0, (autoCampaignState.nextRunAt || nowSynced()) - nowSynced());
+        startBtn.style.display = "none"; stopBtn.style.display = "inline-block";
+        statusEl.textContent = `Aktif (${autoCampaignState.intervalSec} sn'de bir • ${autoCampaignState.durationSec} sn) — Kampanyaya: ${formatCountdown(rem)}`;
         statusEl.style.color = "var(--success)";
       }
+      updateMenuCampaignTicker();
     }
 
     async function triggerAutoCampaignBurst(text) {
+      if (autoCampaignTriggering) return;
+      autoCampaignTriggering = true;
       const runId = ++autoCampaignRunCounter;
-      const durationMs = autoCampaignState.durationSec * 1000;
-      const totalEndsAt = nowSynced() + INTRO_DURATION_MS + durationMs;
-      applyCampaignState({ active: true, endsAt: totalEndsAt, text, durationMinutes: autoCampaignState.durationSec / 60 }, true, true);
-
+      const durationSec = autoCampaignState.durationSec;
+      const durationMs = durationSec * 1000;
+      autoCampaignState.nextRunAt = 0;
+      localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
+      applyCampaignState({ active: true, endsAt: nowSynced() + INTRO_DURATION_MS + durationMs, text, durationSeconds: durationSec }, true, true);
       try {
-        const res = await fetch(CAMPAIGN_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            active: true,
-            text,
-            durationMs: durationMs + INTRO_DURATION_MS,
-            durationMinutes: autoCampaignState.durationSec / 60,
-            autoLoop: true,
-            autoRunId: runId
-          })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.serverNow === "number") {
-            serverClockOffsetMs = data.serverNow - Date.now();
-          }
-          applyCampaignState({
-            active: true,
-            text,
-            durationMinutes: autoCampaignState.durationSec / 60,
-            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS)
-          }, false, false);
-        }
+        const res = await fetch(CAMPAIGN_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active: true, text, durationMs: durationMs + INTRO_DURATION_MS, durationSeconds: durationSec, autoLoop: true, autoRunId: runId }) });
+        if (res.ok) { const data = await res.json(); if (typeof data.serverNow === "number") serverClockOffsetMs = data.serverNow - Date.now(); applyCampaignState({ active: true, text, durationSeconds: durationSec, remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS) }, false, false); }
       } catch (err) {}
+      finally { autoCampaignTriggering = false; }
     }
 
-    function applyAutoCampaignState(nextState, broadcast = false) {
+    function applyAutoCampaignState(nextState, broadcast = false, freshMenuCountdown = false) {
       const enabled = Boolean(nextState && nextState.enabled);
       const intervalSec = Math.max(5, Number(nextState?.intervalSec) || 600);
       const durationSec = Math.max(5, Number(nextState?.durationSec) || 30);
-      const text = (nextState && typeof nextState.text === "string" && nextState.text.trim())
-        ? nextState.text.trim()
-        : (document.getElementById("campaignTextInput")?.value.trim() || campaignState.text || DEFAULT_CAMPAIGN_TEXT);
-      const nextRunAt = enabled ? (Number(nextState.nextRunAt) || (nowSynced() + intervalSec * 1000)) : 0;
-
+      const text = (nextState && typeof nextState.text === "string") ? nextState.text : (document.getElementById("campaignTextInput")?.value ?? campaignState.text ?? "");
+      let nextRunAt = 0;
+      if (enabled && isMenuTransitionComplete()) {
+        nextRunAt = freshMenuCountdown
+          ? (nowSynced() + intervalSec * 1000)
+          : (Number(nextState?.nextRunAt) > nowSynced() ? Number(nextState.nextRunAt) : (nowSynced() + intervalSec * 1000));
+      }
       autoCampaignState = { enabled, intervalSec, durationSec, nextRunAt, text };
       localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
-
-      const iEl = document.getElementById("autoIntervalSecInput");
-      const dEl = document.getElementById("autoDurationSecInput");
-      if (iEl) iEl.value = String(intervalSec);
-      if (dEl) dEl.value = String(durationSec);
-
+      document.getElementById("autoIntervalSecInput").value = String(intervalSec);
+      document.getElementById("autoDurationSecInput").value = String(durationSec);
       clearInterval(autoCampaignTickInterval);
-      autoCampaignTickInterval = null;
-
       if (enabled) {
         autoCampaignTickInterval = setInterval(() => {
+          if (!isMenuTransitionComplete()) { autoCampaignState.nextRunAt = 0; updateAutoCampaignUI(); return; }
+          if (!autoCampaignState.nextRunAt) { autoCampaignState.nextRunAt = nowSynced() + autoCampaignState.intervalSec * 1000; localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState)); }
           updateAutoCampaignUI();
-          if (nowSynced() >= autoCampaignState.nextRunAt) {
-            autoCampaignState.nextRunAt = nowSynced() + autoCampaignState.intervalSec * 1000;
-            localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
-            triggerAutoCampaignBurst(autoCampaignState.text);
-          }
+          if (nowSynced() >= autoCampaignState.nextRunAt) triggerAutoCampaignBurst(autoCampaignState.text);
         }, 1000);
       }
-
       updateAutoCampaignUI();
-      if (broadcast && syncChannel) {
-        syncChannel.postMessage({ type: "AUTO_CAMPAIGN_UPDATED", payload: autoCampaignState });
-      }
+      if (broadcast && syncChannel) syncChannel.postMessage({ type: "AUTO_CAMPAIGN_UPDATED", payload: autoCampaignState });
+    }
+
+    function exitAdminEditMode() {
+      isAdminAuthorized = false;
+      dragState = null;
+      clearDragHighlights();
+      isCampaignPreviewOpen = false;
+      document.body.classList.remove("campaign-preview", "admin-active");
+      document.getElementById("liveEditBanner").style.display = "none";
+      document.getElementById("campaignComposer").classList.remove("open");
+      document.getElementById("adminOverlay").classList.remove("open");
+      renderMenu();
     }
 
     function startAutoCampaign() {
       if (!isAdminAuthorized) return;
       const { intervalSec, durationSec } = readAutoSettings();
-      const input = document.getElementById("campaignTextInput");
-      const text = (input.value || "").trim() || DEFAULT_CAMPAIGN_TEXT;
-      input.value = text;
-
-      const nextRunAt = nowSynced() + intervalSec * 1000;
-      applyAutoCampaignState({ enabled: true, intervalSec, durationSec, nextRunAt, text }, true);
-      document.getElementById("adminOverlay").classList.remove("open");
+      const text = document.getElementById("campaignTextInput").value || "";
+      exitAdminEditMode();
+      applyAutoCampaignState({ enabled: true, intervalSec, durationSec, nextRunAt: nowSynced() + intervalSec * 1000, text }, true, true);
       showToast(`Otomatik kampanya başlatıldı (${intervalSec} sn'de bir • ${durationSec} sn).`);
     }
 
-    function stopAutoCampaign() {
-      if (!isAdminAuthorized) return;
-      applyAutoCampaignState({ ...autoCampaignState, enabled: false, nextRunAt: 0 }, true);
-      showToast("Otomatik kampanya döngüsü durduruldu.");
-    }
+    function stopAutoCampaign() { if (!isAdminAuthorized) return; applyAutoCampaignState({ ...autoCampaignState, enabled: false, nextRunAt: 0 }, true, false); showToast("Otomatik kampanya döngüsü durduruldu."); }
 
-    function stopIntro() {
-      clearTimeout(introTimeout);
-      introTimeout = null;
-      document.body.classList.remove("intro-active");
-    }
+    function stopIntro() { clearTimeout(introTimeout); introTimeout = null; document.body.classList.remove("intro-active"); }
 
     function playIntroThenShowCampaign() {
       stopIntro();
+      isCampaignPreviewOpen = false;
+      document.body.classList.remove("campaign-preview");
+      isCampaignScreenVisible = true;
+      autoCampaignState.nextRunAt = 0;
+      createSnowflakes(true);
       const overlay = document.getElementById("introOverlay");
       if (overlay) void overlay.offsetWidth;
       document.body.classList.remove("campaign-active");
       document.body.classList.add("intro-active");
-      if (sleighAnimFrame) {
-        cancelAnimationFrame(sleighAnimFrame);
-        sleighAnimFrame = null;
-      }
-      document.querySelectorAll(".coffee-gift").forEach(el => el.remove());
+      clearRoamEntities();
+      updateMenuCampaignTicker();
 
       introTimeout = setTimeout(() => {
         document.body.classList.remove("intro-active");
-        if (campaignState.active && campaignState.endsAt > nowSynced()) {
+        if (campaignState.active) {
+          const durSec = campaignState.durationSeconds || DEFAULT_CAMPAIGN_SECONDS;
+          campaignState.endsAt = nowSynced() + durSec * 1000;
+          localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(campaignState));
           document.body.classList.add("campaign-active");
+          requestAnimationFrame(() => requestAnimationFrame(fitCampaignText));
           startCampaignCountdownTicker();
+        } else {
+          enterMenuScreenAfterCampaign(true);
         }
       }, INTRO_DURATION_MS);
+    }
+
+    function enterMenuScreenAfterCampaign(resetCountdown = false) {
+      stopIntro();
+      clearInterval(campaignInterval);
+      isCampaignScreenVisible = false;
+      document.body.classList.remove("campaign-active");
+      if (isCampaignPreviewOpen) return;
+      createSnowflakes(false);
+      scheduleNextSleigh(600);
+      if (autoCampaignState.enabled && (resetCountdown || !autoCampaignState.nextRunAt || autoCampaignState.nextRunAt <= nowSynced())) {
+        autoCampaignState.nextRunAt = nowSynced() + autoCampaignState.intervalSec * 1000;
+        localStorage.setItem(AUTO_CAMPAIGN_STORAGE_KEY, JSON.stringify(autoCampaignState));
+      }
+      updateAutoCampaignUI();
     }
 
     function startCampaignCountdownTicker() {
@@ -2181,8 +1969,12 @@
         const timerEl = document.getElementById("campaignTimer");
         if (timerEl) timerEl.textContent = formatCountdown(rem);
         if (rem <= 0) {
-          applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes: campaignState.durationMinutes }, false, false);
-          showToast("Kampanya süresi doldu, dijital menüye dönüldü.");
+          campaignState = { active: false, endsAt: 0, text: campaignState.text, durationSeconds: campaignState.durationSeconds };
+          wasCampaignActive = false;
+          localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(campaignState));
+          updateCampaignUI();
+          enterMenuScreenAfterCampaign(true);
+          showToast("MENÜ sayfasına geçildi, geri sayım başlatıldı.");
         }
       };
       tick();
@@ -2190,65 +1982,51 @@
     }
 
     function applyCampaignState(nextState, broadcast = false, forceIntro = false) {
-      const text = (nextState && typeof nextState.text === "string" && nextState.text.trim())
-        ? nextState.text.trim()
-        : (campaignState.text || DEFAULT_CAMPAIGN_TEXT);
-
+      const text = (nextState && typeof nextState.text === "string") ? nextState.text : (campaignState.text || "");
       let endsAt = Number(nextState && nextState.endsAt) || 0;
-      if (nextState && typeof nextState.remainingMs === "number") {
-        endsAt = nextState.active && nextState.remainingMs > 0
-          ? nowSynced() + nextState.remainingMs
-          : 0;
-      }
-
-      const durationMinutes = Number(nextState && nextState.durationMinutes) > 0
-        ? Number(nextState.durationMinutes)
-        : (campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
-
+      if (nextState && typeof nextState.remainingMs === "number") endsAt = nextState.active && nextState.remainingMs > 0 ? nowSynced() + nextState.remainingMs : 0;
+      const durationSeconds = Number(nextState && nextState.durationSeconds) > 0
+        ? Number(nextState.durationSeconds)
+        : (Number(nextState && nextState.durationMinutes) > 0 ? Math.round(Number(nextState.durationMinutes) * 60) : (campaignState.durationSeconds || DEFAULT_CAMPAIGN_SECONDS));
       const valid = Boolean(nextState && nextState.active && endsAt > nowSynced());
       const justActivated = valid && !wasCampaignActive;
+      const wasActiveBefore = wasCampaignActive;
 
-      campaignState = valid
-        ? { active: true, endsAt, text, durationMinutes }
-        : { active: false, endsAt: 0, text, durationMinutes };
-
+      campaignState = valid ? { active: true, endsAt, text, durationSeconds } : { active: false, endsAt: 0, text, durationSeconds };
       wasCampaignActive = valid;
       localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(campaignState));
       updateCampaignUI();
 
       if (campaignState.active) {
-        if (sleighAnimFrame) {
-          cancelAnimationFrame(sleighAnimFrame);
-          sleighAnimFrame = null;
-        }
-        document.querySelectorAll(".coffee-gift").forEach(el => el.remove());
-
-        if (forceIntro || justActivated) {
-          playIntroThenShowCampaign();
-        } else if (!document.body.classList.contains("intro-active")) {
+        isCampaignPreviewOpen = false;
+        document.body.classList.remove("campaign-preview");
+        clearRoamEntities();
+        if (forceIntro || justActivated) playIntroThenShowCampaign();
+        else if (!document.body.classList.contains("intro-active")) {
+          isCampaignScreenVisible = true;
+          createSnowflakes(true);
           document.body.classList.add("campaign-active");
+          requestAnimationFrame(() => requestAnimationFrame(fitCampaignText));
           startCampaignCountdownTicker();
         }
+        updateMenuCampaignTicker();
       } else {
-        stopIntro();
-        clearInterval(campaignInterval);
-        document.body.classList.remove("campaign-active");
+        enterMenuScreenAfterCampaign(wasActiveBefore);
       }
 
-      if (broadcast && syncChannel) {
-        syncChannel.postMessage({ type: "CAMPAIGN_UPDATED", payload: campaignState, forceIntro });
-      }
+      if (broadcast && syncChannel) syncChannel.postMessage({ type: "CAMPAIGN_UPDATED", payload: campaignState, forceIntro });
     }
 
     async function pullCampaignFromCloud() {
+      if (isPageHidden) return;
       try {
         const res = await fetch(CAMPAIGN_API_URL + "?_t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const remote = await res.json();
-        if (remote && typeof remote.serverNow === "number") {
-          serverClockOffsetMs = remote.serverNow - Date.now();
-        }
+        if (remote && typeof remote.serverNow === "number") serverClockOffsetMs = remote.serverNow - Date.now();
         if (remote && typeof remote === "object") {
+          const remoteActive = Boolean(remote.active && typeof remote.remainingMs === "number" && remote.remainingMs > 0);
+          if (!remoteActive && !wasCampaignActive && isMenuTransitionComplete()) return;
           const forceIntro = Boolean(remote.autoLoop && remote.autoRunId && remote.autoRunId !== autoCampaignRunCounter);
           if (remote.autoRunId) autoCampaignRunCounter = Number(remote.autoRunId);
           applyCampaignState(remote, false, forceIntro);
@@ -2258,49 +2036,22 @@
 
     async function startCampaign() {
       if (!isAdminAuthorized) return;
-      const input = document.getElementById("campaignTextInput");
-      const text = (input.value || "").trim() || DEFAULT_CAMPAIGN_TEXT;
-      input.value = text;
-
-      const durationMinutes = getSelectedCampaignMinutes();
-      const durationMs = durationMinutes * 60 * 1000;
-      const totalEndsAt = nowSynced() + INTRO_DURATION_MS + durationMs;
-
-      document.getElementById("adminOverlay").classList.remove("open");
-      applyCampaignState({ active: true, endsAt: totalEndsAt, text, durationMinutes }, true, true);
-
+      const text = document.getElementById("campaignTextInput").value || "";
+      const durationSeconds = getSelectedCampaignSeconds();
+      const durationMs = durationSeconds * 1000;
+      exitAdminEditMode();
+      applyCampaignState({ active: true, endsAt: nowSynced() + INTRO_DURATION_MS + durationMs, text, durationSeconds }, true, true);
       try {
-        const res = await fetch(CAMPAIGN_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ active: true, text, durationMs: durationMs + INTRO_DURATION_MS, durationMinutes })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.serverNow === "number") {
-            serverClockOffsetMs = data.serverNow - Date.now();
-          }
-          applyCampaignState({
-            active: true,
-            text,
-            durationMinutes,
-            remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS)
-          }, false, false);
-        }
+        const res = await fetch(CAMPAIGN_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active: true, text, durationMs: durationMs + INTRO_DURATION_MS, durationSeconds }) });
+        if (res.ok) { const data = await res.json(); if (typeof data.serverNow === "number") serverClockOffsetMs = data.serverNow - Date.now(); applyCampaignState({ active: true, text, durationSeconds, remainingMs: typeof data.remainingMs === "number" ? data.remainingMs : (durationMs + INTRO_DURATION_MS) }, false, false); }
       } catch (err) {}
-      showToast(`${durationMinutes} dakikalık kampanya introsuyla tüm ekranlara gönderildi!`);
+      showToast(`${durationSeconds} saniyelik kampanya introsuyla tüm ekranlara gönderildi!`);
     }
 
     async function stopCampaign() {
       if (!isAdminAuthorized) return;
-      applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationMinutes: campaignState.durationMinutes }, true, false);
-      try {
-        await fetch(CAMPAIGN_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ active: false, text: campaignState.text, durationMs: 0 })
-        });
-      } catch (err) {}
+      applyCampaignState({ active: false, endsAt: 0, text: campaignState.text, durationSeconds: campaignState.durationSeconds }, true, false);
+      try { await fetch(CAMPAIGN_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active: false, text: campaignState.text, durationMs: 0 }) }); } catch (err) {}
       showToast("Kampanya tüm ekranlarda kapatıldı.");
     }
 
@@ -2309,62 +2060,32 @@
       const serialized = JSON.stringify(newData);
       menuData = newData;
       localStorage.setItem(STORAGE_KEY, serialized);
-
-      if (serialized !== lastMenuSerialized) {
-        lastMenuSerialized = serialized;
-        renderMenu();
-        if (document.getElementById("adminOverlay").classList.contains("open")) {
-          renderAdmin();
-        }
-      }
-
-      if (broadcast && syncChannel) {
-        syncChannel.postMessage({ type: "MENU_UPDATED", payload: newData });
-      }
+      if (serialized !== lastMenuSerialized) { lastMenuSerialized = serialized; renderMenu(); if (document.getElementById("adminOverlay").classList.contains("open")) renderAdmin(); }
+      if (broadcast && syncChannel) syncChannel.postMessage({ type: "MENU_UPDATED", payload: newData });
     }
 
     async function pushMenuToCloud(reloadId = "") {
       try {
-        const payload = reloadId
-          ? { menu: menuData, reloadId, updatedAt: Date.now() }
-          : menuData;
-        const res = await fetch(MENU_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        const payload = reloadId ? { menu: menuData, reloadId, updatedAt: Date.now() } : menuData;
+        const res = await fetch(MENU_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         return res.ok;
-      } catch (err) {
-        return false;
-      }
+      } catch (err) { return false; }
     }
 
     async function pullMenuFromCloud() {
+      if (isPageHidden) return;
       try {
         const res = await fetch(MENU_API_URL + "?_t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const remote = await res.json();
-
-        if (remote && typeof remote.serverNow === "number") {
-          serverClockOffsetMs = remote.serverNow - Date.now();
-        }
-
+        if (remote && typeof remote.serverNow === "number") serverClockOffsetMs = remote.serverNow - Date.now();
         if (remote && !Array.isArray(remote) && Array.isArray(remote.menu) && remote.menu.length > 0) {
           applyMenuData(remote.menu, false);
           if (remote.reloadId && remote.reloadId !== lastSeenReloadId) {
-            if (!lastSeenReloadId) {
-              lastSeenReloadId = remote.reloadId;
-              localStorage.setItem(RELOAD_STORAGE_KEY, remote.reloadId);
-            } else {
-              triggerRemoteReload(remote.reloadId);
-            }
+            if (!lastSeenReloadId) { lastSeenReloadId = remote.reloadId; localStorage.setItem(RELOAD_STORAGE_KEY, remote.reloadId); }
+            else triggerRemoteReload(remote.reloadId);
           }
-        } else if (Array.isArray(remote) && remote.length > 0) {
-          applyMenuData(remote, false);
-        } else if (remote === null) {
-          menuData = sortMenuAlphabetically(menuData);
-          await pushMenuToCloud();
-        }
+        } else if (Array.isArray(remote) && remote.length > 0) applyMenuData(remote, false);
       } catch (err) {}
     }
 
@@ -2374,448 +2095,269 @@
         if (event.data.type === "MENU_UPDATED") applyMenuData(event.data.payload, false);
         else if (event.data.type === "CAMPAIGN_UPDATED") applyCampaignState(event.data.payload, false, Boolean(event.data.forceIntro));
         else if (event.data.type === "AUTO_CAMPAIGN_UPDATED") applyAutoCampaignState(event.data.payload, false);
+        else if (event.data.type === "THEME_UPDATED") {
+          activeTheme = event.data.theme === "valentine" ? "valentine" : "newyear";
+          localStorage.setItem(THEME_KEY, activeTheme);
+          applySeasonalTheme(true);
+        }
         else if (event.data.type === "FORCE_RELOAD") triggerRemoteReload(event.data.reloadId);
       };
     }
 
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY && e.newValue) {
-        try { applyMenuData(JSON.parse(e.newValue), false); } catch (err) {}
-      } else if (e.key === CAMPAIGN_STORAGE_KEY && e.newValue) {
-        try { applyCampaignState(JSON.parse(e.newValue), false, false); } catch (err) {}
-      } else if (e.key === AUTO_CAMPAIGN_STORAGE_KEY && e.newValue) {
-        try { applyAutoCampaignState(JSON.parse(e.newValue), false); } catch (err) {}
-      } else if (e.key === RELOAD_STORAGE_KEY && e.newValue) {
-        triggerRemoteReload(e.newValue);
-      }
-    });
-
-    function saveMenu() {
-      applyMenuData(menuData, true);
-      pushMenuToCloud();
-    }
+    function saveMenu() { applyMenuData(menuData, true); pushMenuToCloud(); }
 
     function sortAlphabeticallyNow() {
       if (!isAdminAuthorized) return;
       menuData = sortMenuAlphabetically(menuData);
-      saveMenu();
-      renderAdmin();
+      saveMenu(); renderAdmin();
       showToast("Kategoriler ve ürünler isim sırasına dizildi!");
     }
 
-    setInterval(pullMenuFromCloud, 3000);
-    setInterval(pullCampaignFromCloud, 3000);
+    function addProductToCategory(catIdx) {
+      if (!isAdminAuthorized || !menuData[catIdx]) return;
+      const nameInput = document.getElementById(`newItemName_${catIdx}`);
+      const priceInput = document.getElementById(`newItemPrice_${catIdx}`);
+      const ad = (nameInput?.value || "").trim();
+      let f = (priceInput?.value || "").trim();
+      if (!ad || !f) return;
+      if (!f.includes("₺")) f += " ₺";
+      menuData[catIdx].urunler.push({ ad, fiyat: f, aktif: true });
+      menuData[catIdx].urunler = sortItemListAlphabetically(menuData[catIdx].urunler);
+      saveMenu(); renderAdmin();
+      showToast(`"${ad}" alfabetik sıraya eklendi.`);
+    }
+
+    setInterval(pullMenuFromCloud, 12000);
+    setInterval(pullCampaignFromCloud, 12000);
     pullMenuFromCloud();
     pullCampaignFromCloud();
 
-    let logoClickCount = 0;
-    let logoClickTimer = null;
-
-    function handleAdminTriggerClick() {
-      logoClickCount++;
-      clearTimeout(logoClickTimer);
-      if (logoClickCount >= 5) {
-        logoClickCount = 0;
-        openAdmin();
+    document.addEventListener("visibilitychange", () => {
+      isPageHidden = document.hidden;
+      if (!isPageHidden) {
+        applySeasonalTheme(false);
+        pullMenuFromCloud();
+        pullCampaignFromCloud();
+        if (musicEnabled) startJingleMusic();
+        scheduleNextSleigh(500);
       } else {
-        logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 3000);
+        stopJingleMusic();
+        if (sleighAnimFrame) { cancelAnimationFrame(sleighAnimFrame); sleighAnimFrame = null; }
       }
-    }
+    });
 
+    let logoClickCount = 0, logoClickTimer = null;
+    function handleAdminTriggerClick() { logoClickCount++; clearTimeout(logoClickTimer); if (logoClickCount >= 5) { logoClickCount = 0; openAdmin(); } else logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 3000); }
     document.getElementById("brandLogo").addEventListener("click", handleAdminTriggerClick);
     document.getElementById("campaignCard").addEventListener("click", handleAdminTriggerClick);
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2200);
-    }
+    document.getElementById("previewTextInput").addEventListener("input", (e) => {
+      const displayEl = document.getElementById("campaignDisplayText");
+      const composerInput = document.getElementById("campaignTextInput");
+      if (composerInput) composerInput.value = e.target.value;
+      if (displayEl) displayEl.textContent = e.target.value;
+      fitCampaignText();
+    });
 
-    let dragState = null;
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 2200); }
 
     function clearDragHighlights() {
-      document.querySelectorAll(".dragging, .drag-over").forEach(el => {
-        el.classList.remove("dragging", "drag-over");
+      document.querySelectorAll(".drag-source, .drag-over-card, .drag-over-item").forEach(el => {
+        el.classList.remove("drag-source", "drag-over-card", "drag-over-item");
       });
     }
 
-    function moveArrayItem(arr, fromIdx, toIdx) {
-      if (!isAdminAuthorized) return;
-      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length) return;
-      const [moved] = arr.splice(fromIdx, 1);
-      arr.splice(toIdx, 0, moved);
+    function getMenuColumnCount() {
+      const isPortrait = document.body.classList.contains("portrait-mode") ||
+        (!document.body.classList.contains("force-landscape") && window.innerHeight > window.innerWidth);
+      return isPortrait ? 2 : 4;
     }
 
-    function moveItemBetweenCategories(fromCatIdx, fromItemIdx, toCatIdx, toItemIdx = null) {
-      if (!isAdminAuthorized) return;
-      const sourceCat = menuData[fromCatIdx];
-      const targetCat = menuData[toCatIdx];
-      if (!sourceCat || !targetCat) return;
-      if (fromItemIdx < 0 || fromItemIdx >= sourceCat.urunler.length) return;
+    function moveCategory(fromIdx, toIdx) {
+      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= menuData.length || toIdx >= menuData.length) return;
+      const [moved] = menuData.splice(fromIdx, 1);
+      menuData.splice(toIdx, 0, moved);
+      saveMenu(); renderMenu();
+      if (document.getElementById("adminOverlay").classList.contains("open")) renderAdmin();
+      showToast("Kategori sırası güncellendi.");
+    }
 
-      const [movedItem] = sourceCat.urunler.splice(fromItemIdx, 1);
-      if (toItemIdx === null || toItemIdx < 0 || toItemIdx > targetCat.urunler.length) targetCat.urunler.push(movedItem);
-      else targetCat.urunler.splice(toItemIdx, 0, movedItem);
+    function moveCategoryDir(catIdx, dir) {
+      if (!isAdminAuthorized || !menuData[catIdx]) return;
+      if (dir === "up") { if (catIdx <= 0) { showToast("Zaten en üstte."); return; } moveCategory(catIdx, catIdx - 1); return; }
+      if (dir === "down") { if (catIdx >= menuData.length - 1) { showToast("Zaten en altta."); return; } moveCategory(catIdx, catIdx + 1); return; }
+      const numCols = getMenuColumnCount();
+      const deltaCol = dir === "left" ? -1 : 1;
+      const currentCol = catIdx % numCols;
+      const targetCol = currentCol + deltaCol;
+      if (targetCol < 0 || targetCol >= numCols) { showToast(dir === "left" ? "Zaten en soldaki kolonda." : "Zaten en sağdaki kolonda."); return; }
+      let targetIdx = Math.floor(catIdx / numCols) * numCols + targetCol;
+      if (targetIdx >= menuData.length) targetIdx = Math.max(0, menuData.length - 1);
+      if (targetIdx === catIdx) targetIdx = Math.max(0, Math.min(menuData.length - 1, catIdx + deltaCol));
+      if (targetIdx === catIdx) return;
+      const tmp = menuData[catIdx];
+      menuData[catIdx] = menuData[targetIdx];
+      menuData[targetIdx] = tmp;
+      saveMenu(); renderMenu();
+      if (document.getElementById("adminOverlay").classList.contains("open")) renderAdmin();
+      showToast(dir === "left" ? "Kategori sola taşındı." : "Kategori sağa taşındı.");
+    }
+
+    function moveItem(fromCatIdx, fromItemIdx, toCatIdx, toItemIdx) {
+      if (!menuData[fromCatIdx] || !menuData[toCatIdx]) return;
+      const sourceList = menuData[fromCatIdx].urunler;
+      if (!sourceList[fromItemIdx]) return;
+      const [moved] = sourceList.splice(fromItemIdx, 1);
+      const targetList = menuData[toCatIdx].urunler;
+      const safeTo = Math.max(0, Math.min(targetList.length, toItemIdx));
+      targetList.splice(safeTo, 0, moved);
+      saveMenu(); renderMenu();
+      if (document.getElementById("adminOverlay").classList.contains("open")) renderAdmin();
+      showToast("Ürün sırası güncellendi.");
+    }
+
+    function attachLiveDragEvents(card, cat, catIdx) {
+      const catHandle = card.querySelector(".menu-drag-handle");
+      if (catHandle) {
+        catHandle.setAttribute("draggable", "true");
+        catHandle.addEventListener("dragstart", (e) => {
+          if (!isAdminAuthorized) return;
+          dragState = { source: "live", kind: "category", catIdx };
+          card.classList.add("drag-source");
+          e.dataTransfer.effectAllowed = "move";
+          try { e.dataTransfer.setData("text/plain", `cat:${catIdx}`); } catch (_) {}
+        });
+        catHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
+      }
+
+      card.addEventListener("dragover", (e) => { if (!isAdminAuthorized || !dragState) return; e.preventDefault(); e.dataTransfer.dropEffect = "move"; card.classList.add("drag-over-card"); });
+      card.addEventListener("dragleave", () => card.classList.remove("drag-over-card"));
+      card.addEventListener("drop", (e) => {
+        if (!isAdminAuthorized || !dragState) return;
+        e.preventDefault(); const state = dragState; dragState = null; clearDragHighlights();
+        if (state.kind === "category") moveCategory(state.catIdx, catIdx);
+        else if (state.kind === "item") moveItem(state.catIdx, state.itemIdx, catIdx, menuData[catIdx].urunler.length);
+      });
+
+      card.querySelectorAll(".menu-item").forEach((row) => {
+        const itemIdx = Number(row.dataset.itemIdx);
+        const itemHandle = row.querySelector(".menu-item-handle");
+        if (itemHandle) {
+          itemHandle.setAttribute("draggable", "true");
+          itemHandle.addEventListener("dragstart", (e) => {
+            if (!isAdminAuthorized) return; e.stopPropagation();
+            dragState = { source: "live", kind: "item", catIdx, itemIdx };
+            row.classList.add("drag-source");
+            e.dataTransfer.effectAllowed = "move";
+            try { e.dataTransfer.setData("text/plain", `item:${catIdx}:${itemIdx}`); } catch (_) {}
+          });
+          itemHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
+        }
+        row.addEventListener("dragover", (e) => { if (!isAdminAuthorized || !dragState || dragState.kind !== "item") return; e.preventDefault(); e.stopPropagation(); row.classList.add("drag-over-item"); });
+        row.addEventListener("dragleave", () => row.classList.remove("drag-over-item"));
+        row.addEventListener("drop", (e) => {
+          if (!isAdminAuthorized || !dragState || dragState.kind !== "item") return;
+          e.preventDefault(); e.stopPropagation(); const state = dragState; dragState = null; clearDragHighlights();
+          moveItem(state.catIdx, state.itemIdx, catIdx, itemIdx);
+        });
+      });
     }
 
     function createCategoryCard(cat, catIdx) {
-      const aktifUrunler = cat.urunler.filter(u => u.aktif !== false);
-      if (aktifUrunler.length === 0) return null;
-
+      const entries = cat.urunler.map((u, idx) => ({ u, idx })).filter(x => x.u.aktif !== false);
+      if (entries.length === 0) return null;
       const card = document.createElement("section");
-      card.className = "category-card" + (aktifUrunler.length <= 4 ? " compact" : "");
-      card.dataset.catIdx = catIdx;
-
-      card.addEventListener("dragover", (e) => {
-        if (!isAdminAuthorized || !dragState) return;
-        e.preventDefault();
-        if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) card.classList.add("drag-over");
-      });
-      card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
-      card.addEventListener("drop", (e) => {
-        if (!isAdminAuthorized || !dragState) return;
-        e.preventDefault();
-        card.classList.remove("drag-over");
-        if (dragState.type === "category") {
-          const fromIdx = dragState.fromCatIdx;
-          if (fromIdx !== catIdx) {
-            moveArrayItem(menuData, fromIdx, catIdx);
-            saveMenu();
-            renderMenu();
-            showToast("Kategori sırası güncellendi!");
-          }
-        } else if (dragState.type === "item") {
-          const { fromCatIdx, fromItemIdx } = dragState;
-          if (!e.target.closest(".menu-item")) {
-            moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, cat.urunler.length);
-            saveMenu();
-            renderMenu();
-            showToast("Ürün taşındı!");
-          }
-        }
-        dragState = null;
-        clearDragHighlights();
-      });
-
-      const headerRow = document.createElement("div");
-      headerRow.className = "category-header-row";
-
-      const title = document.createElement("h2");
-      title.className = "category-title";
-      title.textContent = cat.baslik;
-
-      const catHandle = document.createElement("span");
-      catHandle.className = "menu-drag-handle";
-      catHandle.draggable = isAdminAuthorized;
-      catHandle.title = "Yönetici: Kategoriyi sürükleyip taşı";
-      catHandle.textContent = "☰";
-
-      catHandle.addEventListener("dragstart", (e) => {
-        if (!isAdminAuthorized) { e.preventDefault(); return; }
-        e.stopPropagation();
-        dragState = { type: "category", fromCatIdx: catIdx };
-        e.dataTransfer.effectAllowed = "move";
-        e.dataTransfer.setData("text/plain", `menu-cat:${catIdx}`);
-        setTimeout(() => card.classList.add("dragging"), 0);
-      });
-      catHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
-
-      headerRow.appendChild(title);
-      headerRow.appendChild(catHandle);
-      card.appendChild(headerRow);
-
-      const list = document.createElement("div");
-      list.className = "items-list";
-
-      cat.urunler.forEach((item, actualItemIdx) => {
-        if (item.aktif === false) return;
-        const row = document.createElement("div");
-        row.className = "menu-item";
-        row.innerHTML = `
-          <span class="menu-item-handle" draggable="${isAdminAuthorized}" title="Yönetici: Ürünü sürükleyip taşı">⋮⋮</span>
-          <span class="item-name">${item.ad}</span>
-          <span class="item-dots"></span>
-          <span class="item-price">${item.fiyat}</span>
-        `;
-
-        const itemHandle = row.querySelector(".menu-item-handle");
-        itemHandle.addEventListener("dragstart", (e) => {
-          if (!isAdminAuthorized) { e.preventDefault(); return; }
-          e.stopPropagation();
-          dragState = { type: "item", fromCatIdx: catIdx, fromItemIdx: actualItemIdx };
-          e.dataTransfer.effectAllowed = "move";
-          e.dataTransfer.setData("text/plain", `menu-item:${catIdx}:${actualItemIdx}`);
-          setTimeout(() => row.classList.add("dragging"), 0);
-        });
-        itemHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
-
-        row.addEventListener("dragover", (e) => {
-          if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
-          e.preventDefault();
-          e.stopPropagation();
-          row.classList.add("drag-over");
-        });
-        row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
-        row.addEventListener("drop", (e) => {
-          if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
-          e.preventDefault();
-          e.stopPropagation();
-          row.classList.remove("drag-over");
-          const { fromCatIdx, fromItemIdx } = dragState;
-          if (fromCatIdx === catIdx) {
-            if (fromItemIdx !== actualItemIdx) {
-              moveArrayItem(cat.urunler, fromItemIdx, actualItemIdx);
-              saveMenu();
-              renderMenu();
-              showToast("Ürün sırası güncellendi!");
-            }
-          } else {
-            moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, actualItemIdx);
-            saveMenu();
-            renderMenu();
-            showToast("Ürün diğer kategoriye taşındı!");
-          }
-          dragState = null;
-          clearDragHighlights();
-        });
-
-        list.appendChild(row);
-      });
-
-      card.appendChild(list);
+      card.className = "category-card" + (entries.length <= 4 ? " compact" : "");
+      card.dataset.catIdx = String(catIdx);
+      card.innerHTML = `<div class="category-header-row"><h2 class="category-title">${cat.baslik}</h2><div class="live-dir-group"><button type="button" class="dir-btn" onclick="moveCategoryDir(${catIdx},'up')" title="Yukarı">↑</button><button type="button" class="dir-btn" onclick="moveCategoryDir(${catIdx},'down')" title="Aşağı">↓</button><button type="button" class="dir-btn" onclick="moveCategoryDir(${catIdx},'left')" title="Sola">←</button><button type="button" class="dir-btn" onclick="moveCategoryDir(${catIdx},'right')" title="Sağa">→</button></div><span class="menu-drag-handle" title="Kategoriyi taşı">☰</span></div><div class="items-list">` +
+        entries.map(({ u, idx }) => `<div class="menu-item" data-item-idx="${idx}"><span class="menu-item-handle" title="Ürünü taşı">⋮⋮</span><span class="item-name">${u.ad}</span><span class="item-dots"></span><span class="item-price">${u.fiyat}</span></div>`).join("") + `</div>`;
+      attachLiveDragEvents(card, cat, catIdx);
       return card;
     }
 
     function renderMenu() {
       const grid = document.getElementById("menuGrid");
       grid.innerHTML = "";
-
-      const isPortrait =
-        document.body.classList.contains("portrait-mode") ||
-        (!document.body.classList.contains("force-landscape") && window.innerHeight > window.innerWidth);
-
-      const numCols = isPortrait ? 2 : 4;
-      const columns = [];
+      const numCols = getMenuColumnCount();
+      const columns = Array.from({ length: numCols }, () => { const col = document.createElement("div"); col.className = "column"; return col; });
       const colWeights = new Array(numCols).fill(0);
-
-      for (let i = 0; i < numCols; i++) {
-        const col = document.createElement("div");
-        col.className = "column";
-        columns.push(col);
-        grid.appendChild(col);
-      }
-
       menuData.forEach((cat, catIdx) => {
         const card = createCategoryCard(cat, catIdx);
         if (!card) return;
         const aktifSayisi = cat.urunler.filter(u => u.aktif !== false).length;
-        const weight = aktifSayisi + 2.5;
         let minColIndex = 0;
-        for (let i = 1; i < numCols; i++) {
-          if (colWeights[i] < colWeights[minColIndex]) minColIndex = i;
-        }
+        for (let i = 1; i < numCols; i++) if (colWeights[i] < colWeights[minColIndex]) minColIndex = i;
         columns[minColIndex].appendChild(card);
-        colWeights[minColIndex] += weight;
+        colWeights[minColIndex] += aktifSayisi + 2.5;
       });
+      const frag = document.createDocumentFragment();
+      columns.forEach(col => frag.appendChild(col));
+      grid.appendChild(frag);
     }
 
     function openAdmin() {
       isAdminAuthorized = true;
+      isCampaignPreviewOpen = false;
+      document.body.classList.remove("campaign-preview");
       document.body.classList.add("admin-active");
       document.getElementById("liveEditBanner").style.display = "none";
-      document.getElementById("campaignTextInput").value = campaignState.text || DEFAULT_CAMPAIGN_TEXT;
-      document.getElementById("campaignMinutesInput").value = String(campaignState.durationMinutes || DEFAULT_CAMPAIGN_MINUTES);
-      updateCampaignUI();
-      updateAutoCampaignUI();
-      renderMenu();
-      renderAdmin();
+      document.getElementById("campaignTextInput").value = campaignState.text || "";
+      document.getElementById("campaignSecondsInput").value = String(campaignState.durationSeconds || DEFAULT_CAMPAIGN_SECONDS);
+      updateFontScaleLabel();
+      updateAdminThemeButtons();
+      updateCampaignUI(); updateAutoCampaignUI(); renderMenu(); renderAdmin();
       document.getElementById("adminOverlay").classList.add("open");
     }
 
     async function closeAdmin() {
       if (isSavingAndReloading) return;
       isSavingAndReloading = true;
-
-      document.getElementById("adminOverlay").classList.remove("open");
-      document.getElementById("campaignComposer").classList.remove("open");
-      document.getElementById("liveEditBanner").style.display = "none";
-      isAdminAuthorized = false;
-      document.body.classList.remove("admin-active");
-      dragState = null;
-      clearDragHighlights();
-
+      exitAdminEditMode();
       const reloadId = String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7);
       lastSeenReloadId = reloadId;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
       localStorage.setItem(RELOAD_STORAGE_KEY, reloadId);
-
-      if (syncChannel) {
-        syncChannel.postMessage({ type: "FORCE_RELOAD", reloadId });
-      }
-
-      try {
-        await pushMenuToCloud(reloadId);
-      } catch (err) {}
-
+      if (syncChannel) syncChannel.postMessage({ type: "FORCE_RELOAD", reloadId });
+      try { await pushMenuToCloud(reloadId); } catch (err) {}
       location.reload();
     }
 
-    function enableLiveReorder() {
-      isAdminAuthorized = true;
-      stopIntro();
-      document.body.classList.remove("campaign-active");
-      document.getElementById("adminOverlay").classList.remove("open");
-      document.getElementById("campaignComposer").classList.remove("open");
-      document.body.classList.add("admin-active");
-      document.getElementById("liveEditBanner").style.display = "flex";
-      renderMenu();
-      showToast("Ana ekranda sürükle-bırak açıldı!");
-    }
-
-    function lockLiveEdit() {
-      isAdminAuthorized = false;
-      document.body.classList.remove("admin-active");
-      document.getElementById("liveEditBanner").style.display = "none";
-      if (campaignState.active && campaignState.endsAt > nowSynced()) document.body.classList.add("campaign-active");
-      dragState = null;
-      clearDragHighlights();
-      saveMenu();
-      renderMenu();
-      showToast("Düzenlemeler kaydedildi ve kilitlendi!");
-    }
+    function enableLiveReorder() { isAdminAuthorized = true; isCampaignPreviewOpen = false; document.body.classList.remove("campaign-preview"); stopIntro(); isCampaignScreenVisible = false; document.body.classList.remove("campaign-active"); document.getElementById("adminOverlay").classList.remove("open"); document.body.classList.add("admin-active"); document.getElementById("liveEditBanner").style.display = "flex"; renderMenu(); updateAutoCampaignUI(); }
+    function lockLiveEdit() { isAdminAuthorized = false; dragState = null; clearDragHighlights(); document.body.classList.remove("admin-active"); document.getElementById("liveEditBanner").style.display = "none"; if (campaignState.active && campaignState.endsAt > nowSynced()) { isCampaignScreenVisible = true; document.body.classList.add("campaign-active"); } saveMenu(); renderMenu(); updateAutoCampaignUI(); }
 
     function renderAdmin() {
       if (!isAdminAuthorized) return;
       const container = document.getElementById("adminCategoriesContainer");
       container.innerHTML = "";
-
       menuData.forEach((cat, catIdx) => {
         const catCard = document.createElement("div");
         catCard.className = "admin-cat-card";
-        catCard.dataset.catIdx = catIdx;
+        catCard.dataset.catIdx = String(catIdx);
+        catCard.innerHTML = `<div class="admin-cat-header"><span class="drag-handle" draggable="true" title="Kategoriyi taşı">☰</span><input type="text" class="admin-cat-title-input" value="${cat.baslik}" onchange="menuData[${catIdx}].baslik=this.value.trim();saveMenu();renderAdmin();" /><div class="admin-dir-group"><button type="button" class="btn btn-ghost" style="padding:5px 9px;" onclick="moveCategoryDir(${catIdx},'up')" title="Yukarı">↑</button><button type="button" class="btn btn-ghost" style="padding:5px 9px;" onclick="moveCategoryDir(${catIdx},'down')" title="Aşağı">↓</button><button type="button" class="btn btn-ghost" style="padding:5px 9px;" onclick="moveCategoryDir(${catIdx},'left')" title="Sola">←</button><button type="button" class="btn btn-ghost" style="padding:5px 9px;" onclick="moveCategoryDir(${catIdx},'right')" title="Sağa">→</button></div><button class="btn btn-danger" onclick="menuData.splice(${catIdx},1);saveMenu();renderAdmin();">Sil</button></div>` +
+          cat.urunler.map((item, itemIdx) => `<div class="admin-item-row ${item.aktif === false ? 'is-hidden' : ''}" data-item-idx="${itemIdx}"><span class="drag-handle" draggable="true" title="Ürünü taşı">⋮⋮</span><input type="text" class="input-field" value="${item.ad}" onchange="menuData[${catIdx}].urunler[${itemIdx}].ad=this.value.trim();menuData[${catIdx}].urunler=sortItemListAlphabetically(menuData[${catIdx}].urunler);saveMenu();renderAdmin();" /><input type="text" class="input-field" value="${item.fiyat}" onchange="menuData[${catIdx}].urunler[${itemIdx}].fiyat=this.value.trim();saveMenu();" /><button class="btn ${item.aktif !== false ? 'btn-success' : 'btn-ghost'}" onclick="menuData[${catIdx}].urunler[${itemIdx}].aktif=!(menuData[${catIdx}].urunler[${itemIdx}].aktif!==false);saveMenu();renderAdmin();">${item.aktif !== false ? '👁️ Görünür' : '🚫 Gizli'}</button><button class="btn btn-danger" onclick="menuData[${catIdx}].urunler.splice(${itemIdx},1);saveMenu();renderAdmin();">Sil</button></div>`).join("") +
+          `<div class="admin-add-item"><input id="newItemName_${catIdx}" class="input-field" placeholder="Yeni ürün adı..." /><input id="newItemPrice_${catIdx}" class="input-field" placeholder="Fiyat (210 ₺)" /><button class="btn btn-primary" onclick="addProductToCategory(${catIdx})">+ Ekle</button></div>`;
 
-        catCard.addEventListener("dragover", (e) => {
-          if (!isAdminAuthorized || !dragState) return;
-          e.preventDefault();
-          if (dragState.type === "category" && dragState.fromCatIdx !== catIdx) catCard.classList.add("drag-over");
-        });
-        catCard.addEventListener("dragleave", () => catCard.classList.remove("drag-over"));
-        catCard.addEventListener("drop", (e) => {
-          if (!isAdminAuthorized || !dragState) return;
-          e.preventDefault();
-          catCard.classList.remove("drag-over");
-          if (dragState.type === "category") {
-            const fromIdx = dragState.fromCatIdx;
-            if (fromIdx !== catIdx) {
-              moveArrayItem(menuData, fromIdx, catIdx);
-              saveMenu();
-              renderAdmin();
-              showToast("Kategori sırası güncellendi!");
-            }
-          } else if (dragState.type === "item") {
-            const { fromCatIdx, fromItemIdx } = dragState;
-            if (!e.target.closest(".admin-item-row")) {
-              moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, cat.urunler.length);
-              saveMenu();
-              renderAdmin();
-              showToast("Ürün taşındı!");
-            }
-          }
-          dragState = null;
-          clearDragHighlights();
-        });
-
-        const header = document.createElement("div");
-        header.className = "admin-cat-header";
-        header.innerHTML = `
-          <span class="drag-handle" draggable="true" title="Kategoriyi mouse ile sürükleyip taşı">☰</span>
-          <input type="text" class="admin-cat-title-input" value="${cat.baslik}" onchange="renameCategory(${catIdx}, this.value)" />
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-ghost" onclick="moveCategory(${catIdx}, -1)" title="Yukarı Taşı">↑</button>
-            <button class="btn btn-ghost" onclick="moveCategory(${catIdx}, 1)" title="Aşağı Taşı">↓</button>
-            <button class="btn btn-danger" onclick="deleteCategory(${catIdx})">Kategoriyi Sil</button>
-          </div>
-        `;
-
-        const catHandle = header.querySelector(".drag-handle");
-        catHandle.addEventListener("dragstart", (e) => {
-          if (!isAdminAuthorized) { e.preventDefault(); return; }
-          e.stopPropagation();
-          dragState = { type: "category", fromCatIdx: catIdx };
-          e.dataTransfer.effectAllowed = "move";
-          e.dataTransfer.setData("text/plain", `cat:${catIdx}`);
-          setTimeout(() => catCard.classList.add("dragging"), 0);
-        });
+        const catHandle = catCard.querySelector(".admin-cat-header .drag-handle");
+        catHandle.addEventListener("dragstart", (e) => { dragState = { source: "admin", kind: "category", catIdx }; catCard.classList.add("drag-source"); try { e.dataTransfer.setData("text/plain", `admin-cat:${catIdx}`); } catch (_) {} });
         catHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
-
-        catCard.appendChild(header);
-
-        cat.urunler.forEach((item, itemIdx) => {
-          const row = document.createElement("div");
-          row.className = "admin-item-row" + (item.aktif === false ? " is-hidden" : "");
-          row.innerHTML = `
-            <span class="drag-handle" draggable="true" title="Ürünü mouse ile sürükleyip taşı">⋮⋮</span>
-            <input type="text" class="input-field" value="${item.ad}" onchange="updateItem(${catIdx}, ${itemIdx}, 'ad', this.value)" />
-            <input type="text" class="input-field" value="${item.fiyat}" onchange="updateItem(${catIdx}, ${itemIdx}, 'fiyat', this.value)" />
-            <button class="btn ${item.aktif !== false ? 'btn-success' : 'btn-ghost'}" onclick="toggleItemVisibility(${catIdx}, ${itemIdx})" title="Tükendi / Göster">
-              ${item.aktif !== false ? '👁️ Görünür' : '🚫 Gizli'}
-            </button>
-            <button class="btn btn-danger" onclick="deleteItem(${catIdx}, ${itemIdx})" title="Ürünü Sil">Sil</button>
-          `;
-
-          const itemHandle = row.querySelector(".drag-handle");
-          itemHandle.addEventListener("dragstart", (e) => {
-            if (!isAdminAuthorized) { e.preventDefault(); return; }
-            e.stopPropagation();
-            dragState = { type: "item", fromCatIdx: catIdx, fromItemIdx: itemIdx };
-            e.dataTransfer.effectAllowed = "move";
-            e.dataTransfer.setData("text/plain", `item:${catIdx}:${itemIdx}`);
-            setTimeout(() => row.classList.add("dragging"), 0);
-          });
-          itemHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
-
-          row.addEventListener("dragover", (e) => {
-            if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
-            e.preventDefault();
-            e.stopPropagation();
-            row.classList.add("drag-over");
-          });
-          row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
-          row.addEventListener("drop", (e) => {
-            if (!isAdminAuthorized || !dragState || dragState.type !== "item") return;
-            e.preventDefault();
-            e.stopPropagation();
-            row.classList.remove("drag-over");
-            const { fromCatIdx, fromItemIdx } = dragState;
-            if (fromCatIdx === catIdx) {
-              if (fromItemIdx !== itemIdx) {
-                moveArrayItem(cat.urunler, fromItemIdx, itemIdx);
-                saveMenu();
-                renderAdmin();
-                showToast("Ürün sırası güncellendi!");
-              }
-            } else {
-              moveItemBetweenCategories(fromCatIdx, fromItemIdx, catIdx, itemIdx);
-              saveMenu();
-              renderAdmin();
-              showToast("Ürün diğer kategoriye taşındı!");
-            }
-            dragState = null;
-            clearDragHighlights();
-          });
-
-          catCard.appendChild(row);
+        catCard.addEventListener("dragover", (e) => { if (!dragState || dragState.source !== "admin") return; e.preventDefault(); catCard.classList.add("drag-over-card"); });
+        catCard.addEventListener("dragleave", () => catCard.classList.remove("drag-over-card"));
+        catCard.addEventListener("drop", (e) => {
+          if (!dragState || dragState.source !== "admin") return; e.preventDefault(); const state = dragState; dragState = null; clearDragHighlights();
+          if (state.kind === "category") moveCategory(state.catIdx, catIdx);
+          else if (state.kind === "item") moveItem(state.catIdx, state.itemIdx, catIdx, menuData[catIdx].urunler.length);
         });
 
-        const addRow = document.createElement("div");
-        addRow.className = "admin-add-item";
-        addRow.innerHTML = `
-          <input type="text" id="newItemName_${catIdx}" class="input-field" placeholder="Yeni ürün adı..." />
-          <input type="text" id="newItemPrice_${catIdx}" class="input-field" placeholder="Fiyat (Örn: 210 ₺)" />
-          <button class="btn btn-primary" onclick="addItem(${catIdx})">+ Ürün Ekle</button>
-        `;
-        catCard.appendChild(addRow);
+        catCard.querySelectorAll(".admin-item-row").forEach((row) => {
+          const itemIdx = Number(row.dataset.itemIdx);
+          const itemHandle = row.querySelector(".drag-handle");
+          itemHandle.addEventListener("dragstart", (e) => { e.stopPropagation(); dragState = { source: "admin", kind: "item", catIdx, itemIdx }; row.classList.add("drag-source"); try { e.dataTransfer.setData("text/plain", `admin-item:${catIdx}:${itemIdx}`); } catch (_) {} });
+          itemHandle.addEventListener("dragend", () => { dragState = null; clearDragHighlights(); });
+          row.addEventListener("dragover", (e) => { if (!dragState || dragState.source !== "admin" || dragState.kind !== "item") return; e.preventDefault(); e.stopPropagation(); row.classList.add("drag-over-item"); });
+          row.addEventListener("dragleave", () => row.classList.remove("drag-over-item"));
+          row.addEventListener("drop", (e) => { if (!dragState || dragState.source !== "admin" || dragState.kind !== "item") return; e.preventDefault(); e.stopPropagation(); const state = dragState; dragState = null; clearDragHighlights(); moveItem(state.catIdx, state.itemIdx, catIdx, itemIdx); });
+        });
+
         container.appendChild(catCard);
       });
     }
@@ -2826,146 +2368,55 @@
       const name = input.value.trim();
       if (!name) return;
       menuData.push({ id: "cat_" + Date.now(), baslik: name, urunler: [] });
-      menuData.sort((a, b) => (a.baslik || "").localeCompare(b.baslik || "", "tr", { sensitivity: "base" }));
       input.value = "";
-      saveMenu();
-      renderAdmin();
-      showToast("Yeni kategori isim sırasına göre eklendi!");
+      saveMenu(); renderAdmin();
+      showToast(`"${name}" kategorisi eklendi.`);
     }
 
-    function renameCategory(catIdx, newName) {
-      if (!isAdminAuthorized || !newName.trim()) return;
-      menuData[catIdx].baslik = newName.trim();
-      saveMenu();
-    }
-
-    function deleteCategory(catIdx) {
-      if (!isAdminAuthorized) return;
-      if (!confirm(`"${menuData[catIdx].baslik}" kategorisini ve içindeki tüm ürünleri silmek istediğinize emin misiniz?`)) return;
-      menuData.splice(catIdx, 1);
-      saveMenu();
-      renderAdmin();
-      showToast("Kategori silindi.");
-    }
-
-    function moveCategory(catIdx, dir) {
-      if (!isAdminAuthorized) return;
-      const target = catIdx + dir;
-      if (target < 0 || target >= menuData.length) return;
-      moveArrayItem(menuData, catIdx, target);
-      saveMenu();
-      renderAdmin();
-    }
-
-    function addItem(catIdx) {
-      if (!isAdminAuthorized) return;
-      const nameEl = document.getElementById(`newItemName_${catIdx}`);
-      const priceEl = document.getElementById(`newItemPrice_${catIdx}`);
-      const ad = nameEl.value.trim();
-      let fiyat = priceEl.value.trim();
-      if (!ad || !fiyat) return;
-      if (!fiyat.includes("₺")) fiyat += " ₺";
-
-      menuData[catIdx].urunler.push({ ad, fiyat, aktif: true });
-      menuData[catIdx].urunler.sort((u1, u2) =>
-        (u1.ad || "").localeCompare(u2.ad || "", "tr", { sensitivity: "base" })
-      );
-      saveMenu();
-      renderAdmin();
-      showToast("Ürün isim sırasına göre eklendi!");
-    }
-
-    function updateItem(catIdx, itemIdx, field, val) {
-      if (!isAdminAuthorized) return;
-      menuData[catIdx].urunler[itemIdx][field] = val.trim();
-      saveMenu();
-    }
-
-    function toggleItemVisibility(catIdx, itemIdx) {
-      if (!isAdminAuthorized) return;
-      const current = menuData[catIdx].urunler[itemIdx].aktif !== false;
-      menuData[catIdx].urunler[itemIdx].aktif = !current;
-      saveMenu();
-      renderAdmin();
-      showToast(!current ? "Ürün tekrar görünür yapıldı." : "Ürün ekrandan gizlendi (Tükendi).");
-    }
-
-    function deleteItem(catIdx, itemIdx) {
-      if (!isAdminAuthorized) return;
-      menuData[catIdx].urunler.splice(itemIdx, 1);
-      saveMenu();
-      renderAdmin();
-      showToast("Ürün silindi.");
-    }
-
-    function resetToDefault() {
-      if (!isAdminAuthorized) return;
-      if (!confirm("Tüm değişiklikler silinip alfabetik sıralı ilk menüye dönülsün mü?")) return;
-      menuData = sortMenuAlphabetically(JSON.parse(JSON.stringify(VARSAYILAN_MENU)));
-      saveMenu();
-      renderAdmin();
-      showToast("Varsayılan menü alfabetik sırayla geri yüklendi.");
-    }
-
-    function exportMenuJSON() {
-      if (!isAdminAuthorized) return;
-      const code = "const VARSAYILAN_MENU = " + JSON.stringify(menuData, null, 2) + ";";
-      navigator.clipboard.writeText(code).then(() => {
-        showToast("Güncel menü kodu panoya kopyalandı!");
-      });
-    }
+    function exportMenuJSON() { if (!isAdminAuthorized) return; navigator.clipboard.writeText("const VARSAYILAN_MENU = " + JSON.stringify(menuData, null, 2) + ";").then(() => showToast("Kopyalandı!")); }
 
     function setMode(mode) {
       document.body.classList.remove("portrait-mode", "force-landscape");
-      document.querySelectorAll(".control-btn").forEach(b => {
-        if (b.id !== "btnMusic") b.classList.remove("active");
-      });
-
-      if (mode === "portrait") {
-        document.body.classList.add("portrait-mode");
-        document.getElementById("btnPortrait").classList.add("active");
-      } else if (mode === "landscape") {
-        document.body.classList.add("force-landscape");
-        document.getElementById("btnLandscape").classList.add("active");
-      } else {
-        document.getElementById("btnAuto").classList.add("active");
-      }
+      document.querySelectorAll(".control-btn").forEach(b => { if (b.id !== "btnMusic" && b.id !== "btnFullscreen") b.classList.remove("active"); });
+      if (mode === "portrait") { document.body.classList.add("portrait-mode"); document.getElementById("btnPortrait").classList.add("active"); }
+      else if (mode === "landscape") { document.body.classList.add("force-landscape"); document.getElementById("btnLandscape").classList.add("active"); }
+      else document.getElementById("btnAuto").classList.add("active");
       renderMenu();
+      requestAnimationFrame(() => requestAnimationFrame(fitCampaignText));
+    }
+
+    function syncFullscreenBtn() {
+      const btn = document.getElementById("btnFullscreen");
+      const active = Boolean(document.fullscreenElement);
+      if (btn) { btn.textContent = active ? "Tam Ekran ✓" : "Tam Ekran"; btn.classList.toggle("active", active); }
     }
 
     function toggleFullscreen() {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
-      else document.exitFullscreen();
+      else document.exitFullscreen().catch(function () {});
     }
 
     let hideTimer;
-    function resetHideTimer() {
-      const bar = document.getElementById("controlBar");
-      bar.classList.remove("hidden");
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => bar.classList.add("hidden"), 4000);
-    }
+    function resetHideTimer() { const bar = document.getElementById("controlBar"); bar.classList.remove("hidden"); clearTimeout(hideTimer); hideTimer = setTimeout(() => bar.classList.add("hidden"), 4000); }
 
+    document.addEventListener("fullscreenchange", () => { syncFullscreenBtn(); renderMenu(); requestAnimationFrame(() => requestAnimationFrame(fitCampaignText)); });
     window.addEventListener("mousemove", resetHideTimer);
-    window.addEventListener("touchstart", resetHideTimer);
-    window.addEventListener("resize", renderMenu);
+    window.addEventListener("touchstart", resetHideTimer, { passive: true });
+    window.addEventListener("resize", () => { renderMenu(); requestAnimationFrame(() => requestAnimationFrame(fitCampaignText)); });
 
-    createSnowflakes();
+    updateFontScaleLabel();
+    syncFullscreenBtn();
+    applySeasonalTheme(true);
     renderMenu();
-    try {
-      const savedCampaign = JSON.parse(localStorage.getItem(CAMPAIGN_STORAGE_KEY) || "null");
-      if (savedCampaign) applyCampaignState(savedCampaign, false, false);
-      else updateCampaignUI();
-    } catch (err) {
-      updateCampaignUI();
-    }
+    try { const savedCampaign = JSON.parse(localStorage.getItem(CAMPAIGN_STORAGE_KEY) || "null"); if (savedCampaign) applyCampaignState(savedCampaign, false, false); else updateCampaignUI(); } catch (err) { updateCampaignUI(); }
     try {
       const savedAuto = JSON.parse(localStorage.getItem(AUTO_CAMPAIGN_STORAGE_KEY) || "null");
-      if (savedAuto) applyAutoCampaignState(savedAuto, false);
-      else updateAutoCampaignUI();
-    } catch (err) {
-      updateAutoCampaignUI();
-    }
+      if (savedAuto) {
+        const hasValidFutureRun = savedAuto.enabled && Number(savedAuto.nextRunAt) > nowSynced();
+        applyAutoCampaignState(savedAuto, false, !hasValidFutureRun);
+      } else updateAutoCampaignUI();
+    } catch (err) { updateAutoCampaignUI(); }
+    updateMenuCampaignTicker();
     stopJingleMusic();
     resetHideTimer();
   </script>
